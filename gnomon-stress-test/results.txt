@@ -1,0 +1,95 @@
+== SIM 1: council compromise per year, P(>=7 of 9) ==
+ independent, per-signer p=1%: 3.54e-13
+ independent, per-signer p=2%: 4.45e-11
+ independent, per-signer p=5%: 2.57e-08
+ shared signing stack: event q=0.1%/yr, blind-sign s=60%: 2.32e-04
+ shared signing stack: event q=0.1%/yr, blind-sign s=80%: 7.38e-04
+ shared signing stack: event q=0.1%/yr, blind-sign s=95%: 9.92e-04
+ shared signing stack: event q=1.0%/yr, blind-sign s=60%: 2.32e-03
+ shared signing stack: event q=1.0%/yr, blind-sign s=80%: 7.38e-03
+ shared signing stack: event q=1.0%/yr, blind-sign s=95%: 9.92e-03
+ shared signing stack: event q=5.0%/yr, blind-sign s=60%: 1.16e-02
+ shared signing stack: event q=5.0%/yr, blind-sign s=80%: 3.69e-02
+ shared signing stack: event q=5.0%/yr, blind-sign s=95%: 4.96e-02
+ 3 stacks x 3 signers: q=1%, s=80%, indep p=2%: 1.20e-08
+
+== SIM 2: time to k-th signature (Monte Carlo, 200k incidents) ==
+ 9 signers spread over time zones, pager wakes 60%
+   k=2: median      9 min | p90  0.30 h | P(<=15min) 81.6% | P(<=1h) 99.9% | P(<=4h) 100.0%
+   k=3: median     14 min | p90  0.45 h | P(<=15min) 54.1% | P(<=1h) 99.5% | P(<=4h) 100.0%
+   k=5: median     29 min | p90  1.05 h | P(<=15min)  8.7% | P(<=1h) 89.0% | P(<=4h) 99.1%
+   k=7: median     70 min | p90  5.19 h | P(<=15min)  0.3% | P(<=1h) 42.7% | P(<=4h) 83.1%
+ same, no pager (signers act only when awake)
+   k=2: median      9 min | p90  0.32 h | P(<=15min) 80.6% | P(<=1h) 99.8% | P(<=4h) 100.0%
+   k=3: median     15 min | p90  0.51 h | P(<=15min) 52.4% | P(<=1h) 98.1% | P(<=4h) 100.0%
+   k=5: median     37 min | p90  2.48 h | P(<=15min)  7.8% | P(<=1h) 69.4% | P(<=4h) 96.8%
+   k=7: median    217 min | p90  6.61 h | P(<=15min)  0.2% | P(<=1h) 14.0% | P(<=4h) 56.7%
+ all 9 in one time zone, pager wakes 60%
+   k=2: median     10 min | p90  0.63 h | P(<=15min) 64.2% | P(<=1h) 97.7% | P(<=4h) 99.8%
+   k=3: median     13 min | p90  0.88 h | P(<=15min) 55.2% | P(<=1h) 92.7% | P(<=4h) 99.0%
+   k=5: median     24 min | p90  2.87 h | P(<=15min) 23.0% | P(<=1h) 76.0% | P(<=4h) 92.7%
+   k=7: median     52 min | p90  6.21 h | P(<=15min)  2.9% | P(<=1h) 54.0% | P(<=4h) 79.3%
+ spread council: mean awake 6.00 of 9; P(>=7 awake) 31.3%; P(>=3 awake) 100.0%
+
+== SIM 3: exit window budget (hours) ==
+ plain user, honest sequencer: used 50 h, slack 118 h  {'detect': 48, 'proof+L1': 2}
+ plain user, censoring sequencer: used 74 h, slack 94 h  {'detect': 48, 'forced inclusion': 24, 'proof+L1': 2}
+ vault user (72h), censoring sequencer: used 146 h, slack 22 h  {'detect': 48, 'vault delay': 72, 'forced inclusion': 24, 'proof+L1': 2}
+ vault user + one 72h pause: used 218 h, slack -50 h  {'detect': 48, 'pause': 72, 'vault delay': 72, 'forced inclusion': 24, 'proof+L1': 2}
+ plain user + two chained pauses: used 218 h, slack -50 h  {'detect': 48, 'pause x2': 144, 'forced inclusion': 24, 'proof+L1': 2}
+ pauses needed to cover the whole window: 3
+
+== SIM 4: vault cancel race, P(theft completes) ==
+ vault delay 24 h: honest sequencer 8.3% | censoring sequencer (forced inclusion 24 h) 100.0%
+ vault delay 48 h: honest sequencer 1.9% | censoring sequencer (forced inclusion 24 h) 8.3%
+ vault delay 72 h: honest sequencer 0.6% | censoring sequencer (forced inclusion 24 h) 1.9%
+
+== SIM 5: backlog after sequencer outage (scheduled share s, live share rho) ==
+ outage  3 h, scheduled 10%, live 60%: backlog =  0.3 capacity-hours, saturated for   1.0 h after restart
+ outage  3 h, scheduled 20%, live 60%: backlog =  0.6 capacity-hours, saturated for   3.0 h after restart
+ outage  3 h, scheduled 30%, live 60%: backlog =  0.9 capacity-hours, saturated for   9.0 h after restart
+ outage  9 h, scheduled 10%, live 60%: backlog =  0.9 capacity-hours, saturated for   3.0 h after restart
+ outage  9 h, scheduled 20%, live 60%: backlog =  1.8 capacity-hours, saturated for   9.0 h after restart
+ outage  9 h, scheduled 30%, live 60%: backlog =  2.7 capacity-hours, saturated for  27.0 h after restart
+ outage 14 h, scheduled 10%, live 60%: backlog =  1.4 capacity-hours, saturated for   4.7 h after restart
+ outage 14 h, scheduled 20%, live 60%: backlog =  2.8 capacity-hours, saturated for  14.0 h after restart
+ outage 14 h, scheduled 30%, live 60%: backlog =  4.2 capacity-hours, saturated for  42.0 h after restart
+ outage 24 h, scheduled 10%, live 60%: backlog =  2.4 capacity-hours, saturated for   8.0 h after restart
+ outage 24 h, scheduled 20%, live 60%: backlog =  4.8 capacity-hours, saturated for  24.0 h after restart
+ outage 24 h, scheduled 30%, live 60%: backlog =  7.2 capacity-hours, saturated for  72.0 h after restart
+
+== SIM 6: forced-exit capacity over L1 ==
+ L1 share 10%, classical forced tx (~100k gas):   100k gas ->    432k exits/day, 1M users in  2.3 days
+ L1 share 10%, hybrid PQ sig in calldata @16 gas/byte:   161k gas ->    269k exits/day, 1M users in  3.7 days
+ L1 share 10%, hybrid PQ sig in calldata @40 gas/byte floor:   252k gas ->    172k exits/day, 1M users in  5.8 days
+ L1 share 25%, classical forced tx (~100k gas):   100k gas ->   1080k exits/day, 1M users in  0.9 days
+ L1 share 25%, hybrid PQ sig in calldata @16 gas/byte:   161k gas ->    672k exits/day, 1M users in  1.5 days
+ L1 share 25%, hybrid PQ sig in calldata @40 gas/byte floor:   252k gas ->    429k exits/day, 1M users in  2.3 days
+ auth bytes per hybrid forced tx: 3796
+
+== SIM 7: bridge outflow limiter: loss bound = r * time_to_pause ==
+ r=10%/day: need exit window >= 10.0 d | loss bound p90: k=7 -> 2.16% of TVL, k=3 -> 0.19%
+ r=15%/day: need exit window >= 6.7 d | loss bound p90: k=7 -> 3.24% of TVL, k=3 -> 0.28%
+ r=25%/day: need exit window >= 4.0 d | loss bound p90: k=7 -> 5.41% of TVL, k=3 -> 0.47%
+ no limiter: loss bound = 100% of TVL at any pause latency > 1 block
+
+== SIM 8: governance attack cost as share of market cap ==
+ locked 40%, avg weight 0.5, turnout 30%: buy+max-lock 6.0% of market cap to out-vote everyone
+ locked 40%, avg weight 0.5, turnout 60%: buy+max-lock 12.0% of market cap to out-vote everyone
+ locked 60%, avg weight 0.75, turnout 50%: buy+max-lock 22.5% of market cap to out-vote everyone
+ attack pays if  f_stuck * TVL > cost  ->  TVL/MarketCap > cost / f_stuck
+   cost 6.0%, stuck share 10%: break-even TVL/MC = 0.60
+   cost 6.0%, stuck share 30%: break-even TVL/MC = 0.20
+   cost 12.0%, stuck share 10%: break-even TVL/MC = 1.20
+   cost 12.0%, stuck share 30%: break-even TVL/MC = 0.40
+   cost 22.5%, stuck share 10%: break-even TVL/MC = 2.25
+   cost 22.5%, stuck share 30%: break-even TVL/MC = 0.75
+
+== SIM 9: break-even load and security budget ==
+ margin/tx $0.0005: fixed $2,920/day -> break-even 5.84M tx/day = 67.6 TPS
+ margin/tx $0.002: fixed $2,920/day -> break-even 1.46M tx/day = 16.9 TPS
+ margin/tx $0.01: fixed $2,920/day -> break-even 0.29M tx/day = 3.4 TPS
+ at   0.1 TPS (margin $0.002/tx): margin $  -1.06M/yr -> 20% security budget $ 0.00M/yr
+ at     1 TPS (margin $0.002/tx): margin $  -1.00M/yr -> 20% security budget $ 0.00M/yr
+ at    10 TPS (margin $0.002/tx): margin $  -0.43M/yr -> 20% security budget $ 0.00M/yr
+ at   100 TPS (margin $0.002/tx): margin $   5.24M/yr -> 20% security budget $ 1.05M/yr

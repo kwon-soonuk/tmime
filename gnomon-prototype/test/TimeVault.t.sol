@@ -1,0 +1,760 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+
+import {Test} from "forge-std/Test.sol";
+import {TimeVault} from "../src/TimeVault.sol";
+import {MockERC20} from "./mocks/MockERC20.sol";
+import {ReentrantCaller} from "./mocks/Receivers.sol";
+
+contract TimeVaultTest is Test {
+    TimeVault internal vault;
+    MockERC20 internal token;
+
+    address internal owner = makeAddr("owner");
+    address internal guardian = makeAddr("guardian");
+    address internal recovery = makeAddr("recovery");
+    address internal friend = makeAddr("friend");
+    address internal attacker = makeAddr("attacker");
+    address internal stranger = makeAddr("stranger");
+
+    bytes32 internal constant SECRET = keccak256("thirty-two random bytes on paper");
+    uint64 internal constant DELAY = 2 days;
+    uint256 internal constant ETH_FUNDS = 100 ether;
+    uint256 internal constant TOKEN_FUNDS = 1_000e18;
+    address internal constant ETH = address(0);
+
+    function setUp() public {
+        vm.warp(1_800_000_000);
+        token = new MockERC20();
+        vault = new TimeVault(owner, guardian, recovery, DELAY, keccak256(abi.encodePacked(SECRET)));
+        vm.deal(address(vault), ETH_FUNDS);
+        token.mint(address(vault), TOKEN_FUNDS);
+    }
+
+    // ------------------------------------------------------------------
+    // Construction
+    // ------------------------------------------------------------------
+
+    function test_Constructor_SetsState() public view {
+        assertEq(vault.owner(), owner);
+        assertEq(vault.guardian(), guardian);
+        assertEq(vault.recoveryAddress(), recovery);
+        assertEq(vault.delay(), DELAY);
+        assertEq(vault.panicHash(), keccak256(abi.encodePacked(SECRET)));
+        assertFalse(vault.panicked());
+        assertEq(vault.limitOf(ETH), 0, "instant limit is zero by default");
+    }
+
+    function test_Constructor_RevertsOnZeroAddress() public {
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        new TimeVault(address(0), guardian, recovery, DELAY, 0);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        new TimeVault(owner, address(0), recovery, DELAY, 0);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        new TimeVault(owner, guardian, address(0), DELAY, 0);
+    }
+
+    function test_Constructor_RevertsWhenRolesOverlap() public {
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        new TimeVault(owner, owner, recovery, DELAY, 0);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        new TimeVault(owner, guardian, owner, DELAY, 0);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        new TimeVault(owner, guardian, guardian, DELAY, 0);
+    }
+
+    function test_Constructor_RevertsOnDelayOutOfBounds() public {
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(59 minutes)));
+        new TimeVault(owner, guardian, recovery, 59 minutes, 0);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(31 days)));
+        new TimeVault(owner, guardian, recovery, 31 days, 0);
+    }
+
+    function test_Receive_AcceptsEther() public {
+        vm.deal(stranger, 1 ether);
+        vm.expectEmit(true, false, false, true, address(vault));
+        emit TimeVault.Deposited(stranger, 1 ether);
+        vm.prank(stranger);
+        (bool ok,) = address(vault).call{value: 1 ether}("");
+        assertTrue(ok);
+        assertEq(address(vault).balance, ETH_FUNDS + 1 ether);
+    }
+
+    // ------------------------------------------------------------------
+    // Path 1: queued withdrawals
+    // ------------------------------------------------------------------
+
+    function test_QueuedWithdrawal_Eth_ExecutesAfterDelay() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 10 ether);
+
+        TimeVault.Operation memory op = vault.getOperation(id);
+        assertEq(uint8(op.status), uint8(TimeVault.OpStatus.Pending));
+        assertEq(op.readyAt, block.timestamp + DELAY);
+        assertFalse(vault.isExecutable(id));
+
+        vm.warp(block.timestamp + DELAY);
+        assertTrue(vault.isExecutable(id));
+        vm.prank(owner);
+        vault.execute(id);
+
+        assertEq(friend.balance, 10 ether);
+        assertEq(address(vault).balance, ETH_FUNDS - 10 ether);
+        assertEq(uint8(vault.getOperation(id).status), uint8(TimeVault.OpStatus.Executed));
+    }
+
+    function test_QueuedWithdrawal_Erc20_ExecutesAfterDelay() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(address(token), friend, 250e18);
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vault.execute(id);
+        assertEq(token.balanceOf(friend), 250e18);
+        assertEq(token.balanceOf(address(vault)), TOKEN_FUNDS - 250e18);
+    }
+
+    function test_Execute_RevertsBeforeDelay() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        uint64 readyAt = uint64(block.timestamp) + DELAY;
+
+        vm.warp(readyAt - 1);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpNotReady.selector, id, readyAt));
+        vm.prank(owner);
+        vault.execute(id);
+    }
+
+    function test_Execute_RevertsAfterGracePeriod() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+
+        vm.warp(block.timestamp + DELAY + vault.GRACE_PERIOD() + 1);
+        assertFalse(vault.isExecutable(id));
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpExpired.selector, id));
+        vm.prank(owner);
+        vault.execute(id);
+    }
+
+    function test_Execute_RevertsOnSecondAttempt() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.warp(block.timestamp + DELAY);
+        vm.startPrank(owner);
+        vault.execute(id);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpNotPending.selector, id));
+        vault.execute(id);
+        vm.stopPrank();
+        assertEq(friend.balance, 1 ether);
+    }
+
+    function test_Execute_RevertsForUnknownOperation() public {
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpNotPending.selector, 999));
+        vm.prank(owner);
+        vault.execute(999);
+    }
+
+    function test_OwnerOnlyFunctions_RejectOthers() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.warp(block.timestamp + DELAY);
+
+        address[2] memory callers = [guardian, stranger];
+        for (uint256 i = 0; i < callers.length; ++i) {
+            vm.startPrank(callers[i]);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.queueWithdrawal(ETH, callers[i], 1 ether);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.execute(id);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.withdrawInstant(ETH, callers[i], 1);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.queueRaiseLimit(ETH, 1 ether);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.queueLowerDelay(1 hours);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.queueSetOwner(callers[i]);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.queueSetGuardian(callers[i]);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.raiseDelay(10 days);
+            vm.expectRevert(TimeVault.Unauthorized.selector);
+            vault.lowerLimit(ETH, 0);
+            vm.stopPrank();
+        }
+    }
+
+    function test_QueueWithdrawal_ValidatesInput() public {
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        vault.queueWithdrawal(ETH, address(0), 1 ether);
+        vm.expectRevert(TimeVault.ZeroAmount.selector);
+        vault.queueWithdrawal(ETH, friend, 0);
+        vm.stopPrank();
+    }
+
+    /// Executing succeeds exactly inside [readyAt, readyAt + GRACE_PERIOD].
+    function testFuzz_Execute_OnlyInsideItsWindow(uint64 delay_, uint64 waited) public {
+        delay_ = uint64(bound(delay_, vault.MIN_DELAY(), vault.MAX_DELAY()));
+        waited = uint64(bound(waited, 0, 60 days));
+        TimeVault v = new TimeVault(owner, guardian, recovery, delay_, 0);
+        vm.deal(address(v), 1 ether);
+
+        vm.prank(owner);
+        uint256 id = v.queueWithdrawal(ETH, friend, 1 ether);
+        vm.warp(block.timestamp + waited);
+
+        bool inWindow = waited >= delay_ && waited <= uint256(delay_) + v.GRACE_PERIOD();
+        assertEq(v.isExecutable(id), inWindow);
+        vm.prank(owner);
+        if (inWindow) {
+            v.execute(id);
+            assertEq(friend.balance, 1 ether);
+        } else {
+            vm.expectRevert();
+            v.execute(id);
+            assertEq(friend.balance, 0);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Cancelling
+    // ------------------------------------------------------------------
+
+    function test_Cancel_ByGuardian_BlocksExecution() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+
+        vm.expectEmit(true, true, false, false, address(vault));
+        emit TimeVault.OperationCancelled(id, guardian);
+        vm.prank(guardian);
+        vault.cancel(id);
+
+        vm.warp(block.timestamp + DELAY);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpNotPending.selector, id));
+        vm.prank(owner);
+        vault.execute(id);
+        assertEq(friend.balance, 0);
+    }
+
+    function test_Cancel_ByOwner() public {
+        vm.startPrank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vault.cancel(id);
+        vm.stopPrank();
+        assertEq(uint8(vault.getOperation(id).status), uint8(TimeVault.OpStatus.Cancelled));
+    }
+
+    function test_Cancel_RejectsStrangerAndNonPending() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vm.prank(stranger);
+        vault.cancel(id);
+
+        vm.startPrank(guardian);
+        vault.cancel(id);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.OpNotPending.selector, id));
+        vault.cancel(id);
+        vm.stopPrank();
+    }
+
+    // ------------------------------------------------------------------
+    // Path 2: instant withdrawals and the rate limit
+    // ------------------------------------------------------------------
+
+    function test_InstantWithdrawal_BlockedByDefault() public {
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.LimitExceeded.selector, 1, 0));
+        vm.prank(owner);
+        vault.withdrawInstant(ETH, friend, 1);
+    }
+
+    function test_RaiseLimit_MustWaitForDelay_ThenRefillsGradually() public {
+        _raiseLimit(ETH, 2 ether);
+        assertEq(vault.limitOf(ETH), 2 ether);
+        assertEq(vault.availableInstant(ETH), 0, "a fresh limit starts empty");
+
+        vm.warp(block.timestamp + 12 hours);
+        assertEq(vault.availableInstant(ETH), 1 ether, "half the period refills half the limit");
+
+        vm.prank(owner);
+        vault.withdrawInstant(ETH, friend, 1 ether);
+        assertEq(friend.balance, 1 ether);
+        assertEq(vault.availableInstant(ETH), 0);
+
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.LimitExceeded.selector, 1, 0));
+        vm.prank(owner);
+        vault.withdrawInstant(ETH, friend, 1);
+
+        vm.warp(block.timestamp + 10 days);
+        assertEq(vault.availableInstant(ETH), 2 ether, "refill is capped at the limit");
+    }
+
+    function test_RaiseLimit_RejectsNonLoosening() public {
+        _raiseLimit(ETH, 2 ether);
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.NotALoosening.selector);
+        vault.queueRaiseLimit(ETH, 2 ether);
+        vm.expectRevert(TimeVault.NotALoosening.selector);
+        vault.queueRaiseLimit(ETH, 1 ether);
+        vm.stopPrank();
+    }
+
+    function test_LowerLimit_AppliesAtOnce_AndClipsAvailable() public {
+        _raiseLimit(ETH, 2 ether);
+        vm.warp(block.timestamp + 1 days);
+        assertEq(vault.availableInstant(ETH), 2 ether);
+
+        vm.startPrank(owner);
+        vault.lowerLimit(ETH, 0.5 ether);
+        assertEq(vault.limitOf(ETH), 0.5 ether);
+        assertEq(vault.availableInstant(ETH), 0.5 ether);
+
+        vm.expectRevert(TimeVault.NotATightening.selector);
+        vault.lowerLimit(ETH, 0.5 ether);
+        vm.expectRevert(TimeVault.NotATightening.selector);
+        vault.lowerLimit(ETH, 1 ether);
+        vm.stopPrank();
+    }
+
+    function test_Limits_ArePerToken() public {
+        _raiseLimit(address(token), 100e18);
+        vm.warp(block.timestamp + 1 days);
+        assertEq(vault.availableInstant(address(token)), 100e18);
+        assertEq(vault.availableInstant(ETH), 0);
+
+        vm.prank(owner);
+        vault.withdrawInstant(address(token), friend, 100e18);
+        assertEq(token.balanceOf(friend), 100e18);
+    }
+
+    function test_InstantWithdrawal_ValidatesInput() public {
+        _raiseLimit(ETH, 1 ether);
+        vm.warp(block.timestamp + 1 days);
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        vault.withdrawInstant(ETH, address(0), 1);
+        vm.expectRevert(TimeVault.ZeroAmount.selector);
+        vault.withdrawInstant(ETH, friend, 0);
+        vm.stopPrank();
+    }
+
+    /// However the owner times its calls, instant outflow since the limit became active never
+    /// exceeds limit * elapsed / LIMIT_PERIOD (the bucket starts empty).
+    function testFuzz_InstantWithdrawals_NeverBeatTheRateLimit(
+        uint256 limit,
+        uint256[8] memory waits,
+        uint256[8] memory asks
+    ) public {
+        limit = bound(limit, 1, 50 ether);
+        // Enough ether that the rate limit, not the balance, is what stops a withdrawal.
+        vm.deal(address(vault), limit * 40);
+        _raiseLimit(ETH, limit);
+        uint256 start = block.timestamp;
+        uint256 taken;
+
+        for (uint256 i = 0; i < waits.length; ++i) {
+            vm.warp(block.timestamp + bound(waits[i], 0, 3 days));
+            uint256 available = vault.availableInstant(ETH);
+            uint256 ask = bound(asks[i], 0, limit * 2);
+
+            vm.prank(owner);
+            if (ask == 0 || ask > available) {
+                vm.expectRevert();
+                vault.withdrawInstant(ETH, friend, ask);
+            } else {
+                vault.withdrawInstant(ETH, friend, ask);
+                taken += ask;
+            }
+            assertLe(taken, limit * (block.timestamp - start) / vault.LIMIT_PERIOD(), "rate limit beaten");
+            assertLe(vault.availableInstant(ETH), limit, "available above limit");
+        }
+        assertEq(friend.balance, taken);
+    }
+
+    /// A limit near the top of uint256 must not overflow the refill arithmetic.
+    function test_HugeLimit_DoesNotOverflow() public {
+        _raiseLimit(address(token), type(uint256).max);
+        vm.warp(block.timestamp + 12 hours);
+        assertEq(vault.availableInstant(address(token)), type(uint256).max / 2);
+        vm.prank(owner);
+        vault.withdrawInstant(address(token), friend, TOKEN_FUNDS);
+        vm.warp(block.timestamp + 23 hours);
+        assertEq(vault.availableInstant(address(token)), type(uint256).max);
+    }
+
+    // ------------------------------------------------------------------
+    // Asymmetric timelock on configuration
+    // ------------------------------------------------------------------
+
+    function test_RaiseDelay_AppliesAtOnce() public {
+        vm.startPrank(owner);
+        vault.raiseDelay(10 days);
+        assertEq(vault.delay(), 10 days);
+
+        vm.expectRevert(TimeVault.NotATightening.selector);
+        vault.raiseDelay(10 days);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(31 days)));
+        vault.raiseDelay(31 days);
+        vm.stopPrank();
+    }
+
+    function test_RaiseDelay_DoesNotMovePendingOperations() public {
+        vm.startPrank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        uint64 readyAt = vault.getOperation(id).readyAt;
+        vault.raiseDelay(10 days);
+        vm.stopPrank();
+        assertEq(vault.getOperation(id).readyAt, readyAt);
+    }
+
+    function test_LowerDelay_MustWaitForTheCurrentDelay() public {
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.NotALoosening.selector);
+        vault.queueLowerDelay(DELAY);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(59 minutes)));
+        vault.queueLowerDelay(59 minutes);
+
+        uint256 id = vault.queueLowerDelay(1 hours);
+        assertEq(vault.delay(), DELAY, "delay unchanged until executed");
+
+        // A withdrawal queued in the meantime still gets the old, longer delay.
+        uint256 wid = vault.queueWithdrawal(ETH, friend, 1 ether);
+        assertEq(vault.getOperation(wid).readyAt, block.timestamp + DELAY);
+
+        vm.warp(block.timestamp + DELAY);
+        vault.execute(id);
+        assertEq(vault.delay(), 1 hours);
+        vm.stopPrank();
+    }
+
+    function test_SetOwner_AfterDelay() public {
+        address newOwner = makeAddr("newOwner");
+        vm.prank(owner);
+        uint256 id = vault.queueSetOwner(newOwner);
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vault.execute(id);
+
+        assertEq(vault.owner(), newOwner);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vm.prank(owner);
+        vault.queueWithdrawal(ETH, owner, 1 ether);
+    }
+
+    function test_SetGuardian_AfterDelay_OldGuardianCanVeto() public {
+        address newGuardian = makeAddr("newGuardian");
+        vm.prank(owner);
+        uint256 vetoed = vault.queueSetGuardian(newGuardian);
+        vm.prank(guardian);
+        vault.cancel(vetoed);
+
+        vm.prank(owner);
+        uint256 id = vault.queueSetGuardian(newGuardian);
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vault.execute(id);
+        assertEq(vault.guardian(), newGuardian);
+
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vm.prank(guardian);
+        vault.panic();
+    }
+
+    function test_RoleChanges_RejectInvalidCandidates() public {
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        vault.queueSetOwner(address(0));
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.queueSetOwner(guardian);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.queueSetOwner(recovery);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.queueSetOwner(address(vault));
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.queueSetGuardian(owner);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.queueSetGuardian(recovery);
+        vm.stopPrank();
+    }
+
+    /// Two queued role changes that are each valid alone must not leave owner == guardian.
+    function test_RoleChanges_AreRecheckedAtExecution() public {
+        address shared = makeAddr("shared");
+        vm.startPrank(owner);
+        uint256 setGuardian = vault.queueSetGuardian(shared);
+        uint256 setOwner = vault.queueSetOwner(shared);
+        vm.warp(block.timestamp + DELAY);
+        vault.execute(setGuardian);
+        vm.expectRevert(TimeVault.InvalidRole.selector);
+        vault.execute(setOwner);
+        vm.stopPrank();
+        assertEq(vault.owner(), owner);
+        assertEq(vault.guardian(), shared);
+    }
+
+    // ------------------------------------------------------------------
+    // Path 3: panic and sweep
+    // ------------------------------------------------------------------
+
+    function test_Panic_ByGuardian_FreezesOwner_AndSweepGoesToRecovery() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+
+        vm.expectEmit(true, false, false, false, address(vault));
+        emit TimeVault.Panicked(guardian);
+        vm.prank(guardian);
+        vault.panic();
+        assertTrue(vault.panicked());
+
+        vm.warp(block.timestamp + DELAY);
+        assertFalse(vault.isExecutable(id));
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.execute(id);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.withdrawInstant(ETH, friend, 1);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.queueSetOwner(stranger);
+        vm.stopPrank();
+
+        _sweepAll(stranger);
+        assertEq(recovery.balance, ETH_FUNDS);
+        assertEq(token.balanceOf(recovery), TOKEN_FUNDS);
+        assertEq(address(vault).balance, 0);
+        assertEq(token.balanceOf(address(vault)), 0);
+    }
+
+    function test_Panic_ByOwner() public {
+        vm.prank(owner);
+        vault.panic();
+        assertTrue(vault.panicked());
+    }
+
+    function test_Panic_RejectsStranger_AndSecondPanic() public {
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vm.prank(stranger);
+        vault.panic();
+
+        vm.startPrank(guardian);
+        vault.panic();
+        vm.expectRevert(TimeVault.AlreadyPanicked.selector);
+        vault.panic();
+        vm.stopPrank();
+    }
+
+    function test_PanicWithSecret_AnyoneCanRelay() public {
+        vm.expectRevert(TimeVault.BadSecret.selector);
+        vm.prank(stranger);
+        vault.panicWithSecret(keccak256("wrong"));
+        assertFalse(vault.panicked());
+
+        vm.prank(stranger);
+        vault.panicWithSecret(SECRET);
+        assertTrue(vault.panicked());
+    }
+
+    function test_PanicWithSecret_DisabledWhenHashIsZero() public {
+        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0));
+        vm.expectRevert(TimeVault.BadSecret.selector);
+        v.panicWithSecret(bytes32(0));
+        vm.expectRevert(TimeVault.BadSecret.selector);
+        v.panicWithSecret(SECRET);
+    }
+
+    function test_Sweep_RevertsBeforePanic() public {
+        address[] memory assets = new address[](1);
+        assets[0] = ETH;
+        vm.expectRevert(TimeVault.NotPanicked.selector);
+        vault.sweep(assets);
+    }
+
+    function test_Sweep_ForwardsLateDeposits() public {
+        vm.prank(guardian);
+        vault.panic();
+        _sweepAll(stranger);
+
+        vm.deal(address(vault), 3 ether);
+        token.mint(address(vault), 5e18);
+        _sweepAll(stranger);
+        assertEq(recovery.balance, ETH_FUNDS + 3 ether);
+        assertEq(token.balanceOf(recovery), TOKEN_FUNDS + 5e18);
+    }
+
+    // ------------------------------------------------------------------
+    // Reentrancy
+    // ------------------------------------------------------------------
+
+    /// The owner is a contract that tries to withdraw again while it is being paid.
+    function test_Reentrancy_InstantWithdrawalCannotBeNested() public {
+        ReentrantCaller evil = new ReentrantCaller();
+        TimeVault v = new TimeVault(address(evil), guardian, recovery, DELAY, 0);
+        vm.deal(address(v), 10 ether);
+
+        (bool queued, bytes memory ret) =
+            evil.call(address(v), abi.encodeCall(TimeVault.queueRaiseLimit, (ETH, 2 ether)));
+        assertTrue(queued);
+        uint256 id = abi.decode(ret, (uint256));
+        vm.warp(block.timestamp + DELAY);
+        (bool executed,) = evil.call(address(v), abi.encodeCall(TimeVault.execute, (id)));
+        assertTrue(executed);
+        vm.warp(block.timestamp + 1 days);
+
+        // Without reentry the payment works.
+        (bool plain,) =
+            evil.call(address(v), abi.encodeCall(TimeVault.withdrawInstant, (ETH, address(evil), 0.5 ether)));
+        assertTrue(plain);
+
+        // With reentry armed, the nested call hits the guard and the whole withdrawal reverts.
+        evil.arm(address(v), abi.encodeCall(TimeVault.withdrawInstant, (ETH, address(evil), 0.5 ether)));
+        (bool nested, bytes memory err) =
+            evil.call(address(v), abi.encodeCall(TimeVault.withdrawInstant, (ETH, address(evil), 0.5 ether)));
+        assertFalse(nested);
+        assertEq(bytes4(err), TimeVault.EthTransferFailed.selector);
+        assertFalse(evil.reentrySucceeded());
+        assertEq(address(evil).balance, 0.5 ether);
+    }
+
+    // ------------------------------------------------------------------
+    // Attack scenarios
+    // ------------------------------------------------------------------
+
+    /// The owner key is stolen. With the default zero instant limit the thief gets nothing.
+    function test_Scenario_StolenOwnerKey_ThiefGetsNothing() public {
+        // The thief queues a full drain and tries to switch the delay off.
+        vm.startPrank(owner);
+        uint256 drainEth = vault.queueWithdrawal(ETH, attacker, ETH_FUNDS);
+        uint256 drainToken = vault.queueWithdrawal(address(token), attacker, TOKEN_FUNDS);
+        vault.queueLowerDelay(1 hours);
+        vault.queueSetGuardian(attacker);
+        vm.expectRevert();
+        vault.execute(drainEth);
+        vm.expectRevert();
+        vault.withdrawInstant(ETH, attacker, 1);
+        vm.stopPrank();
+
+        // The guardian sees the queued operations one day later, well inside the delay.
+        vm.warp(block.timestamp + 1 days);
+        vm.prank(guardian);
+        vault.panic();
+        _sweepAll(guardian);
+
+        // Even after the delay has passed, nothing the thief queued can run.
+        vm.warp(block.timestamp + DELAY);
+        vm.startPrank(owner);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.execute(drainEth);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vault.execute(drainToken);
+        vm.stopPrank();
+
+        assertEq(attacker.balance, 0);
+        assertEq(token.balanceOf(attacker), 0);
+        assertEq(recovery.balance, ETH_FUNDS);
+        assertEq(token.balanceOf(recovery), TOKEN_FUNDS);
+    }
+
+    /// With a non-zero instant limit the loss is bounded by the rate limit and the reaction time.
+    function test_Scenario_StolenOwnerKey_LossBoundedByInstantLimit() public {
+        _raiseLimit(ETH, 1 ether);
+        vm.warp(block.timestamp + 1 days);
+
+        // Theft begins. The thief drains the bucket as fast as it refills for 6 hours.
+        vm.startPrank(owner);
+        vault.withdrawInstant(ETH, attacker, 1 ether);
+        vm.expectRevert();
+        vault.withdrawInstant(ETH, attacker, 1);
+        vm.warp(block.timestamp + 6 hours);
+        vault.withdrawInstant(ETH, attacker, vault.availableInstant(ETH));
+        vm.stopPrank();
+
+        vm.prank(guardian);
+        vault.panic();
+        _sweepAll(guardian);
+
+        // limit (full bucket) + limit * 6h / 24h
+        assertEq(attacker.balance, 1.25 ether);
+        assertEq(recovery.balance, ETH_FUNDS - 1.25 ether);
+    }
+
+    /// The guardian key is stolen. It cannot take funds; the worst case is a forced panic.
+    function test_Scenario_StolenGuardianKey_CanOnlyDelayOrPanic() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+
+        vm.startPrank(guardian);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.queueWithdrawal(ETH, attacker, 1 ether);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.withdrawInstant(ETH, attacker, 1);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.execute(id);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.queueSetOwner(attacker);
+        vault.cancel(id); // griefing only
+        vault.panic(); // sends the owner's funds to the owner's own recovery address
+        vm.stopPrank();
+
+        _sweepAll(guardian);
+        assertEq(attacker.balance, 0);
+        assertEq(recovery.balance, ETH_FUNDS);
+    }
+
+    /// A griefing guardian cancels every withdrawal. The owner is not held hostage: it can panic
+    /// itself and collect the funds at the recovery address.
+    function test_Scenario_GriefingGuardian_OwnerEscapesByPanic() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.prank(guardian);
+        vault.cancel(id);
+
+        vm.prank(owner);
+        vault.panic();
+        _sweepAll(owner);
+        assertEq(recovery.balance, ETH_FUNDS);
+    }
+
+    /// Model of a future in which elliptic-curve keys can be forged: the attacker controls BOTH
+    /// the owner and the guardian key. The hash-locked panic secret does not rely on signatures,
+    /// so the real user can still pull the funds to the recovery address before the delay ends.
+    function test_Scenario_BothKeysForged_HashSecretStillSaves() public {
+        vm.prank(owner);
+        uint256 drain = vault.queueWithdrawal(ETH, attacker, ETH_FUNDS);
+
+        // The forged guardian will not cancel. The user reveals the secret through any relayer.
+        vm.warp(block.timestamp + DELAY - 1);
+        vm.prank(stranger);
+        vault.panicWithSecret(SECRET);
+        _sweepAll(stranger);
+
+        vm.warp(block.timestamp + 1);
+        vm.expectRevert(TimeVault.VaultPanicked.selector);
+        vm.prank(owner);
+        vault.execute(drain);
+
+        assertEq(attacker.balance, 0);
+        assertEq(recovery.balance, ETH_FUNDS);
+    }
+
+    // ------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------
+
+    function _raiseLimit(address asset, uint256 newLimit) internal {
+        vm.prank(owner);
+        uint256 id = vault.queueRaiseLimit(asset, newLimit);
+        vm.warp(block.timestamp + vault.delay());
+        vm.prank(owner);
+        vault.execute(id);
+    }
+
+    function _sweepAll(address caller) internal {
+        address[] memory assets = new address[](2);
+        assets[0] = ETH;
+        assets[1] = address(token);
+        vm.prank(caller);
+        vault.sweep(assets);
+    }
+}

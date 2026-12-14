@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sum 보안 예산 시뮬레이터</title>
+<meta name="claude:search" content="자체 L1 블록체인이 스스로의 보안 비용을 감당할 수 있는지 계산해 보는 한국어 시뮬레이터입니다. 수요, 매출 배수, 스테이킹 비율, validator 운영비를 슬라이더로 바꾸면 안전 여유, 소각률과 발행률, 유지 가능한 validator 수가 10년 그래프로 다시 그려집니다. 계산자 모양의 눈금과 고정폭 숫자를 쓴 계측기 느낌의 화면입니다. 토큰 이코노믹스 계산기, security budget calculator, burn-and-mint 모델.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: control rail on the left; on the right a slide-rule verdict, a four-row ledger, then three charts */
+  --paper: #e8edf0;
+  --panel: #f5f8f9;
+  --ink: #10212b;
+  --muted: #53656f;
+  --rule: #c2cdd3;
+  --accent: #0a6f96;
+  --good: #1c7648;
+  --bad: #b5421f;
+  --good-soft: rgba(28, 118, 72, .13);
+  --bad-soft: rgba(181, 66, 31, .13);
+  --font-display: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+  --font-body: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c161c; --panel: #12202a; --ink: #e2eaee; --muted: #8fa3ad; --rule: #293c47;
+    --accent: #58c1e6; --good: #62c48e; --bad: #ff8d66;
+    --good-soft: rgba(98, 196, 142, .16); --bad-soft: rgba(255, 141, 102, .16);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0c161c; --panel: #12202a; --ink: #e2eaee; --muted: #8fa3ad; --rule: #293c47;
+  --accent: #58c1e6; --good: #62c48e; --bad: #ff8d66;
+  --good-soft: rgba(98, 196, 142, .16); --bad-soft: rgba(255, 141, 102, .16);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; display: flex; flex-direction: column; gap: 28px; }
+.mast { display: flex; flex-direction: column; gap: 8px; max-width: 46rem; }
+.eyebrow { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.22; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 38rem; }
+.bench { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+
+/* rail */
+.rail { display: flex; flex-direction: column; gap: 18px; border-top: 2px solid var(--ink); padding-top: 14px; }
+@media (min-width: 861px) { .rail { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 8px; } }
+.rail h2 { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.presets { display: flex; flex-direction: column; gap: 10px; }
+.preset-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.preset-row span { font-size: 13px; color: var(--muted); min-width: 4.2em; }
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.seg button {
+  font: 500 13px/1 var(--font-body); color: var(--ink); background: transparent; border: 0; border-right: 1px solid var(--ink);
+  padding: 7px 10px; cursor: pointer;
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible, input[type="range"]:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--rule); width: 100%; padding-bottom: 4px; }
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; }
+.ctl label { font-size: 14px; font-weight: 500; }
+.ctl output { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.ctl input { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
+.ctl .hint { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+/* readout */
+.readout { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+.verdict { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.verdict-head { display: flex; align-items: flex-end; gap: 20px 28px; flex-wrap: wrap; }
+.big { font-family: var(--font-mono); font-weight: 500; font-size: clamp(64px, 11vw, 112px); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.big.is-bad { color: var(--bad); } .big.is-good { color: var(--good); }
+.verdict-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 20rem; max-width: 36rem; padding-bottom: 6px; }
+.verdict-text .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0; }
+.verdict-text p { margin: 0; }
+.verdict-text .call { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.35; text-wrap: balance; }
+#rule { width: 100%; height: auto; display: block; }
+#rule .marker { transition: transform .25s ease; }
+@media (prefers-reduced-motion: reduce) { #rule .marker { transition: none; } }
+
+.ledger { display: flex; flex-direction: column; }
+.ledger h2, .charts h2, .limits h2 { margin: 0 0 8px; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.row { display: grid; grid-template-columns: 4.6em minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 4px 14px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--rule); }
+.row:last-child { border-bottom: 1px solid var(--rule); }
+@media (max-width: 560px) { .row { grid-template-columns: 4.6em minmax(0, 1fr); } .row .now { grid-column: 2; } }
+.pill { font: 500 12px/1 var(--font-mono); padding: 5px 0; text-align: center; border-radius: 2px; border: 1px solid currentColor; }
+.pill.pass { color: var(--good); background: var(--good-soft); }
+.pill.fail { color: var(--bad); background: var(--bad-soft); }
+.row .what { font-weight: 600; }
+.row .what code { display: block; font: 400 12px/1.5 var(--font-mono); color: var(--muted); }
+.row .now { font-variant-numeric: tabular-nums; }
+.row .now b { font-family: var(--font-mono); font-weight: 500; }
+.row .now small { display: block; font-size: 13px; color: var(--muted); }
+
+.charts { display: flex; flex-direction: column; gap: 26px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+figcaption { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+figure .sub { margin: 0; font-size: 13px; color: var(--muted); }
+.plot { width: 100%; min-width: 0; }
+.plot svg { display: block; width: 100%; height: auto; }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+svg .lab { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-accent { stroke: var(--accent); } svg .f-accent { fill: var(--accent); }
+svg .s-bad { stroke: var(--bad); } svg .f-bad { fill: var(--bad); }
+svg .s-muted { stroke: var(--muted); } svg .f-muted { fill: var(--muted); }
+svg .f-good { fill: var(--good); }
+svg .f-quiet { fill: var(--rule); }
+svg .t-accent { fill: var(--accent); } svg .t-bad { fill: var(--bad); } svg .t-good { fill: var(--good); }
+
+.limits dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.limits div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); }
+.limits dt { font-size: 13px; color: var(--muted); }
+.limits dd { margin: 2px 0 0; font-family: var(--font-mono); font-weight: 500; font-size: 22px; font-variant-numeric: tabular-nums; }
+.notes { font-size: 13px; color: var(--muted); max-width: 44rem; display: flex; flex-direction: column; gap: 6px; }
+.notes p { margin: 0; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">SUM V1 · 보안 예산 계산기</p>
+    <h1>자체 체인은 언제 제 몫의 보안을 살 수 있나</h1>
+    <p class="lede">데이터 수요로 운영되는 L1을 가정하고, 체인을 공격하는 비용과 공격해서 얻는 이익을 10년 동안 견줍니다. 왼쪽 값을 움직이면 전부 다시 계산됩니다. 수치는 모두 학습용 가정입니다.</p>
+  </header>
+
+  <div class="bench">
+    <aside class="rail" aria-label="가정">
+      <div class="presets">
+        <h2>빠른 설정</h2>
+        <div class="preset-row"><span>수요</span><div class="seg" id="seg-scenario"></div></div>
+        <div class="preset-row"><span>토큰 설계</span><div class="seg" id="seg-design"></div></div>
+        <div class="preset-row"><span>배수 k</span><div class="seg" id="seg-k"></div></div>
+      </div>
+      <div id="controls"></div>
+    </aside>
+
+    <main class="readout">
+      <section class="verdict" aria-live="polite">
+        <div class="verdict-head">
+          <div class="big" id="big">0.27</div>
+          <div class="verdict-text">
+            <p class="k">10년차 안전 여유 = 공격 비용 ÷ 공격 이익</p>
+            <p class="call" id="call"></p>
+            <p id="gates"></p>
+          </div>
+        </div>
+        <svg id="rule" viewBox="0 0 640 64" role="img" aria-label="안전 여유 눈금. 1보다 작으면 공격이 이익"></svg>
+      </section>
+
+      <section class="ledger">
+        <h2>관문 4개 (10년차 기준)</h2>
+        <div id="ledger"></div>
+      </section>
+
+      <section class="charts">
+        <h2>10년 경로</h2>
+        <figure>
+          <figcaption id="c1-title"></figcaption>
+          <p class="sub">거짓 판정을 확정하는 데 드는 비용과, 그 데이터로 정산되는 계약의 가치. 세로축은 로그 눈금.</p>
+          <div class="plot" id="c1"></div>
+        </figure>
+        <figure>
+          <figcaption id="c2-title"></figcaption>
+          <p class="sub">유통량 대비 한 해 소각량과 발행량(BME + staking). 세로축은 로그 눈금.</p>
+          <div class="plot" id="c2"></div>
+        </figure>
+        <figure>
+          <figcaption id="c3-title"></figcaption>
+          <p class="sub">운영자 몫으로 한 해 운영비를 댈 수 있는 validator 수.</p>
+          <div class="plot" id="c3"></div>
+        </figure>
+      </section>
+
+      <section class="limits">
+        <h2>출시 프리미엄이 사라진 뒤의 한계</h2>
+        <dl id="limits"></dl>
+      </section>
+
+      <section class="notes">
+        <p>고정한 가정: 출시 때 유통량 85M SUM, 나머지 565M은 4년에 걸쳐 풀림, BME 발행은 연 60M에서 10M으로 10년간 줄어듦.</p>
+        <p>유통 시총을 <code>k × 수요 + 프리미엄</code>으로 두는 것은 단순화입니다. 실제 시장은 서사와 유동성에 더 크게 움직입니다. 예측이나 투자 판단의 근거로 쓰지 마세요.</p>
+        <p>모델의 근거와 선례 검증은 <a href="../../docs/sum-v1-research-note.md">Sum v1 연구 노트</a>에 있습니다.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const YEARS = 10;
+  const FIXED = { tgeFloat: 85e6, vestTotal: 565e6, vestYears: 4, bmeFirst: 60e6, bmeLast: 10e6 };
+  const DEFAULTS = { d0: 2e5, g: 0.5, k: 20, p0: 20e6, half: 2, s: 0.4, L: 20, delta: 1, n: 25, opex: 20000, take: 0.15, fee: 0, stakeFirst: 30e6, stakeLast: 20e6 };
+
+  // ---------- formatting ----------
+  const usd = v => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return '$' + (v / 1e9).toFixed(a >= 1e10 ? 0 : 1) + 'B';
+    if (a >= 1e6) return '$' + (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
+    if (a >= 1e3) return '$' + (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'K';
+    return '$' + v.toFixed(a >= 10 ? 0 : 2);
+  };
+  const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
+  const pctAuto = v => (v * 100).toFixed(v < 0.1 ? 1 : 0) + '%';
+  const num = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  const tok = v => (v / 1e6).toFixed(0) + 'M SUM';
+
+  // ---------- model (same arithmetic as sim.py) ----------
+  const lin = (first, last, t) => first + (last - first) * (t - 1) / (YEARS - 1);
+  function simulate(p) {
+    const rows = [];
+    let supply = p.tgeFloat;
+    for (let t = 1; t <= YEARS; t++) {
+      const demand = p.d0 * Math.pow(1 + p.g, t - 1);
+      const premium = p.p0 * Math.pow(0.5, (t - 1) / p.half);
+      const mcap = p.k * demand + premium;
+      const unlock = t <= p.vestYears ? p.vestTotal / p.vestYears : 0;
+      const bme = lin(p.bmeFirst, p.bmeLast, t);
+      const stk = lin(p.stakeFirst, p.stakeLast, t);
+      const gross = unlock + bme + stk;
+      const mid = supply + 0.5 * gross;
+      const price = mcap / mid;
+      const burn = (1 - p.fee) * demand / price;
+      const end = Math.max(supply + gross - burn, 1);
+      const cocFalse = p.delta * p.s * mcap * 2 / 3;
+      const pfc = p.L * demand;
+      const dilution = stk * price;
+      const feeUsd = p.fee * demand;
+      rows.push({
+        year: t, demand, mcap, price,
+        burnShare: burn / mid, emisShare: (bme + stk) / mid, stakeRate: stk / mid,
+        cocFalse, pfc, margin: cocFalse / pfc,
+        secRatio: (dilution + feeUsd) / demand,
+        validators: Math.floor(p.take * (dilution + feeUsd) / p.opex),
+      });
+      supply = end;
+    }
+    return rows;
+  }
+  const firstFrom = (rows, test) => { for (let i = 0; i < rows.length; i++) if (rows.slice(i).every(test)) return rows[i].year; return null; };
+
+  // ---------- controls ----------
+  const CTL = [
+    { id: 'd0', group: '수요', label: '첫해 수요 D', hint: '1년 동안 Data Credit에 쓰이는 달러', log: true, min: 1e4, max: 5e6, fmt: usd },
+    { id: 'g', group: '수요', label: '연 성장률 g', hint: '수요가 해마다 자라는 비율', min: 0, max: 1.5, step: 0.05, fmt: pct },
+    { id: 'k', group: '시장', label: '매출 배수 k', hint: '유통 시총이 연 매출의 몇 배인가. Helium 약 13, Akash 약 170', log: true, min: 3, max: 200, fmt: v => num(v) + '배' },
+    { id: 'p0', group: '시장', label: '출시 프리미엄', hint: '수요와 상관없이 붙는 초기 시총', min: 0, max: 1e8, step: 1e6, fmt: usd },
+    { id: 'half', group: '시장', label: '프리미엄 반감기', hint: '프리미엄이 절반이 되는 데 걸리는 햇수', min: 0.5, max: 5, step: 0.5, fmt: v => v.toFixed(1) + '년' },
+    { id: 's', group: '보안', label: '스테이킹 비율 s', hint: '유통량 가운데 담보로 묶인 비율', min: 0.1, max: 0.8, step: 0.05, fmt: pct },
+    { id: 'L', group: '보안', label: '의존 계약 배수 L', hint: 'Sum 데이터로 정산되는 계약 가치가 연 매출의 몇 배인가', log: true, min: 1, max: 200, fmt: v => num(v) + '배' },
+    { id: 'delta', group: '보안', label: '공격자 손실 비율 δ', hint: '공격한 뒤 공격자가 잃는 stake 가치의 비율', min: 0.1, max: 1, step: 0.05, fmt: pct },
+    { id: 'n', group: 'validator', label: '목표 validator 수', hint: '', min: 4, max: 100, step: 1, fmt: v => v + '곳' },
+    { id: 'opex', group: 'validator', label: '한 곳의 연 운영비', hint: '서버와 사람에 드는 비용', log: true, min: 2000, max: 100000, fmt: usd },
+    { id: 'take', group: 'validator', label: '운영자 몫', hint: '보상 가운데 운영자가 갖는 비율', min: 0.05, max: 0.3, step: 0.01, fmt: pct },
+    { id: 'fee', group: '토큰 설계', label: '매출 중 validator 몫', hint: '태우지 않고 validator에게 주는 매출 비율', min: 0, max: 0.5, step: 0.05, fmt: pct },
+    { id: 'stakeFirst', group: '토큰 설계', label: 'staking 발행, 1년차', hint: '', min: 0, max: 40e6, step: 1e6, fmt: tok },
+    { id: 'stakeLast', group: '토큰 설계', label: 'staking 발행, 10년차', hint: '', min: 0, max: 40e6, step: 1e6, fmt: tok },
+  ];
+  const PRESETS = {
+    'seg-scenario': [
+      { name: 'Bear', set: { d0: 5e4, g: 0.2 } },
+      { name: 'Base', set: { d0: 2e5, g: 0.5 } },
+      { name: 'Bull', set: { d0: 5e5, g: 0.8 } },
+    ],
+    'seg-design': [
+      { name: 'v0 초안', set: { fee: 0, stakeFirst: 30e6, stakeLast: 20e6, n: 25 } },
+      { name: 'v1 변경안', set: { fee: 0.2, stakeFirst: 20e6, stakeLast: 5e6, n: 10 } },
+    ],
+    'seg-k': [
+      { name: 'Helium 13', set: { k: 13 } },
+      { name: '기본 20', set: { k: 20 } },
+      { name: 'Akash 170', set: { k: 170 } },
+    ],
+  };
+  const SLIDER_MAX = 1000;
+  const toSlider = (c, v) => c.log ? Math.round(Math.log(v / c.min) / Math.log(c.max / c.min) * SLIDER_MAX) : v;
+  const fromSlider = (c, raw) => c.log ? Number((c.min * Math.pow(c.max / c.min, raw / SLIDER_MAX)).toPrecision(2)) : Number(raw);
+
+  let state = { ...DEFAULTS };
+  const $ = id => document.getElementById(id);
+
+  function buildControls() {
+    const host = $('controls');
+    host.style.display = 'flex'; host.style.flexDirection = 'column'; host.style.gap = '20px';
+    const groups = [...new Set(CTL.map(c => c.group))];
+    host.innerHTML = groups.map(g => `<fieldset><legend>${g}</legend>${CTL.filter(c => c.group === g).map(c => `
+      <div class="ctl">
+        <label for="in-${c.id}">${c.label}</label><output id="out-${c.id}" for="in-${c.id}"></output>
+        <input type="range" id="in-${c.id}" min="${c.log ? 0 : c.min}" max="${c.log ? SLIDER_MAX : c.max}" step="${c.log ? 1 : c.step}">
+        ${c.hint ? `<p class="hint">${c.hint}</p>` : ''}
+      </div>`).join('')}</fieldset>`).join('');
+    CTL.forEach(c => $('in-' + c.id).addEventListener('input', e => { state[c.id] = fromSlider(c, e.target.value); render(false); }));
+    Object.entries(PRESETS).forEach(([segId, list]) => {
+      $(segId).innerHTML = list.map((p, i) => `<button type="button" id="${segId}-${i}" aria-pressed="false">${p.name}</button>`).join('');
+      list.forEach((p, i) => $(`${segId}-${i}`).addEventListener('click', () => { Object.assign(state, p.set); render(true); }));
+    });
+  }
+  function syncControls(moveSliders) {
+    CTL.forEach(c => {
+      if (moveSliders) $('in-' + c.id).value = toSlider(c, state[c.id]);
+      $('out-' + c.id).textContent = c.fmt(state[c.id]);
+    });
+    Object.entries(PRESETS).forEach(([segId, list]) => list.forEach((p, i) => {
+      const on = Object.entries(p.set).every(([key, v]) => Math.abs(state[key] - v) <= Math.abs(v) * 1e-9);
+      $(`${segId}-${i}`).setAttribute('aria-pressed', String(on));
+    }));
+  }
+
+  // ---------- slide rule ----------
+  function drawRule(margin) {
+    const x0 = 16, x1 = 624, lo = Math.log10(0.05), hi = Math.log10(20);
+    const x = v => x0 + (Math.log10(v) - lo) / (hi - lo) * (x1 - x0);
+    const clamped = Math.min(Math.max(margin, 0.05), 20);
+    const minor = [0.05, 0.06, 0.07, 0.08, 0.09, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20];
+    const major = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
+    const good = margin >= 1;
+    $('rule').innerHTML = `
+      <rect x="${x0}" y="14" width="${x(1) - x0}" height="16" fill="var(--bad-soft)"></rect>
+      <rect x="${x(1)}" y="14" width="${x1 - x(1)}" height="16" fill="var(--good-soft)"></rect>
+      ${minor.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="30" y2="${major.includes(v) ? 40 : 35}" class="axis"></line>`).join('')}
+      ${major.map(v => `<text x="${x(v)}" y="54" text-anchor="middle">${v}</text>`).join('')}
+      <line x1="${x0}" x2="${x1}" y1="30" y2="30" class="axis"></line>
+      <text x="${x(1) - 8}" y="26" text-anchor="end" class="t-bad">공격이 이익</text>
+      <text x="${x(1) + 8}" y="26" class="t-good">공격이 손해</text>
+      <g class="marker" style="transform: translateX(${x(clamped)}px)">
+        <line x1="0" x2="0" y1="2" y2="40" stroke="${good ? 'var(--good)' : 'var(--bad)'}" stroke-width="2.5"></line>
+        <path d="M -6 0 L 6 0 L 0 9 Z" fill="${good ? 'var(--good)' : 'var(--bad)'}"></path>
+      </g>`;
+  }
+
+  // ---------- charts ----------
+  const yearLabel = t => t === 1 ? '1년차' : String(t);
+  function frame(el, height) {
+    const W = Math.max(300, Math.round(el.clientWidth || 640));
+    return { W, H: height, mL: 48, mR: W < 480 ? 86 : 112, mT: 12, mB: 26 };
+  }
+  function lineChart(el, series, fmtTick, fmtVal, label) {
+    const f = frame(el, 230), { W, H, mL, mR, mT, mB } = f;
+    const all = series.flatMap(s => s.values).filter(v => v > 0);
+    let lo = Math.floor(Math.log10(Math.min(...all))), hi = Math.ceil(Math.log10(Math.max(...all)));
+    if (hi === lo) hi = lo + 1;
+    const x = t => mL + (t - 1) / (YEARS - 1) * (W - mL - mR);
+    const y = v => H - mB - (Math.log10(Math.max(v, Math.pow(10, lo))) - lo) / (hi - lo) * (H - mT - mB);
+    const ticks = []; for (let e = lo; e <= hi; e++) ticks.push(Math.pow(10, e));
+    const ends = series.map(s => ({ s, y: y(s.values[YEARS - 1]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 26) { const mid = (ends[i].y + ends[i - 1].y) / 2; ends[i - 1].y = mid - 13; ends[i].y = mid + 13; }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
+      ${ticks.map(t => `<line class="grid" x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}"></line><text x="${mL - 6}" y="${y(t) + 4}" text-anchor="end">${fmtTick(t)}</text>`).join('')}
+      <line class="axis" x1="${mL}" x2="${W - mR}" y1="${H - mB}" y2="${H - mB}"></line>
+      ${Array.from({ length: YEARS }, (_, i) => `<text x="${x(i + 1)}" y="${H - 8}" text-anchor="middle">${yearLabel(i + 1)}</text>`).join('')}
+      ${series.map(s => `<polyline fill="none" class="s-${s.tone}" stroke-width="${s.tone === 'muted' ? 1.75 : 2.5}" stroke-linejoin="round" points="${s.values.map((v, i) => `${x(i + 1)},${y(v)}`).join(' ')}"></polyline>
+        ${s.values.map((v, i) => `<circle class="f-${s.tone}" cx="${x(i + 1)}" cy="${y(v)}" r="3"><title>${i + 1}년차 ${s.name}: ${fmtVal(v)}</title></circle>`).join('')}`).join('')}
+      ${ends.map(e => `<text class="lab" x="${W - mR + 8}" y="${e.y - 1}">${e.s.name}</text><text class="lab t-${e.s.tone === 'muted' ? 'none' : e.s.tone}" x="${W - mR + 8}" y="${e.y + 12}">${fmtVal(e.s.values[YEARS - 1])}</text>`).join('')}
+    </svg>`;
+  }
+  function barChart(el, values, target, label) {
+    const f = frame(el, 220), { W, H, mL, mR, mT, mB } = f;
+    const peak = Math.max(target, ...values) * 1.18 || 1;
+    const band = (W - mL - mR) / YEARS, bw = Math.min(34, band * 0.6);
+    const x = i => mL + i * band + band / 2;
+    const y = v => H - mB - v / peak * (H - mT - mB);
+    const labelY = v => { const base = y(v) - 5, line = y(target); return line > base - 14 && line < base + 3 ? line - 6 : base; };
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
+      ${values.map((v, i) => `<rect class="${v >= target ? 'f-good' : 'f-quiet'}" x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${H - mB - y(v)}"><title>${i + 1}년차: ${v}곳</title></rect>
+        <text class="lab" x="${x(i)}" y="${labelY(v)}" text-anchor="middle">${v}</text>
+        <text x="${x(i)}" y="${H - 8}" text-anchor="middle">${yearLabel(i + 1)}</text>`).join('')}
+      <line class="axis" x1="${mL}" x2="${W - mR}" y1="${H - mB}" y2="${H - mB}"></line>
+      <line class="s-muted" stroke-dasharray="4 3" x1="${mL}" x2="${W - mR}" y1="${y(target)}" y2="${y(target)}"></line>
+      <text class="lab" x="${W - mR + 8}" y="${y(target) + 4}">목표 ${target}곳</text>
+    </svg>`;
+  }
+
+  // ---------- render ----------
+  let last = null;
+  function render(moveSliders) {
+    const p = { ...FIXED, ...state };
+    const rows = simulate(p), end = rows[YEARS - 1];
+    last = rows;
+    syncControls(moveSliders);
+
+    const safe = end.margin >= 1;
+    $('big').textContent = end.margin >= 100 ? '99+' : end.margin.toFixed(2);
+    $('big').className = 'big ' + (safe ? 'is-good' : 'is-bad');
+    $('call').textContent = `공격 비용 ${usd(end.cocFalse)}, 공격 이익 ${usd(end.pfc)}. ${safe ? '공격하면 손해입니다.' : '공격이 이익입니다.'}`;
+    drawRule(end.margin);
+
+    const safeYears = rows.filter(r => r.margin >= 1).map(r => r.year);
+    const secFrom = firstFrom(rows, r => r.secRatio <= 1);
+    const deflFrom = firstFrom(rows, r => r.burnShare > r.emisShare);
+    const valFrom = firstFrom(rows, r => r.validators >= p.n);
+    const since = y => y === null ? '10년 안에 닿지 못함' : y === 1 ? '첫해부터' : `${y}년차부터`;
+    const span = ys => ys.length === 0 ? '안전한 해 없음' : ys.length === YEARS ? '10년 내내 안전' : `안전한 해: ${ys[0] === ys[ys.length - 1] ? ys[0] + '년차' : ys[0] + '~' + ys[ys.length - 1] + '년차'}`;
+    const gates = [
+      { pass: safe, what: '공격이 손해다', code: 'δ × (2/3) × s × 시총 ≥ L × 수요', now: `안전 여유 <b>${end.margin.toFixed(2)}</b>`, note: span(safeYears) },
+      { pass: end.secRatio <= 1, what: '보안 지출이 매출보다 작다', code: 'staking 희석 + 매출 배분 ≤ 매출', now: `매출 $1당 <b>$${end.secRatio.toFixed(2)}</b>`, note: since(secFrom) },
+      { pass: end.burnShare > end.emisShare, what: '공급이 줄어든다', code: '소각률 > 발행률', now: `소각 <b>${pct(end.burnShare, 1)}</b>, 발행 <b>${pct(end.emisShare, 1)}</b>`, note: since(deflFrom) },
+      { pass: end.validators >= p.n, what: `validator ${p.n}곳이 버틴다`, code: '운영자 수입 ≥ 목표 수 × 운영비', now: `<b>${end.validators}곳</b> 유지 가능`, note: since(valFrom) },
+    ];
+    const passed = gates.filter(g => g.pass).length;
+    $('gates').textContent = `10년차 기준으로 관문 4개 가운데 ${passed}개를 통과합니다.`;
+    $('ledger').innerHTML = gates.map(g => `<div class="row"><span class="pill ${g.pass ? 'pass' : 'fail'}">${g.pass ? '통과' : '미달'}</span><div class="what">${g.what}<code>${g.code}</code></div><div class="now">${g.now}<small>${g.note}</small></div></div>`).join('');
+
+    const unsafe = rows.filter(r => r.margin < 1).map(r => r.year);
+    $('c1-title').textContent = unsafe.length === 0 ? '10년 내내 공격 비용이 공격 이익보다 크다'
+      : unsafe.length === YEARS ? '첫해부터 공격 이익이 공격 비용보다 크다'
+      : unsafe[unsafe.length - 1] === YEARS && unsafe.length === YEARS - unsafe[0] + 1 ? `${unsafe[0]}년차부터 공격 이익이 공격 비용을 넘는다`
+      : `10년 가운데 ${unsafe.length}해는 공격 이익이 더 크다`;
+    $('c2-title').textContent = deflFrom === null ? '10년 안에 소각이 발행을 넘지 못한다' : deflFrom === 1 ? '첫해부터 소각이 발행보다 많다' : `${deflFrom}년차부터 소각이 발행보다 많다`;
+    const vmin = Math.min(...rows.map(r => r.validators));
+    $('c3-title').textContent = valFrom === null ? `10년 안에 ${p.n}곳을 유지하지 못한다 (가장 적은 해 ${vmin}곳)` : valFrom === 1 ? `첫해부터 ${p.n}곳을 유지할 수 있다` : `${valFrom}년차부터 ${p.n}곳을 유지할 수 있다 (그 전 최저 ${vmin}곳)`;
+    drawCharts(rows, p);
+
+    const i = end.stakeRate, e = end.emisShare;
+    const lim = [
+      ['L의 천장', num(p.delta * 2 / 3 * p.s * p.k) + '배'],
+      [`validator ${p.n}곳에 필요한 수요`, usd(p.n * p.opex / (p.take * (i * p.k + p.fee))) + '/년'],
+      ['공급이 줄어드는 k', (1 - p.fee) / e >= 1000 ? '제한 없음' : num((1 - p.fee) / e) + '배 미만'],
+      ['보안 지출이 매출 안에 드는 k', i === 0 ? '제한 없음' : num((1 - p.fee) / i) + '배 이하'],
+    ];
+    $('limits').innerHTML = lim.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('');
+  }
+  function drawCharts(rows, p) {
+    const usdTick = v => usd(v).replace('.0', '');
+    lineChart($('c1'), [
+      { name: '공격 비용', tone: 'accent', values: rows.map(r => r.cocFalse) },
+      { name: '공격 이익', tone: 'bad', values: rows.map(r => r.pfc) },
+    ], usdTick, usd, '공격 비용과 공격 이익의 10년 경로');
+    lineChart($('c2'), [
+      { name: '소각률', tone: 'accent', values: rows.map(r => r.burnShare) },
+      { name: '발행률', tone: 'muted', values: rows.map(r => r.emisShare) },
+    ], v => (v * 100 >= 1 ? (v * 100).toFixed(0) : (v * 100).toPrecision(1)) + '%', v => pct(v, 1), '소각률과 발행률의 10년 경로');
+    barChart($('c3'), rows.map(r => r.validators), p.n, '유지 가능한 validator 수의 10년 경로');
+  }
+
+  function start(saved) {
+    if (saved && typeof saved === 'object') CTL.forEach(c => { if (typeof saved[c.id] === 'number') state[c.id] = saved[c.id]; });
+    buildControls();
+    render(true);
+    if ('ResizeObserver' in window) {
+      let w = 0;
+      new ResizeObserver(() => { const now = $('c1').clientWidth; if (now !== w && last) { w = now; drawCharts(last, { ...FIXED, ...state }); } }).observe($('c1'));
+    }
+    window.claude?.hot?.snapshot?.(() => state);
+  }
+  window.__sumModel = { simulate, FIXED, DEFAULTS };
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>

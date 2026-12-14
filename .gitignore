@@ -1,0 +1,22 @@
+# Foundry build output and dependencies (install with `forge install --no-git`, see gnomon-prototype/README.md)
+gnomon-prototype/out/
+gnomon-prototype/cache/
+gnomon-prototype/broadcast/
+gnomon-prototype/lib/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Never commit secrets
+.env
+.env.*
+*.key
+*.pem
+keystore/
