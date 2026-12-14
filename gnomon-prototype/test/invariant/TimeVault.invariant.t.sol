@@ -43,7 +43,7 @@ contract VaultHandler is Test {
     }
 
     function warp(uint256 dt) external useClock {
-        currentTime += bound(dt, 0, 2 days);
+        currentTime += bound(dt, 0, 4 days);
         vm.warp(currentTime);
     }
 
@@ -100,7 +100,7 @@ contract TimeVaultInvariantTest is Test {
     address internal constant ETH = address(0);
     uint256 internal constant FUNDS = 1_000 ether;
     uint256 internal constant LIMIT = 1 ether;
-    uint64 internal constant DELAY = 1 days;
+    uint64 internal constant DELAY = 3 days;
 
     TimeVault internal vault;
     VaultHandler internal handler;

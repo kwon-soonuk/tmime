@@ -18,7 +18,7 @@ contract TimeVaultTest is Test {
     address internal stranger = makeAddr("stranger");
 
     bytes32 internal constant SECRET = keccak256("thirty-two random bytes on paper");
-    uint64 internal constant DELAY = 2 days;
+    uint64 internal constant DELAY = 3 days;
     uint256 internal constant ETH_FUNDS = 100 ether;
     uint256 internal constant TOKEN_FUNDS = 1_000e18;
     address internal constant ETH = address(0);
@@ -170,7 +170,7 @@ contract TimeVaultTest is Test {
             vm.expectRevert(TimeVault.Unauthorized.selector);
             vault.queueRaiseLimit(ETH, 1 ether);
             vm.expectRevert(TimeVault.Unauthorized.selector);
-            vault.queueLowerDelay(1 hours);
+            vault.queueLowerDelay(2 days);
             vm.expectRevert(TimeVault.Unauthorized.selector);
             vault.queueSetOwner(callers[i]);
             vm.expectRevert(TimeVault.Unauthorized.selector);
@@ -412,10 +412,10 @@ contract TimeVaultTest is Test {
         vm.startPrank(owner);
         vm.expectRevert(TimeVault.NotALoosening.selector);
         vault.queueLowerDelay(DELAY);
-        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(59 minutes)));
-        vault.queueLowerDelay(59 minutes);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(48 hours - 1)));
+        vault.queueLowerDelay(48 hours - 1);
 
-        uint256 id = vault.queueLowerDelay(1 hours);
+        uint256 id = vault.queueLowerDelay(2 days);
         assertEq(vault.delay(), DELAY, "delay unchanged until executed");
 
         // A withdrawal queued in the meantime still gets the old, longer delay.
@@ -424,7 +424,7 @@ contract TimeVaultTest is Test {
 
         vm.warp(block.timestamp + DELAY);
         vault.execute(id);
-        assertEq(vault.delay(), 1 hours);
+        assertEq(vault.delay(), 2 days);
         vm.stopPrank();
     }
 
@@ -442,16 +442,28 @@ contract TimeVaultTest is Test {
         vault.queueWithdrawal(ETH, owner, 1 ether);
     }
 
-    function test_SetGuardian_AfterDelay_OldGuardianCanVeto() public {
+    /// v0.2 (F7): a guardian change waits at least seven days and the guardian cannot veto it,
+    /// so a stolen guardian key cannot hold the vault hostage.
+    function test_SetGuardian_WaitsSevenDays_AndGuardianCannotVeto() public {
         address newGuardian = makeAddr("newGuardian");
         vm.prank(owner);
-        uint256 vetoed = vault.queueSetGuardian(newGuardian);
-        vm.prank(guardian);
-        vault.cancel(vetoed);
-
-        vm.prank(owner);
         uint256 id = vault.queueSetGuardian(newGuardian);
+        assertEq(vault.getOperation(id).readyAt, block.timestamp + 7 days, "longer than the 3-day delay");
+
+        vm.prank(guardian);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.cancel(id);
+
         vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                TimeVault.OpNotReady.selector, id, uint64(block.timestamp - DELAY + 7 days)
+            )
+        );
+        vault.execute(id);
+
+        vm.warp(block.timestamp + 7 days - DELAY);
         vm.prank(owner);
         vault.execute(id);
         assertEq(vault.guardian(), newGuardian);
@@ -484,7 +496,7 @@ contract TimeVaultTest is Test {
         vm.startPrank(owner);
         uint256 setGuardian = vault.queueSetGuardian(shared);
         uint256 setOwner = vault.queueSetOwner(shared);
-        vm.warp(block.timestamp + DELAY);
+        vm.warp(block.timestamp + 7 days);
         vault.execute(setGuardian);
         vm.expectRevert(TimeVault.InvalidRole.selector);
         vault.execute(setOwner);
@@ -627,7 +639,7 @@ contract TimeVaultTest is Test {
         vm.startPrank(owner);
         uint256 drainEth = vault.queueWithdrawal(ETH, attacker, ETH_FUNDS);
         uint256 drainToken = vault.queueWithdrawal(address(token), attacker, TOKEN_FUNDS);
-        vault.queueLowerDelay(1 hours);
+        vault.queueLowerDelay(2 days);
         vault.queueSetGuardian(attacker);
         vm.expectRevert();
         vault.execute(drainEth);
@@ -714,6 +726,36 @@ contract TimeVaultTest is Test {
         vault.panic();
         _sweepAll(owner);
         assertEq(recovery.balance, ETH_FUNDS);
+    }
+
+    /// v0.2 (F7): the owner can also get rid of a griefing guardian without retiring the vault.
+    function test_Scenario_GriefingGuardian_OwnerReplacesIt() public {
+        address freshGuardian = makeAddr("freshGuardian");
+        vm.prank(owner);
+        uint256 withdrawal = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.prank(guardian);
+        vault.cancel(withdrawal);
+
+        vm.prank(owner);
+        uint256 change = vault.queueSetGuardian(freshGuardian);
+        vm.prank(guardian);
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.cancel(change);
+
+        vm.warp(block.timestamp + 7 days);
+        vm.prank(owner);
+        vault.execute(change);
+        assertEq(vault.guardian(), freshGuardian);
+
+        vm.prank(owner);
+        withdrawal = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.prank(guardian); // the old guardian has no power left
+        vm.expectRevert(TimeVault.Unauthorized.selector);
+        vault.cancel(withdrawal);
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vault.execute(withdrawal);
+        assertEq(friend.balance, 1 ether);
     }
 
     /// Model of a future in which elliptic-curve keys can be forged: the attacker controls BOTH

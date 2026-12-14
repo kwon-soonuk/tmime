@@ -25,9 +25,9 @@ blocked() {
   echo "   blocked, as designed"
 }
 
-echo "== 1. Deploy (delay: 1 day, panic secret enabled) =="
+echo "== 1. Deploy (delay: 3 days, panic secret enabled) =="
 SECRET=$(cast keccak "demo secret, never reuse")
-OUT=$(VAULT_OWNER=$OWNER VAULT_GUARDIAN=$GUARDIAN VAULT_RECOVERY=$RECOVERY VAULT_DELAY=86400 \
+OUT=$(VAULT_OWNER=$OWNER VAULT_GUARDIAN=$GUARDIAN VAULT_RECOVERY=$RECOVERY VAULT_DELAY=259200 \
   VAULT_PANIC_HASH=$(cast keccak "$SECRET") FEE_RECIPIENT=$GUARDIAN FEE_PER_JOB=1000000000000000 \
   forge script script/Deploy.s.sol:Deploy --rpc-url "$RPC" --broadcast --unlocked --sender "$OWNER" 2>&1)
 VAULT=$(echo "$OUT" | awk '$1=="TimeVault" && $2 ~ /^0x/ {print $2; exit}')
@@ -43,8 +43,8 @@ FRIEND_BEFORE=$(balance "$FRIEND")
 send --from "$OWNER" "$VAULT" "queueWithdrawal(address,address,uint256)" $ETH "$FRIEND" 1ether
 echo "   owner queued 1 ETH to a friend (operation 0), then tries to execute at once:"
 blocked --from "$OWNER" "$VAULT" "execute(uint256)" 0
-forward 86400
-echo "   ...one day later:"
+forward 259200
+echo "   ...three days later:"
 send --from "$OWNER" "$VAULT" "execute(uint256)" 0
 echo "   friend balance: $FRIEND_BEFORE -> $(balance "$FRIEND") ETH"
 
@@ -70,7 +70,7 @@ echo "   the real user reveals the panic secret through an unrelated relayer acc
 send --from "$RELAYER" "$VAULT" "panicWithSecret(bytes32)" "$SECRET"
 RECOVERY_BEFORE=$(balance "$RECOVERY")
 send --from "$RELAYER" "$VAULT" "sweep(address[])" "[$ETH]"
-forward 86400
+forward 259200
 echo "   after the delay the thief tries again:"
 blocked --from "$OWNER" "$VAULT" "execute(uint256)" 1
 echo "   vault balance:    $(balance "$VAULT") ETH"

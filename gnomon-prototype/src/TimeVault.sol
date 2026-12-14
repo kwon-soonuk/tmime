@@ -25,6 +25,13 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 /// once; changes that make it less safe (shorter delay, higher limit, new owner or guardian) must
 /// wait for the current delay, so a thief holding the owner key cannot simply switch the delay off.
 ///
+/// Litepaper v0.2 rules (from stress-test finding F7):
+///   - The delay can never go below MIN_DELAY = 48 hours: twice the 24-hour forced-inclusion
+///     delay assumed for the host L2, so a censored cancel still lands inside the delay.
+///   - Replacing the guardian waits at least GUARDIAN_CHANGE_DELAY (7 days) and only the owner can
+///     cancel it. A stolen guardian key can delay withdrawals but cannot block its own
+///     replacement, so the vault cannot be held hostage.
+///
 /// @dev Prototype for learning and research. Not audited. Do not use with real funds.
 contract TimeVault is ReentrancyGuard {
     using SafeERC20 for IERC20;
@@ -73,7 +80,9 @@ contract TimeVault is ReentrancyGuard {
 
     /// @notice Sentinel address that stands for ether.
     address public constant ETH = address(0);
-    uint64 public constant MIN_DELAY = 1 hours;
+    uint64 public constant MIN_DELAY = 48 hours;
+    /// @notice Minimum wait for a guardian change, whatever the current delay.
+    uint64 public constant GUARDIAN_CHANGE_DELAY = 7 days;
     uint64 public constant MAX_DELAY = 30 days;
     /// @notice A ready operation that is not executed within this window expires.
     uint64 public constant GRACE_PERIOD = 7 days;
@@ -302,11 +311,13 @@ contract TimeVault is ReentrancyGuard {
         }
     }
 
-    /// @notice Cancel a pending operation. Either key can cancel; cancelling never moves funds.
+    /// @notice Cancel a pending operation. Either key can cancel, except that only the owner can
+    ///         cancel a guardian change. Cancelling never moves funds.
     function cancel(uint256 opId) external {
         if (msg.sender != owner && msg.sender != guardian) revert Unauthorized();
         Operation storage op = _operations[opId];
         if (op.status != OpStatus.Pending) revert OpNotPending(opId);
+        if (op.kind == OpKind.SetGuardian && msg.sender != owner) revert Unauthorized();
         op.status = OpStatus.Cancelled;
         emit OperationCancelled(opId, msg.sender);
     }
@@ -376,7 +387,9 @@ contract TimeVault is ReentrancyGuard {
         returns (uint256 opId)
     {
         opId = nextOpId++;
-        uint64 readyAt = uint64(block.timestamp) + delay;
+        uint64 wait = delay;
+        if (kind == OpKind.SetGuardian && wait < GUARDIAN_CHANGE_DELAY) wait = GUARDIAN_CHANGE_DELAY;
+        uint64 readyAt = uint64(block.timestamp) + wait;
         _operations[opId] = Operation({
             kind: kind,
             status: OpStatus.Pending,

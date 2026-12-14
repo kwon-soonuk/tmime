@@ -10,7 +10,7 @@ import {ChronoScheduler} from "../src/ChronoScheduler.sol";
 /// Required environment variables:
 ///   VAULT_OWNER, VAULT_GUARDIAN, VAULT_RECOVERY   three different addresses
 /// Optional:
-///   VAULT_DELAY        seconds, default 86400 (1 day), allowed 3600 to 2592000
+///   VAULT_DELAY        seconds, default 259200 (3 days), allowed 172800 to 2592000
 ///   VAULT_PANIC_HASH   keccak256 of a 32-byte secret, default 0x0 (secret path disabled)
 ///   FEE_RECIPIENT      default the zero address
 ///   FEE_PER_JOB        wei, default 0
@@ -19,7 +19,7 @@ contract Deploy is Script {
         address owner = vm.envAddress("VAULT_OWNER");
         address guardian = vm.envAddress("VAULT_GUARDIAN");
         address recovery = vm.envAddress("VAULT_RECOVERY");
-        uint256 delay = vm.envOr("VAULT_DELAY", uint256(1 days));
+        uint256 delay = vm.envOr("VAULT_DELAY", uint256(3 days));
         bytes32 panicHash = vm.envOr("VAULT_PANIC_HASH", bytes32(0));
         address feeRecipient = vm.envOr("FEE_RECIPIENT", address(0));
         uint256 feePerJob = vm.envOr("FEE_PER_JOB", uint256(0));

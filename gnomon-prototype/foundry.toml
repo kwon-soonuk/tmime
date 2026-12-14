@@ -23,7 +23,8 @@ fail_on_revert = false
 line_length = 110
 
 [lint]
-# Style-only notes that conflict with the OpenZeppelin naming this project follows.
-exclude_lints = ["screaming-snake-case-immutable", "unwrapped-modifier-logic"]
+# Style-only notes that conflict with the OpenZeppelin naming this project follows, and the
+# inline-assembly keccak hint: plain Solidity hashing is kept for readability in a prototype.
+exclude_lints = ["screaming-snake-case-immutable", "unwrapped-modifier-logic", "asm-keccak256"]
 # Tests cast bounded fuzz inputs on purpose; lint the code that would be deployed.
 ignore = ["test/**/*.sol"]
