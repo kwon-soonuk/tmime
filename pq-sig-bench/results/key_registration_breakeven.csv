@@ -1,0 +1,13 @@
+path,rule,register_once_gas,saving_per_tx,breakeven_uses
+Falcon-512 / Solidity NIST (main),now,247315,11629,22
+Falcon-512 / Solidity NIST (main),glamsterdam,1596429,11129,144
+Falcon-512 / Solidity (exp. branch),now,247315,11629,22
+Falcon-512 / Solidity (exp. branch),glamsterdam,1596429,11129,144
+Falcon-512 / EIP-8052 precompile,now,247315,35790,7
+Falcon-512 / EIP-8052 precompile,glamsterdam,1596429,57408,28
+ML-DSA-44 / Solidity NIST (best branch),now,337073,18209,19
+ML-DSA-44 / Solidity NIST (best branch),glamsterdam,2238215,17709,127
+ML-DSA-44 / EIP-8355 precompile,now,337073,52330,7
+ML-DSA-44 / EIP-8355 precompile,glamsterdam,2238215,83968,27
+ML-DSA-65 / Solidity NIST (best branch),now,475405,28353,17
+ML-DSA-65 / Solidity NIST (best branch),glamsterdam,3227867,27853,116

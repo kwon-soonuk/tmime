@@ -1,0 +1,21 @@
+[PASS] testFuzz_sha2_128s_bitflip(uint256,uint8) (runs: 256, μ: 823693, ~: 824473)
+[PASS] test_gas_all() (gas: 16380524)
+  GAS,sha2_128s_0,785975,32,0
+  GAS,sha2_128s_1,766248,120,9
+  GAS,sha2_128s_2,746680,1,255
+  GAS,sha2_128f_0,2194473,32,0
+  GAS,sha2_128f_1,2219224,120,9
+  GAS,sha2_128f_2,2253554,1,255
+  GAS,keccak_128s_0,375911,32,0
+  GAS,keccak_128s_1,359559,120,9
+  GAS,keccak_128s_2,371860,1,255
+  GAS,keccak_128f_0,1060079,32,0
+  GAS,keccak_128f_1,1033641,120,9
+  GAS,keccak_128f_2,1037626,1,255
+  GAS,lamport_0,205945,32,0
+  GAS,ecrecover_0,3450,32,0
+[PASS] test_keccak_128f() (gas: 38137766)
+[PASS] test_keccak_128s() (gas: 13451269)
+[PASS] test_lamport() (gas: 686349)
+[PASS] test_sha2_128f() (gas: 79567555)
+[PASS] test_sha2_128s() (gas: 27815221)

@@ -1,0 +1,86 @@
+[
+ {
+  "vector": "sha2_128s_0",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8196,
+  "calldata_tokens": 31917,
+  "tx_gas_used": 928643
+ },
+ {
+  "vector": "sha2_128s_1",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8324,
+  "calldata_tokens": 32327,
+  "tx_gas_used": 910556
+ },
+ {
+  "vector": "sha2_128s_2",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8452,
+  "calldata_tokens": 32794,
+  "tx_gas_used": 892856
+ },
+ {
+  "vector": "sha2_128f_0",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17412,
+  "calldata_tokens": 68733,
+  "tx_gas_used": 2484405
+ },
+ {
+  "vector": "sha2_128f_1",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17540,
+  "calldata_tokens": 69140,
+  "tx_gas_used": 2510784
+ },
+ {
+  "vector": "sha2_128f_2",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17668,
+  "calldata_tokens": 69637,
+  "tx_gas_used": 2547102
+ },
+ {
+  "vector": "keccak_128s_0",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8196,
+  "calldata_tokens": 31902,
+  "tx_gas_used": 539544
+ },
+ {
+  "vector": "keccak_128s_1",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8324,
+  "calldata_tokens": 32336,
+  "tx_gas_used": 547736
+ },
+ {
+  "vector": "keccak_128s_2",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 8452,
+  "calldata_tokens": 32824,
+  "tx_gas_used": 555928
+ },
+ {
+  "vector": "keccak_128f_0",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17412,
+  "calldata_tokens": 68730,
+  "tx_gas_used": 1349999
+ },
+ {
+  "vector": "keccak_128f_1",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17540,
+  "calldata_tokens": 69149,
+  "tx_gas_used": 1325237
+ },
+ {
+  "vector": "keccak_128f_2",
+  "hardfork": "amsterdam",
+  "calldata_bytes": 17668,
+  "calldata_tokens": 69664,
+  "tx_gas_used": 1331282
+ }
+]

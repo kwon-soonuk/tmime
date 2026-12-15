@@ -1,0 +1,25 @@
+fork,action,what,bytes,calldata_tokens,tx_gas_used
+prague,deploy_verifier,SlhDsaSha2_128s,1774,6609,434750
+prague,deploy_verifier,SlhDsaSha2_128f,1821,6713,444574
+prague,deploy_verifier,SlhDsaKeccak_128s,1651,6228,408593
+prague,deploy_verifier,SlhDsaKeccak_128f,1693,6315,417349
+prague,register_key_sstore2,falcon512_pk,897,3616,247315
+prague,register_key_sstore2,mldsa44_pk,1312,5279,337073
+prague,register_key_sstore2,mldsa65_pk,1952,7821,475405
+prague,register_key_sstore2,mldsa44_pk_expanded_eip8051,20512,81866,4489023
+prague,register_key_new_slot,32-byte key #0,32,256,44136
+prague,register_key_new_slot,32-byte key #1,32,256,44136
+prague,register_key_new_slot_floor_bound,"32-byte key + 4,000 B extra calldata",4064,16205,183050
+prague,rotate_key_existing_slot,"32-byte key, nonzero->nonzero",32,256,27036
+amsterdam,deploy_verifier,SlhDsaSha2_128s,1774,6609,2949106
+amsterdam,deploy_verifier,SlhDsaSha2_128f,1821,6713,3021446
+amsterdam,deploy_verifier,SlhDsaKeccak_128s,1651,6228,2759335
+amsterdam,deploy_verifier,SlhDsaKeccak_128f,1693,6315,2823957
+amsterdam,register_key_sstore2,falcon512_pk,897,3616,1596429
+amsterdam,register_key_sstore2,mldsa44_pk,1312,5279,2238215
+amsterdam,register_key_sstore2,mldsa65_pk,1952,7821,3227867
+amsterdam,register_key_sstore2,mldsa44_pk_expanded_eip8051,20512,81866,31929765
+amsterdam,register_key_new_slot,32-byte key #0,32,256,126056
+amsterdam,register_key_new_slot,32-byte key #1,32,256,126056
+amsterdam,register_key_new_slot_floor_bound,"32-byte key + 4,000 B extra calldata",4064,16205,275096
+amsterdam,rotate_key_existing_slot,"32-byte key, nonzero->nonzero",32,256,28136

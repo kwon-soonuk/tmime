@@ -1,0 +1,15 @@
+path,source,sig_bytes,pk_bytes,payload_bytes,verify_exec_gas,tx_gas_now,tx_gas_glamsterdam,tx_gas_now_pk_stored,tx_gas_glamsterdam_pk_stored
+ECDSA secp256k1 (ecrecover),measured,65,33,130,3450,26518,23320,28102,22102
+Falcon-512 / Solidity NIST (main),cited,666,897,1595,3800000,3846448,3840448,3834819,3829319
+Falcon-512 / Solidity (exp. branch),cited,666,897,1595,447047,493495,487495,481866,476366
+Falcon-512 / EIP-8052 precompile,proposal,666,897,1595,3000,84620,117080,48830,59672
+ML-DSA-44 / Solidity NIST (best branch),cited,2420,1312,3764,735126,816170,810170,797961,792461
+ML-DSA-44 / EIP-8355 precompile,proposal,2420,1312,3764,6506,171110,255896,118780,171928
+ML-DSA-65 / Solidity NIST (best branch),cited,3309,1952,5293,885906,991342,985342,962989,957489
+SLH-DSA-SHA2-128s / Solidity (this repo),measured,7856,32,7920,766301,913649,907649,915237,909237
+SLH-DSA-SHA2-128s / Solidity (skale),cited,7856,32,7920,2000000,2147348,2141348,2148936,2142936
+SLH-DSA-SHA2-128f / Solidity (this repo),measured,17088,32,17152,2222417,2517045,2511045,2518633,2512633
+SLH-DSA-KECCAK-128s* / Solidity (this repo),measured,7856,32,7920,369110,516458,521880,518046,519832
+leanSPHINCS / Yul verifier,cited,5646,40,5718,114600,249060,380952,247460,378392
+leanSPHINCS / EIP-8141 native,proposal,5646,40,5718,21200,249060,380952,247460,378392
+Lamport one-time (Gnomon council),measured,16384,32,16448,205945,677000,1067672,675720,1065624

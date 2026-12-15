@@ -1,0 +1,86 @@
+[
+ {
+  "vector": "sha2_128s_0",
+  "hardfork": "prague",
+  "calldata_bytes": 8196,
+  "calldata_tokens": 31917,
+  "tx_gas_used": 934643
+ },
+ {
+  "vector": "sha2_128s_1",
+  "hardfork": "prague",
+  "calldata_bytes": 8324,
+  "calldata_tokens": 32327,
+  "tx_gas_used": 916556
+ },
+ {
+  "vector": "sha2_128s_2",
+  "hardfork": "prague",
+  "calldata_bytes": 8452,
+  "calldata_tokens": 32794,
+  "tx_gas_used": 898856
+ },
+ {
+  "vector": "sha2_128f_0",
+  "hardfork": "prague",
+  "calldata_bytes": 17412,
+  "calldata_tokens": 68733,
+  "tx_gas_used": 2490405
+ },
+ {
+  "vector": "sha2_128f_1",
+  "hardfork": "prague",
+  "calldata_bytes": 17540,
+  "calldata_tokens": 69140,
+  "tx_gas_used": 2516784
+ },
+ {
+  "vector": "sha2_128f_2",
+  "hardfork": "prague",
+  "calldata_bytes": 17668,
+  "calldata_tokens": 69637,
+  "tx_gas_used": 2553102
+ },
+ {
+  "vector": "keccak_128s_0",
+  "hardfork": "prague",
+  "calldata_bytes": 8196,
+  "calldata_tokens": 31902,
+  "tx_gas_used": 524519
+ },
+ {
+  "vector": "keccak_128s_1",
+  "hardfork": "prague",
+  "calldata_bytes": 8324,
+  "calldata_tokens": 32336,
+  "tx_gas_used": 509903
+ },
+ {
+  "vector": "keccak_128s_2",
+  "hardfork": "prague",
+  "calldata_bytes": 8452,
+  "calldata_tokens": 32824,
+  "tx_gas_used": 524156
+ },
+ {
+  "vector": "keccak_128f_0",
+  "hardfork": "prague",
+  "calldata_bytes": 17412,
+  "calldata_tokens": 68730,
+  "tx_gas_used": 1355999
+ },
+ {
+  "vector": "keccak_128f_1",
+  "hardfork": "prague",
+  "calldata_bytes": 17540,
+  "calldata_tokens": 69149,
+  "tx_gas_used": 1331237
+ },
+ {
+  "vector": "keccak_128f_2",
+  "hardfork": "prague",
+  "calldata_bytes": 17668,
+  "calldata_tokens": 69664,
+  "tx_gas_used": 1337282
+ }
+]

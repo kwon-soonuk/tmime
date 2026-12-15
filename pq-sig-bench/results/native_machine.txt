@@ -1,0 +1,4 @@
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+avx2 avx512f bmi2 sha_ni 
+4
+6.18.44-fc-v1782

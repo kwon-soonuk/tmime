@@ -1,0 +1,8 @@
+# Build outputs and fetched dependencies (run_all.sh recreates them)
+native/bench_sig
+native/slh_tool
+native/liboqs-*/
+native/secp256k1-*/
+evm/lib/
+evm/out/
+evm/cache/

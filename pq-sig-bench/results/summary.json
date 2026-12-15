@@ -1,0 +1,761 @@
+{
+ "formula_check": "prague formula vs 12 anvil receipts: max abs error 0 gas; glamsterdam formula vs 12 anvil amsterdam receipts: max abs error 0 gas",
+ "evm_exec_measured": {
+  "sha2_128s": {
+   "mean": 766301,
+   "min": 746680,
+   "max": 785975
+  },
+  "sha2_128f": {
+   "mean": 2222417,
+   "min": 2194473,
+   "max": 2253554
+  },
+  "keccak_128s": {
+   "mean": 369110,
+   "min": 359559,
+   "max": 375911
+  },
+  "keccak_128f": {
+   "mean": 1043782,
+   "min": 1033641,
+   "max": 1060079
+  },
+  "lamport": {
+   "mean": 205945,
+   "min": 205945,
+   "max": 205945
+  },
+  "ecrecover": {
+   "mean": 3450,
+   "min": 3450,
+   "max": 3450
+  }
+ },
+ "evm_tx": [
+  {
+   "path": "ECDSA secp256k1 (ecrecover)",
+   "source": "measured",
+   "sig_bytes": 65,
+   "pk_bytes": 33,
+   "payload_bytes": 130,
+   "verify_exec_gas": 3450,
+   "tx_gas_now": 26518,
+   "tx_gas_glamsterdam": 23320,
+   "tx_gas_now_pk_stored": 28102,
+   "tx_gas_glamsterdam_pk_stored": 22102
+  },
+  {
+   "path": "Falcon-512 / Solidity NIST (main)",
+   "source": "cited",
+   "sig_bytes": 666,
+   "pk_bytes": 897,
+   "payload_bytes": 1595,
+   "verify_exec_gas": 3800000,
+   "tx_gas_now": 3846448,
+   "tx_gas_glamsterdam": 3840448,
+   "tx_gas_now_pk_stored": 3834819,
+   "tx_gas_glamsterdam_pk_stored": 3829319
+  },
+  {
+   "path": "Falcon-512 / Solidity (exp. branch)",
+   "source": "cited",
+   "sig_bytes": 666,
+   "pk_bytes": 897,
+   "payload_bytes": 1595,
+   "verify_exec_gas": 447047,
+   "tx_gas_now": 493495,
+   "tx_gas_glamsterdam": 487495,
+   "tx_gas_now_pk_stored": 481866,
+   "tx_gas_glamsterdam_pk_stored": 476366
+  },
+  {
+   "path": "Falcon-512 / EIP-8052 precompile",
+   "source": "proposal",
+   "sig_bytes": 666,
+   "pk_bytes": 897,
+   "payload_bytes": 1595,
+   "verify_exec_gas": 3000,
+   "tx_gas_now": 84620,
+   "tx_gas_glamsterdam": 117080,
+   "tx_gas_now_pk_stored": 48830,
+   "tx_gas_glamsterdam_pk_stored": 59672
+  },
+  {
+   "path": "ML-DSA-44 / Solidity NIST (best branch)",
+   "source": "cited",
+   "sig_bytes": 2420,
+   "pk_bytes": 1312,
+   "payload_bytes": 3764,
+   "verify_exec_gas": 735126,
+   "tx_gas_now": 816170,
+   "tx_gas_glamsterdam": 810170,
+   "tx_gas_now_pk_stored": 797961,
+   "tx_gas_glamsterdam_pk_stored": 792461
+  },
+  {
+   "path": "ML-DSA-44 / EIP-8355 precompile",
+   "source": "proposal",
+   "sig_bytes": 2420,
+   "pk_bytes": 1312,
+   "payload_bytes": 3764,
+   "verify_exec_gas": 6506,
+   "tx_gas_now": 171110,
+   "tx_gas_glamsterdam": 255896,
+   "tx_gas_now_pk_stored": 118780,
+   "tx_gas_glamsterdam_pk_stored": 171928
+  },
+  {
+   "path": "ML-DSA-65 / Solidity NIST (best branch)",
+   "source": "cited",
+   "sig_bytes": 3309,
+   "pk_bytes": 1952,
+   "payload_bytes": 5293,
+   "verify_exec_gas": 885906,
+   "tx_gas_now": 991342,
+   "tx_gas_glamsterdam": 985342,
+   "tx_gas_now_pk_stored": 962989,
+   "tx_gas_glamsterdam_pk_stored": 957489
+  },
+  {
+   "path": "SLH-DSA-SHA2-128s / Solidity (this repo)",
+   "source": "measured",
+   "sig_bytes": 7856,
+   "pk_bytes": 32,
+   "payload_bytes": 7920,
+   "verify_exec_gas": 766301,
+   "tx_gas_now": 913649,
+   "tx_gas_glamsterdam": 907649,
+   "tx_gas_now_pk_stored": 915237,
+   "tx_gas_glamsterdam_pk_stored": 909237
+  },
+  {
+   "path": "SLH-DSA-SHA2-128s / Solidity (skale)",
+   "source": "cited",
+   "sig_bytes": 7856,
+   "pk_bytes": 32,
+   "payload_bytes": 7920,
+   "verify_exec_gas": 2000000,
+   "tx_gas_now": 2147348,
+   "tx_gas_glamsterdam": 2141348,
+   "tx_gas_now_pk_stored": 2148936,
+   "tx_gas_glamsterdam_pk_stored": 2142936
+  },
+  {
+   "path": "SLH-DSA-SHA2-128f / Solidity (this repo)",
+   "source": "measured",
+   "sig_bytes": 17088,
+   "pk_bytes": 32,
+   "payload_bytes": 17152,
+   "verify_exec_gas": 2222417,
+   "tx_gas_now": 2517045,
+   "tx_gas_glamsterdam": 2511045,
+   "tx_gas_now_pk_stored": 2518633,
+   "tx_gas_glamsterdam_pk_stored": 2512633
+  },
+  {
+   "path": "SLH-DSA-KECCAK-128s* / Solidity (this repo)",
+   "source": "measured",
+   "sig_bytes": 7856,
+   "pk_bytes": 32,
+   "payload_bytes": 7920,
+   "verify_exec_gas": 369110,
+   "tx_gas_now": 516458,
+   "tx_gas_glamsterdam": 521880,
+   "tx_gas_now_pk_stored": 518046,
+   "tx_gas_glamsterdam_pk_stored": 519832
+  },
+  {
+   "path": "leanSPHINCS / Yul verifier",
+   "source": "cited",
+   "sig_bytes": 5646,
+   "pk_bytes": 40,
+   "payload_bytes": 5718,
+   "verify_exec_gas": 114600,
+   "tx_gas_now": 249060,
+   "tx_gas_glamsterdam": 380952,
+   "tx_gas_now_pk_stored": 247460,
+   "tx_gas_glamsterdam_pk_stored": 378392
+  },
+  {
+   "path": "leanSPHINCS / EIP-8141 native",
+   "source": "proposal",
+   "sig_bytes": 5646,
+   "pk_bytes": 40,
+   "payload_bytes": 5718,
+   "verify_exec_gas": 21200,
+   "tx_gas_now": 249060,
+   "tx_gas_glamsterdam": 380952,
+   "tx_gas_now_pk_stored": 247460,
+   "tx_gas_glamsterdam_pk_stored": 378392
+  },
+  {
+   "path": "Lamport one-time (Gnomon council)",
+   "source": "measured",
+   "sig_bytes": 16384,
+   "pk_bytes": 32,
+   "payload_bytes": 16448,
+   "verify_exec_gas": 205945,
+   "tx_gas_now": 677000,
+   "tx_gas_glamsterdam": 1067672,
+   "tx_gas_now_pk_stored": 675720,
+   "tx_gas_glamsterdam_pk_stored": 1065624
+  }
+ ],
+ "native": [
+  {
+   "alg": "ECDSA-secp256k1 (recover)",
+   "impl": "libsecp256k1-0.7.0",
+   "pk_bytes": 33,
+   "sig_bytes": 65,
+   "sig_bytes_mean": 65.0,
+   "keygen_us": 26.28,
+   "sign_us": 38.07,
+   "sign_p90_us": 45.96,
+   "verify_us": 63.7,
+   "iters": 500
+  },
+  {
+   "alg": "Ed25519",
+   "impl": "openssl-3.0",
+   "pk_bytes": 32,
+   "sig_bytes": 64,
+   "sig_bytes_mean": 64.0,
+   "keygen_us": 46.29,
+   "sign_us": 44.94,
+   "sign_p90_us": 48.78,
+   "verify_us": 120.16,
+   "iters": 500
+  },
+  {
+   "alg": "ML-DSA-44",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 1312,
+   "sig_bytes": 2420,
+   "sig_bytes_mean": 2420.0,
+   "keygen_us": 17.89,
+   "sign_us": 56.26,
+   "sign_p90_us": 116.82,
+   "verify_us": 19.34,
+   "iters": 500
+  },
+  {
+   "alg": "ML-DSA-65",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 1952,
+   "sig_bytes": 3309,
+   "sig_bytes_mean": 3309.0,
+   "keygen_us": 30.42,
+   "sign_us": 89.29,
+   "sign_p90_us": 210.13,
+   "verify_us": 30.86,
+   "iters": 500
+  },
+  {
+   "alg": "ML-DSA-87",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 2592,
+   "sig_bytes": 4627,
+   "sig_bytes_mean": 4627.0,
+   "keygen_us": 45.98,
+   "sign_us": 104.76,
+   "sign_p90_us": 202.68,
+   "verify_us": 45.7,
+   "iters": 500
+  },
+  {
+   "alg": "Falcon-512",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 897,
+   "sig_bytes": 752,
+   "sig_bytes_mean": 655.0,
+   "keygen_us": 6550.93,
+   "sign_us": 238.14,
+   "sign_p90_us": 259.41,
+   "verify_us": 46.25,
+   "iters": 500
+  },
+  {
+   "alg": "Falcon-padded-512",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 897,
+   "sig_bytes": 666,
+   "sig_bytes_mean": 666.0,
+   "keygen_us": 6404.14,
+   "sign_us": 235.06,
+   "sign_p90_us": 252.8,
+   "verify_us": 46.6,
+   "iters": 500
+  },
+  {
+   "alg": "Falcon-1024",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 1793,
+   "sig_bytes": 1462,
+   "sig_bytes_mean": 1270.6,
+   "keygen_us": 20027.57,
+   "sign_us": 486.68,
+   "sign_p90_us": 540.19,
+   "verify_us": 89.91,
+   "iters": 500
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHA2_128S",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 32,
+   "sig_bytes": 7856,
+   "sig_bytes_mean": 7856.0,
+   "keygen_us": 79989.88,
+   "sign_us": 614865.33,
+   "sign_p90_us": 632470.74,
+   "verify_us": 611.45,
+   "iters": 30
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHA2_128F",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 32,
+   "sig_bytes": 17088,
+   "sig_bytes_mean": 17088.0,
+   "keygen_us": 1230.54,
+   "sign_us": 28984.45,
+   "sign_p90_us": 30481.52,
+   "verify_us": 1758.88,
+   "iters": 500
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHAKE_128S",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 32,
+   "sig_bytes": 7856,
+   "sig_bytes_mean": 7856.0,
+   "keygen_us": 132276.4,
+   "sign_us": 995491.89,
+   "sign_p90_us": 1052165.87,
+   "verify_us": 962.71,
+   "iters": 30
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHAKE_128F",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 32,
+   "sig_bytes": 17088,
+   "sig_bytes_mean": 17088.0,
+   "keygen_us": 1999.34,
+   "sign_us": 46908.66,
+   "sign_p90_us": 49271.76,
+   "verify_us": 2789.13,
+   "iters": 500
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHA2_192S",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 48,
+   "sig_bytes": 16224,
+   "sig_bytes_mean": 16224.0,
+   "keygen_us": 116279.79,
+   "sign_us": 1096538.95,
+   "sign_p90_us": 1111809.2,
+   "verify_us": 914.23,
+   "iters": 30
+  },
+  {
+   "alg": "SLH_DSA_PURE_SHA2_256S",
+   "impl": "liboqs-0.17.0",
+   "pk_bytes": 64,
+   "sig_bytes": 29792,
+   "sig_bytes_mean": 29792.0,
+   "keygen_us": 77738.31,
+   "sign_us": 990059.6,
+   "sign_p90_us": 1023374.21,
+   "verify_us": 1350.89,
+   "iters": 30
+  }
+ ],
+ "cited": {
+  "falcon512_sol_nist_main": {
+   "gas": 3800000,
+   "kind": "cited",
+   "what": "Falcon-512 NIST-compliant, Solidity (ZKNox main)",
+   "src": "https://github.com/ZKNoxHQ/ETHFALCON README, read 2026-12-15"
+  },
+  "falcon512_sol_eth_main": {
+   "gas": 1400000,
+   "kind": "cited",
+   "what": "ETHFALCON (Keccak PRNG, not NIST), Solidity (ZKNox main)",
+   "src": "https://github.com/ZKNoxHQ/ETHFALCON README, read 2026-12-15"
+  },
+  "falcon512_sol_exp": {
+   "gas": 447047,
+   "kind": "cited",
+   "what": "Falcon-512, experimental branch exp/pq-verifier-gas (ZKNox)",
+   "src": "https://github.com/ZKNoxHQ/ETHFALCON README, read 2026-12-15"
+  },
+  "falcon512_precompile": {
+   "gas": 3000,
+   "kind": "proposal",
+   "what": "EIP-8052 precompile (Draft)",
+   "src": "https://eips.ethereum.org/EIPS/eip-8052"
+  },
+  "mldsa44_sol_nist": {
+   "gas": 735126,
+   "kind": "cited",
+   "what": "ML-DSA-44 NIST, Solidity, branch perf/dot-kernels 5b9a6b4 (2026-12-13)",
+   "src": "https://github.com/ZKNoxHQ/ETHDILITHIUM README, read 2026-12-15"
+  },
+  "mldsa44_sol_nist_main": {
+   "gas": 8100000,
+   "kind": "cited",
+   "what": "ML-DSA-44 NIST, Solidity (ZKNox main)",
+   "src": "https://github.com/ZKNoxHQ/ETHDILITHIUM README; reproduced 8,128,360 by arXiv 2611.08108"
+  },
+  "mldsa44_sol_eth": {
+   "gas": 532703,
+   "kind": "cited",
+   "what": "ETHDilithium (Keccak, not NIST), perf/dot-kernels 5b9a6b4",
+   "src": "https://github.com/ZKNoxHQ/ETHDILITHIUM README, read 2026-12-15"
+  },
+  "mldsa44_precompile_8051": {
+   "gas": 4500,
+   "kind": "proposal",
+   "what": "EIP-8051 (Draft; needs 20,512-byte expanded key)",
+   "src": "https://eips.ethereum.org/EIPS/eip-8051 via arXiv 2611.08108 / EIP-8355 text"
+  },
+  "mldsa44_precompile_8355": {
+   "gas": 6506,
+   "kind": "proposal",
+   "what": "EIP-8355 precompile (Draft), 32-byte message",
+   "src": "https://eips.ethereum.org/EIPS/eip-8355"
+  },
+  "mldsa65_sol_nist": {
+   "gas": 885906,
+   "kind": "cited",
+   "what": "ML-DSA-65 NIST, Solidity, perf/dot-kernels 5b9a6b4",
+   "src": "https://github.com/ZKNoxHQ/ETHDILITHIUM README, read 2026-12-15"
+  },
+  "mldsa65_precompile_8355": {
+   "gas": 9006,
+   "kind": "proposal",
+   "what": "EIP-8355 precompile (Draft)",
+   "src": "https://eips.ethereum.org/EIPS/eip-8355"
+  },
+  "slh128s_sol_skale": {
+   "gas": 2000000,
+   "kind": "cited",
+   "what": "SLH-DSA-SHA2-128s, skalenetwork/slhdsa-solidity",
+   "src": "https://github.com/skalenetwork/slhdsa-solidity README, read 2026-12-15"
+  },
+  "leansphincs_native": {
+   "gas": 21200,
+   "kind": "proposal",
+   "what": "leanSPHINCS native verify in EIP-8141 Frames draft",
+   "src": "https://pq.ethereum.org/updates (14 Dec 2026)"
+  },
+  "leansphincs_yul": {
+   "gas": 114600,
+   "kind": "cited",
+   "what": "leanSPHINCS (EthLib params) Yul verifier, CruzMolina/lean-sphincs-evm",
+   "src": "https://github.com/CruzMolina/lean-sphincs-evm repo description, read 2026-12-15"
+  },
+  "leansphincs_agg": {
+   "gas": 3000,
+   "kind": "proposal",
+   "what": "EIP-8288 in-mempool aggregation (Draft)",
+   "src": "https://eips.ethereum.org/EIPS/eip-8288"
+  }
+ },
+ "rules": {
+  "now": {
+   "base": 21000,
+   "std_per_token": 4,
+   "floor_per_token": 10,
+   "floor_tokens": "eip7623"
+  },
+  "glamsterdam": {
+   "base": 15000,
+   "std_per_token": 4,
+   "floor_per_token": 16,
+   "floor_tokens": "eip7976"
+  }
+ },
+ "state_costs": [
+  {
+   "fork": "prague",
+   "action": "deploy_verifier",
+   "what": "SlhDsaSha2_128s",
+   "bytes": 1774,
+   "calldata_tokens": 6609,
+   "tx_gas_used": 434750
+  },
+  {
+   "fork": "prague",
+   "action": "deploy_verifier",
+   "what": "SlhDsaSha2_128f",
+   "bytes": 1821,
+   "calldata_tokens": 6713,
+   "tx_gas_used": 444574
+  },
+  {
+   "fork": "prague",
+   "action": "deploy_verifier",
+   "what": "SlhDsaKeccak_128s",
+   "bytes": 1651,
+   "calldata_tokens": 6228,
+   "tx_gas_used": 408593
+  },
+  {
+   "fork": "prague",
+   "action": "deploy_verifier",
+   "what": "SlhDsaKeccak_128f",
+   "bytes": 1693,
+   "calldata_tokens": 6315,
+   "tx_gas_used": 417349
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_sstore2",
+   "what": "falcon512_pk",
+   "bytes": 897,
+   "calldata_tokens": 3616,
+   "tx_gas_used": 247315
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_sstore2",
+   "what": "mldsa44_pk",
+   "bytes": 1312,
+   "calldata_tokens": 5279,
+   "tx_gas_used": 337073
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_sstore2",
+   "what": "mldsa65_pk",
+   "bytes": 1952,
+   "calldata_tokens": 7821,
+   "tx_gas_used": 475405
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_sstore2",
+   "what": "mldsa44_pk_expanded_eip8051",
+   "bytes": 20512,
+   "calldata_tokens": 81866,
+   "tx_gas_used": 4489023
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_new_slot",
+   "what": "32-byte key #0",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 44136
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_new_slot",
+   "what": "32-byte key #1",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 44136
+  },
+  {
+   "fork": "prague",
+   "action": "register_key_new_slot_floor_bound",
+   "what": "32-byte key + 4,000 B extra calldata",
+   "bytes": 4064,
+   "calldata_tokens": 16205,
+   "tx_gas_used": 183050
+  },
+  {
+   "fork": "prague",
+   "action": "rotate_key_existing_slot",
+   "what": "32-byte key, nonzero->nonzero",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 27036
+  },
+  {
+   "fork": "amsterdam",
+   "action": "deploy_verifier",
+   "what": "SlhDsaSha2_128s",
+   "bytes": 1774,
+   "calldata_tokens": 6609,
+   "tx_gas_used": 2949106
+  },
+  {
+   "fork": "amsterdam",
+   "action": "deploy_verifier",
+   "what": "SlhDsaSha2_128f",
+   "bytes": 1821,
+   "calldata_tokens": 6713,
+   "tx_gas_used": 3021446
+  },
+  {
+   "fork": "amsterdam",
+   "action": "deploy_verifier",
+   "what": "SlhDsaKeccak_128s",
+   "bytes": 1651,
+   "calldata_tokens": 6228,
+   "tx_gas_used": 2759335
+  },
+  {
+   "fork": "amsterdam",
+   "action": "deploy_verifier",
+   "what": "SlhDsaKeccak_128f",
+   "bytes": 1693,
+   "calldata_tokens": 6315,
+   "tx_gas_used": 2823957
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_sstore2",
+   "what": "falcon512_pk",
+   "bytes": 897,
+   "calldata_tokens": 3616,
+   "tx_gas_used": 1596429
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_sstore2",
+   "what": "mldsa44_pk",
+   "bytes": 1312,
+   "calldata_tokens": 5279,
+   "tx_gas_used": 2238215
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_sstore2",
+   "what": "mldsa65_pk",
+   "bytes": 1952,
+   "calldata_tokens": 7821,
+   "tx_gas_used": 3227867
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_sstore2",
+   "what": "mldsa44_pk_expanded_eip8051",
+   "bytes": 20512,
+   "calldata_tokens": 81866,
+   "tx_gas_used": 31929765
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_new_slot",
+   "what": "32-byte key #0",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 126056
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_new_slot",
+   "what": "32-byte key #1",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 126056
+  },
+  {
+   "fork": "amsterdam",
+   "action": "register_key_new_slot_floor_bound",
+   "what": "32-byte key + 4,000 B extra calldata",
+   "bytes": 4064,
+   "calldata_tokens": 16205,
+   "tx_gas_used": 275096
+  },
+  {
+   "fork": "amsterdam",
+   "action": "rotate_key_existing_slot",
+   "what": "32-byte key, nonzero->nonzero",
+   "bytes": 32,
+   "calldata_tokens": 256,
+   "tx_gas_used": 28136
+  }
+ ],
+ "key_registration_breakeven": [
+  {
+   "path": "Falcon-512 / Solidity NIST (main)",
+   "rule": "now",
+   "register_once_gas": 247315,
+   "saving_per_tx": 11629,
+   "breakeven_uses": 22
+  },
+  {
+   "path": "Falcon-512 / Solidity NIST (main)",
+   "rule": "glamsterdam",
+   "register_once_gas": 1596429,
+   "saving_per_tx": 11129,
+   "breakeven_uses": 144
+  },
+  {
+   "path": "Falcon-512 / Solidity (exp. branch)",
+   "rule": "now",
+   "register_once_gas": 247315,
+   "saving_per_tx": 11629,
+   "breakeven_uses": 22
+  },
+  {
+   "path": "Falcon-512 / Solidity (exp. branch)",
+   "rule": "glamsterdam",
+   "register_once_gas": 1596429,
+   "saving_per_tx": 11129,
+   "breakeven_uses": 144
+  },
+  {
+   "path": "Falcon-512 / EIP-8052 precompile",
+   "rule": "now",
+   "register_once_gas": 247315,
+   "saving_per_tx": 35790,
+   "breakeven_uses": 7
+  },
+  {
+   "path": "Falcon-512 / EIP-8052 precompile",
+   "rule": "glamsterdam",
+   "register_once_gas": 1596429,
+   "saving_per_tx": 57408,
+   "breakeven_uses": 28
+  },
+  {
+   "path": "ML-DSA-44 / Solidity NIST (best branch)",
+   "rule": "now",
+   "register_once_gas": 337073,
+   "saving_per_tx": 18209,
+   "breakeven_uses": 19
+  },
+  {
+   "path": "ML-DSA-44 / Solidity NIST (best branch)",
+   "rule": "glamsterdam",
+   "register_once_gas": 2238215,
+   "saving_per_tx": 17709,
+   "breakeven_uses": 127
+  },
+  {
+   "path": "ML-DSA-44 / EIP-8355 precompile",
+   "rule": "now",
+   "register_once_gas": 337073,
+   "saving_per_tx": 52330,
+   "breakeven_uses": 7
+  },
+  {
+   "path": "ML-DSA-44 / EIP-8355 precompile",
+   "rule": "glamsterdam",
+   "register_once_gas": 2238215,
+   "saving_per_tx": 83968,
+   "breakeven_uses": 27
+  },
+  {
+   "path": "ML-DSA-65 / Solidity NIST (best branch)",
+   "rule": "now",
+   "register_once_gas": 475405,
+   "saving_per_tx": 28353,
+   "breakeven_uses": 17
+  },
+  {
+   "path": "ML-DSA-65 / Solidity NIST (best branch)",
+   "rule": "glamsterdam",
+   "register_once_gas": 3227867,
+   "saving_per_tx": 27853,
+   "breakeven_uses": 116
+  }
+ ]
+}

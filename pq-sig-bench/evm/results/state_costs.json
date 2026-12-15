@@ -1,0 +1,194 @@
+[
+ {
+  "fork": "prague",
+  "action": "deploy_verifier",
+  "what": "SlhDsaSha2_128s",
+  "bytes": 1774,
+  "calldata_tokens": 6609,
+  "tx_gas_used": 434750
+ },
+ {
+  "fork": "prague",
+  "action": "deploy_verifier",
+  "what": "SlhDsaSha2_128f",
+  "bytes": 1821,
+  "calldata_tokens": 6713,
+  "tx_gas_used": 444574
+ },
+ {
+  "fork": "prague",
+  "action": "deploy_verifier",
+  "what": "SlhDsaKeccak_128s",
+  "bytes": 1651,
+  "calldata_tokens": 6228,
+  "tx_gas_used": 408593
+ },
+ {
+  "fork": "prague",
+  "action": "deploy_verifier",
+  "what": "SlhDsaKeccak_128f",
+  "bytes": 1693,
+  "calldata_tokens": 6315,
+  "tx_gas_used": 417349
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_sstore2",
+  "what": "falcon512_pk",
+  "bytes": 897,
+  "calldata_tokens": 3616,
+  "tx_gas_used": 247315
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_sstore2",
+  "what": "mldsa44_pk",
+  "bytes": 1312,
+  "calldata_tokens": 5279,
+  "tx_gas_used": 337073
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_sstore2",
+  "what": "mldsa65_pk",
+  "bytes": 1952,
+  "calldata_tokens": 7821,
+  "tx_gas_used": 475405
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_sstore2",
+  "what": "mldsa44_pk_expanded_eip8051",
+  "bytes": 20512,
+  "calldata_tokens": 81866,
+  "tx_gas_used": 4489023
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_new_slot",
+  "what": "32-byte key #0",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 44136
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_new_slot",
+  "what": "32-byte key #1",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 44136
+ },
+ {
+  "fork": "prague",
+  "action": "register_key_new_slot_floor_bound",
+  "what": "32-byte key + 4,000 B extra calldata",
+  "bytes": 4064,
+  "calldata_tokens": 16205,
+  "tx_gas_used": 183050
+ },
+ {
+  "fork": "prague",
+  "action": "rotate_key_existing_slot",
+  "what": "32-byte key, nonzero->nonzero",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 27036
+ },
+ {
+  "fork": "amsterdam",
+  "action": "deploy_verifier",
+  "what": "SlhDsaSha2_128s",
+  "bytes": 1774,
+  "calldata_tokens": 6609,
+  "tx_gas_used": 2949106
+ },
+ {
+  "fork": "amsterdam",
+  "action": "deploy_verifier",
+  "what": "SlhDsaSha2_128f",
+  "bytes": 1821,
+  "calldata_tokens": 6713,
+  "tx_gas_used": 3021446
+ },
+ {
+  "fork": "amsterdam",
+  "action": "deploy_verifier",
+  "what": "SlhDsaKeccak_128s",
+  "bytes": 1651,
+  "calldata_tokens": 6228,
+  "tx_gas_used": 2759335
+ },
+ {
+  "fork": "amsterdam",
+  "action": "deploy_verifier",
+  "what": "SlhDsaKeccak_128f",
+  "bytes": 1693,
+  "calldata_tokens": 6315,
+  "tx_gas_used": 2823957
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_sstore2",
+  "what": "falcon512_pk",
+  "bytes": 897,
+  "calldata_tokens": 3616,
+  "tx_gas_used": 1596429
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_sstore2",
+  "what": "mldsa44_pk",
+  "bytes": 1312,
+  "calldata_tokens": 5279,
+  "tx_gas_used": 2238215
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_sstore2",
+  "what": "mldsa65_pk",
+  "bytes": 1952,
+  "calldata_tokens": 7821,
+  "tx_gas_used": 3227867
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_sstore2",
+  "what": "mldsa44_pk_expanded_eip8051",
+  "bytes": 20512,
+  "calldata_tokens": 81866,
+  "tx_gas_used": 31929765
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_new_slot",
+  "what": "32-byte key #0",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 126056
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_new_slot",
+  "what": "32-byte key #1",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 126056
+ },
+ {
+  "fork": "amsterdam",
+  "action": "register_key_new_slot_floor_bound",
+  "what": "32-byte key + 4,000 B extra calldata",
+  "bytes": 4064,
+  "calldata_tokens": 16205,
+  "tx_gas_used": 275096
+ },
+ {
+  "fork": "amsterdam",
+  "action": "rotate_key_existing_slot",
+  "what": "32-byte key, nonzero->nonzero",
+  "bytes": 32,
+  "calldata_tokens": 256,
+  "tx_gas_used": 28136
+ }
+]
