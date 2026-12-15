@@ -1,8 +1,9 @@
-# Gnomon 프로토타입: 시간 금고, 예약 실행, 지켜지는 브리지
+# Gnomon 프로토타입: 시간 금고, 예약 실행, 지켜지는 브리지, 암호 시계
 
 "모든 권한에는 시계가 달린다"는 원칙을 스마트 컨트랙트로 구현한 학습·연구용 프로토타입입니다.
 [시간 기반 양자내성 코인 라이트페이퍼](../docs/gnomon-litepaper.md)의 Phase 0(체인을 만들기 전에 시간 기능부터 검증)에서 시작했고,
 v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-test.md)의 결과를 [라이트페이퍼 v0.2](../docs/gnomon-litepaper-v0.2.md)와 함께 코드로 옮겼습니다.
+[라이트페이퍼 v0.3](../docs/gnomon-litepaper-v0.3.md)에서는 2026년 12월 뉴스(NIST의 퇴출 일정 앞당김 예고, 이더리움의 해시 기반 PQ 서명 시험)를 반영해 암호 만료 날짜를 코드가 아닌 값으로 바꿨습니다.
 
 이 저장소가 보여 주려는 흐름은 **설계 → 공격 → 재설계 → 코드로 강제 → 테스트로 증명**입니다.
 
@@ -16,15 +17,17 @@ v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-tes
 | `src/ChronoScheduler.sol` | 예약 실행. 미래의 정해진 시간 창에만 실행되는 결제를 등록합니다. |
 | `src/GuardedBridge.sol` | v0.2 브리지 모델. 유출 한도, 자동 정지, 정지 예산, 시계 예산, 좁은 긴급 레인을 코드로 강제합니다. |
 | `src/Lamport.sol` | 해시 기반 일회용 서명(Lamport) 검증. 위원 승인을 양자내성으로 만드는 데 씁니다. |
-| `test/` | 단위 테스트, 퍼즈(fuzz) 테스트, 공격 시나리오 테스트 121개 |
-| `test/invariant/` | 불변식(invariant) 테스트 15개. 무작위 호출 수천 번 뒤에도 성립해야 하는 성질 |
-| `script/Deploy.s.sol` | 배포 스크립트. 테스트넷이 아니면 멈춤 |
+| `src/CryptoClock.sol` | v0.3 암호 시계. 서명 방식마다 deprecated/disallowed 날짜를 값으로 두고, 당기기는 즉시, 미루기는 14일 뒤에만 허용합니다. |
+| `test/` | 단위 테스트, 퍼즈(fuzz) 테스트, 공격 시나리오 테스트 161개 |
+| `test/invariant/` | 불변식(invariant) 테스트 20개. 무작위 호출 수천 번 뒤에도 성립해야 하는 성질 |
+| `script/Deploy.s.sol` | 배포 스크립트 (CryptoClock, TimeVault, ChronoScheduler). 테스트넷과 로컬 체인에서만 실행됩니다 |
 | `script/OnchainDemo.s.sol` | 공개 테스트넷에서 실제 시간으로 돌리는 시연 (0일차, 48시간 뒤, 키 도난 훈련) |
-| `DEPLOY-SEPOLIA.md` | Sepolia 배포 가이드 (키스토어, faucet, 배포, 소스 검증, 시연) |
+| `DEPLOY-SEPOLIA.md` | Sepolia 배포 가이드 (키스토어, faucet, 배포, 소스 검증, 시연). v0.2 기준 |
 | `deployments/` | 공개 테스트넷 배포 기록 |
 | `demo/local-demo.sh` | 로컬 체인에서 전체 흐름을 보여 주는 시연 |
 | `DESIGN.md` | 설계 결정 기록(ADR), 위협 시나리오, 검증 결과, 한계 |
 | [`../docs/gnomon-litepaper-v0.2.md`](../docs/gnomon-litepaper-v0.2.md) | 라이트페이퍼 v0.2 사본 (스트레스 테스트 반영, 권한 목록표, 시계 예산) |
+| [`../docs/gnomon-litepaper-v0.3.md`](../docs/gnomon-litepaper-v0.3.md) | 라이트페이퍼 v0.3 사본 (뉴스 반영, 암호 시계, 계정 서명 재검토) |
 
 ## 핵심 아이디어
 
@@ -54,6 +57,18 @@ v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-tes
 
 증명 버그로 전액이 공격자에게 정산돼도, 24시간 숙성 안에 3명이 멈추면 손실은 0입니다. 숙성 뒤에 발견돼도 손실은 `한도 × (1시간 + 정지까지 걸린 시간)`을 넘지 않습니다. v0 설계에서는 두 경우 모두 100%였습니다.
 
+**7. 암호에도 시계가 있습니다 (v0.3).** NIST는 2026-12-03에 양자에 취약한 암호의 퇴출 일정을 더 앞당기겠다고 예고했지만 날짜는 아직 없습니다. 바뀔 날짜를 코드에 박으면 바꿀 때마다 14일짜리 코드 업그레이드가 필요하므로, 날짜를 `CryptoClock`의 값으로 옮겼습니다.
+
+| 불변식 | 규칙 | 어떻게 지키나 |
+| --- | --- | --- |
+| I13 순서와 fail-closed | deprecateAt ≤ disallowAt, 등록되지 않은 방식은 Disallowed | 모든 변경이 같은 검사 함수 `_check`를 거침 |
+| I14 비대칭 두 길 | 위원회는 날짜를 당기기만(즉시), 미루기와 새 방식 등록은 거버너가 14일 뒤 | `tighten`의 방향 검사, `execute`의 시간 검사 |
+| I15 경고 하한 | 금지 날짜는 정하는 순간부터 최소 45일 뒤. 예고 ≥ 타임락 + 7일이라 거버너가 나쁜 당기기를 되돌릴 수 있음 | `_check`의 하한, 생성자 검사 |
+| I16 금지는 최종 | 한번 Disallowed가 된 방식의 날짜는 다시 바뀌지 않음 | `_check`가 거절 |
+| I17 금고는 주인 방식을 따름 | Deprecated면 즉시 출금 멈춤, Disallowed면 주인 권한 멈춤(취소·패닉만), Active 방식으로만 이주. 예고 ≥ 최장 지연 30일 + 72시간 | `onlyOwner`, `withdrawInstant`, `queueSetOwner(새 주인, 새 방식)`, 생성자 검사 |
+
+초기 날짜는 NIST IR 8547 기준점입니다. ECDSA-secp256k1은 2031-01-01에 deprecated, 2036-01-01에 disallowed. ML-DSA-44, SLH-DSA-SHA2-128s, Lamport-Keccak256은 만료 없음. ECDSA가 깨졌다는 소식이 오면 위원회의 트랜잭션 하나로 즉시 deprecated가 되고, 모든 금고의 출금이 지연을 거치게 됩니다. 지연이 곧 양자 방패입니다.
+
 ## 빠른 시작
 
 [Foundry](https://getfoundry.sh)가 필요합니다. 의존성은 저장소에 넣지 않았으므로 먼저 받습니다.
@@ -70,7 +85,7 @@ anvil                    # 터미널 1
 bash demo/local-demo.sh   # 터미널 2
 ```
 
-시연은 네 단계입니다. 배포, 예약 출금이 사흘을 기다려야 실행되는 모습, 한 시간 뒤에만 실행되는 예약 결제, 그리고 소유자 키가 도난당했을 때 패닉 비밀로 자금을 복구 주소로 옮기는 훈련입니다.
+시연은 다섯 단계입니다. 배포, 예약 출금이 사흘을 기다려야 실행되는 모습, 한 시간 뒤에만 실행되는 예약 결제, 위원회가 ECDSA 날짜를 당기자 금고 상태가 Deprecated로 바뀌고 주인이 ML-DSA-44 키로 이주하는 모습, 그리고 소유자 키가 도난당했을 때 패닉 비밀로 자금을 복구 주소로 옮기는 훈련입니다.
 
 브리지(v0.2)의 공격 시나리오는 테스트로 봅니다.
 
@@ -78,17 +93,23 @@ bash demo/local-demo.sh   # 터미널 2
 forge test --match-contract GuardedBridgeTest --match-test "Scenario|SevenStolen|BankRun" -vv
 ```
 
+암호 시계(v0.3)의 시나리오도 테스트로 봅니다.
+
+```bash
+forge test --match-test "Scenario|Migration|Disallowed|Deprecated" --match-contract "CryptoClockTest|TimeVaultTest" -vv
+```
+
 ## 테스트가 보여 주는 것
 
-2026-12-14에 이 저장소에서 직접 실행한 결과입니다.
+2026-12-15에 이 저장소에서 직접 실행한 결과입니다.
 
 | 검증 | 결과 |
 | --- | --- |
-| 테스트 | 136개 모두 통과 (단위·퍼즈·시나리오 121개, 불변식 15개) |
-| 커버리지 | 네 컨트랙트 모두 줄·분기·함수 100% (`forge coverage`) |
-| 변형 검사(mutation check) | 일부러 심은 버그 79개 중 79개를 테스트가 검출 (금고 22, 예약 16, 브리지 39, Lamport 2) |
-| 정적 분석 | Slither 0.11.6: 6종 탐지(Slither 분류상 고위험 2종 포함), 모두 검토하고 사유 기록 (`DESIGN.md`) |
-| 로컬 시연 | `demo/local-demo.sh` 끝까지 성공 (금고 대기 3일 기준으로 갱신) |
+| 테스트 | 181개 모두 통과 (단위·퍼즈·시나리오 161개, 불변식 20개) |
+| 커버리지 | 다섯 컨트랙트 모두 줄·분기·함수 100% (`forge coverage`) |
+| 변형 검사(mutation check) | 일부러 심은 버그 120개 중 120개를 테스트가 검출 (금고 33, 암호 시계 30, 예약 16, 브리지 39, Lamport 2). 금고와 암호 시계 63개는 v0.3에서 새로 돌렸고, 코드가 바뀌지 않은 나머지 57개는 v0.2 결과입니다 |
+| 정적 분석 | Slither 0.11.6: 6종 35건(Slither 분류상 고위험 2종 포함), 모두 검토하고 사유 기록 (`DESIGN.md`) |
+| 로컬 시연 | `demo/local-demo.sh` 다섯 단계 끝까지 성공 |
 
 커버리지 100%는 "모든 줄이 실행됐다"는 뜻이지 "버그가 없다"는 뜻이 아닙니다. 그래서 변형 검사를 따로 돌렸습니다. 대기 시간 검사를 지우거나, 정지 만료 뒤 전면 재개되게 하거나, 위원 승인에서 Lamport 서명 검사를 빼는 식으로 코드를 망가뜨렸을 때 테스트가 매번 실패하는지 확인한 것입니다.
 
@@ -105,6 +126,11 @@ forge test --match-contract GuardedBridgeTest --match-test "Scenario|SevenStolen
 - (I11) 활성 검증기는 늘 타임락을 거친 것이고, 위원회 행동은 잔액을 옮기지 않는다.
 - (I12) Lamport 키 없이 승인된 적이 없고, 같은 키가 두 번 쓰인 적이 없다.
 - 브리지가 가진 ETH는 항상 사용자 잔액과 정산 중 금액의 합과 같다.
+- (I13) 등록된 모든 방식의 날짜는 순서를 지키고, 모르는 방식은 Disallowed로 읽힌다.
+- (I14) 위원회의 빠른 길은 날짜를 미룬 적이 없고, 거버너 작업은 타임락 전에 실행된 적이 없다.
+- (I15) 금지 날짜가 정하는 순간부터 45일보다 가깝게 잡힌 적이 없다.
+- (I16) 한번 Disallowed가 된 방식은 계속 Disallowed이고 날짜도 그대로다.
+- (I17) 주인 방식이 Active가 아닐 때 즉시 출금이, Disallowed일 때 주인 행동이, Active가 아닌 방식으로의 이주가 성공한 적이 없다.
 
 ## 테스트넷 배포
 
@@ -118,7 +144,19 @@ forge test --match-contract GuardedBridgeTest --match-test "Scenario|SevenStolen
 라이트페이퍼의 Phase 0 방향(기존 L2 위에서 검증)에 맞춘 L2 테스트넷 배포도 같은 스크립트로 됩니다. Base Sepolia, OP Sepolia, Arbitrum Sepolia의 체인 ID를 허용해 두었으니 `foundry.toml`의 `[rpc_endpoints]`에 RPC 별칭만 추가하면 됩니다.
 공개 테스트넷에서는 시간을 앞당길 수 없으므로, 예약 출금을 실행하려면 실제로 `VAULT_DELAY`만큼 기다려야 합니다.
 
-`GuardedBridge`는 배포하지 않습니다. 위원 9명의 주소와 Lamport 공개키 해시를 준비해야 하고, 연구용 모델이라 테스트 안에서 쓰는 것이 목적입니다.
+v0.3부터는 배포 스크립트가 암호 시계(`CryptoClock`)도 함께 올립니다. 그래서 `.env`에 아래 값이 더 필요합니다.
+
+```bash
+# 암호 시계의 두 역할. 서로 달라야 합니다. 이미 배포된 시계를 함께 쓰려면 대신 CRYPTO_CLOCK=0x...
+CLOCK_GOVERNOR=0x...    # 느린 길: 날짜 미루기와 새 방식 등록 (14일 대기)
+CLOCK_COUNCIL=0x...     # 빠른 길: 날짜 당기기만 (즉시)
+# 선택: CLOCK_TIMELOCK(기본 1209600 = 14일), CLOCK_NOTICE(기본 3888000 = 45일),
+#       VAULT_OWNER_SCHEME(기본 keccak256("ECDSA-secp256k1"))
+```
+
+수수료를 실험하려면 `FEE_RECIPIENT`와 `FEE_PER_JOB`(wei)을 추가로 설정합니다.
+
+`GuardedBridge`는 배포 스크립트에 넣지 않았습니다. 위원 9명의 주소와 Lamport 공개키 해시를 준비해야 하고, 연구용 모델이라 테스트 안에서 쓰는 것이 목적입니다.
 
 ## 개발 환경
 
@@ -131,11 +169,12 @@ CI는 저장소 루트의 [`.github/workflows/ci.yml`](../.github/workflows/ci.y
 
 ## 한계
 
-가장 중요한 세 가지만 적습니다. 전체 목록은 `DESIGN.md`에 있습니다.
+가장 중요한 네 가지만 적습니다. 전체 목록은 `DESIGN.md`에 있습니다.
 
 1. `GuardedBridge`는 롤업이 아니라 규칙 모델입니다. 상태 루트, 데이터 가용성, 출금 증명이 없으므로 결과는 "규칙이 이렇다면"이라는 조건부 결론입니다.
 2. 보호자와 위원회가 제때 반응한다는 가정(감지 48시간, 3명 서명 14분 등)은 스트레스 테스트 모델의 값이지 측정값이 아닙니다.
-3. 시간은 `block.timestamp`에 기댑니다. L2에서는 시퀀서가 이 값을 정하므로 허용 오차 안에서 시각을 조정할 수 있습니다. 양자내성은 패닉 경로와 위원 승인에만 적용됩니다.
+3. 시간은 `block.timestamp`에 기댑니다. L2에서는 시퀀서가 이 값을 정하므로 허용 오차 안에서 시각을 조정할 수 있습니다.
+4. 금고는 주인이 신고한 서명 방식(`ownerScheme`)을 믿습니다. 컨트랙트는 실제로 어떤 서명이 쓰였는지 볼 수 없습니다. 이더리움의 EIP-8141이 들어오면 계정에서 직접 읽는 쪽으로 바꿔야 합니다.
 
 ## 라이선스
 

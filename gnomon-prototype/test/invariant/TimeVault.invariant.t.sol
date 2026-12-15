@@ -3,16 +3,23 @@ pragma solidity 0.8.30;
 
 import {Test} from "forge-std/Test.sol";
 import {TimeVault} from "../../src/TimeVault.sol";
+import {CryptoClock} from "../../src/CryptoClock.sol";
+import {ClockFixture} from "../utils/ClockFixture.sol";
 
 /// @dev Drives the vault with random sequences of owner and guardian actions and keeps its own
 ///      books ("ghost variables") so the invariants can compare them with the vault's balances.
+///      Since v0.3 it also lets the council deprecate the owner's scheme and lets the owner
+///      migrate to a post-quantum key, to check I17.
 contract VaultHandler is Test {
     address internal constant ETH = address(0);
 
     TimeVault public immutable vault;
-    address public immutable owner;
+    CryptoClock public immutable clock;
+    address public immutable council;
     address public immutable guardian;
     address public immutable sink;
+    address public immutable pqOwner;
+    bytes32 public immutable pqScheme;
     uint256 public immutable limit;
     uint256 public immutable limitActiveSince;
 
@@ -22,16 +29,32 @@ contract VaultHandler is Test {
     uint256 public queuedOut;
     uint256 public earlyExecutions;
     uint256 public executionsAfterCancel;
+    // I17 ghosts: each must stay zero.
+    uint256 public instantWhileNotActive;
+    uint256 public ownerActsWhileDisallowed;
+    uint256 public migrationsToInactive;
+    uint256 public migrations;
+    uint256 public tightenings;
 
     uint256[] internal _opIds;
     mapping(uint256 opId => uint256) internal _queuedAt;
     mapping(uint256 opId => bool) internal _cancelled;
 
-    constructor(TimeVault vault_, address sink_, uint256 limit_) {
+    constructor(
+        TimeVault vault_,
+        CryptoClock clock_,
+        address council_,
+        address sink_,
+        uint256 limit_,
+        bytes32 pq_
+    ) {
         vault = vault_;
-        owner = vault_.owner();
+        clock = clock_;
+        council = council_;
         guardian = vault_.guardian();
         sink = sink_;
+        pqOwner = makeAddr("pqOwner");
+        pqScheme = pq_;
         limit = limit_;
         limitActiveSince = block.timestamp;
         currentTime = block.timestamp;
@@ -47,41 +70,78 @@ contract VaultHandler is Test {
         vm.warp(currentTime);
     }
 
+    /// Rare long jumps, so some runs reach a disallow date 45 days after a tightening.
+    function warpFar(uint256 seed) external useClock {
+        if (seed % 8 != 0) return;
+        currentTime += bound(seed, 10 days, 50 days);
+        vm.warp(currentTime);
+    }
+
     function withdrawInstant(uint256 amount) external useClock {
         amount = bound(amount, 1, limit * 2);
-        vm.prank(owner);
+        bool active = vault.ownerSchemeStatus() == CryptoClock.Status.Active;
+        vm.prank(vault.owner());
         try vault.withdrawInstant(ETH, sink, amount) {
             instantOut += amount;
+            if (!active) ++instantWhileNotActive;
         } catch {}
     }
 
     function queueWithdrawal(uint256 amount) external useClock {
         amount = bound(amount, 1, 2 ether);
-        vm.prank(owner);
+        bool disallowed = vault.ownerSchemeStatus() == CryptoClock.Status.Disallowed;
+        vm.prank(vault.owner());
         try vault.queueWithdrawal(ETH, sink, amount) returns (uint256 opId) {
-            _opIds.push(opId);
-            _queuedAt[opId] = currentTime;
+            _track(opId);
+            if (disallowed) ++ownerActsWhileDisallowed;
+        } catch {}
+    }
+
+    /// The owner moves to a post-quantum key. Only one migration per run is interesting.
+    function queueMigration() external useClock {
+        if (vault.owner() == pqOwner) return;
+        bool disallowed = vault.ownerSchemeStatus() == CryptoClock.Status.Disallowed;
+        vm.prank(vault.owner());
+        try vault.queueSetOwner(pqOwner, pqScheme) returns (uint256 opId) {
+            _track(opId);
+            if (disallowed) ++ownerActsWhileDisallowed;
         } catch {}
     }
 
     function execute(uint256 seed) external useClock {
         if (_opIds.length == 0) return;
         uint256 opId = _opIds[seed % _opIds.length];
-        uint256 amount = vault.getOperation(opId).amount;
-        vm.prank(owner);
+        TimeVault.Operation memory op = vault.getOperation(opId);
+        bool disallowed = vault.ownerSchemeStatus() == CryptoClock.Status.Disallowed;
+        vm.prank(vault.owner());
         try vault.execute(opId) {
-            queuedOut += amount;
+            if (op.kind == TimeVault.OpKind.Withdraw) queuedOut += op.amount;
+            if (op.kind == TimeVault.OpKind.SetOwner) {
+                ++migrations;
+                if (clock.statusOf(op.scheme) != CryptoClock.Status.Active) ++migrationsToInactive;
+            }
             if (currentTime < _queuedAt[opId] + vault.delay()) ++earlyExecutions;
             if (_cancelled[opId]) ++executionsAfterCancel;
+            if (disallowed) ++ownerActsWhileDisallowed;
         } catch {}
     }
 
     function cancel(uint256 seed, bool byGuardian) external useClock {
         if (_opIds.length == 0) return;
         uint256 opId = _opIds[seed % _opIds.length];
-        vm.prank(byGuardian ? guardian : owner);
+        vm.prank(byGuardian ? guardian : vault.owner());
         try vault.cancel(opId) {
             _cancelled[opId] = true;
+        } catch {}
+    }
+
+    /// The council deprecates a scheme at once and starts the shortest disallow countdown.
+    function tighten(bool ownerScheme) external useClock {
+        bytes32 scheme = ownerScheme ? vault.ownerScheme() : pqScheme;
+        uint64 disallowAt = uint64(currentTime) + clock.disallowNotice();
+        vm.prank(council);
+        try clock.tighten(scheme, uint64(currentTime), disallowAt) {
+            ++tightenings;
         } catch {}
     }
 
@@ -94,9 +154,14 @@ contract VaultHandler is Test {
         assets[0] = ETH;
         try vault.sweep(assets) {} catch {}
     }
+
+    function _track(uint256 opId) private {
+        _opIds.push(opId);
+        _queuedAt[opId] = currentTime;
+    }
 }
 
-contract TimeVaultInvariantTest is Test {
+contract TimeVaultInvariantTest is ClockFixture {
     address internal constant ETH = address(0);
     uint256 internal constant FUNDS = 1_000 ether;
     uint256 internal constant LIMIT = 1 ether;
@@ -111,7 +176,8 @@ contract TimeVaultInvariantTest is Test {
 
     function setUp() public {
         vm.warp(1_800_000_000);
-        vault = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0));
+        _deployClock();
+        vault = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0), clock, ECDSA);
         vm.deal(address(vault), FUNDS);
 
         // Activate a 1 ether instant limit. The bucket starts empty at this moment.
@@ -121,7 +187,7 @@ contract TimeVaultInvariantTest is Test {
         vm.prank(owner);
         vault.execute(opId);
 
-        handler = new VaultHandler(vault, sink, LIMIT);
+        handler = new VaultHandler(vault, clock, clockCouncil, sink, LIMIT, ML_DSA);
         targetContract(address(handler));
     }
 
@@ -148,5 +214,15 @@ contract TimeVaultInvariantTest is Test {
     /// but the recovery address, so from then on it must stay empty.
     function invariant_PanickedVaultIsEmptyAfterSweep() public view {
         if (vault.panicked()) assertEq(address(vault).balance, 0);
+    }
+
+    /// I17: the vault follows its owner's scheme. No instant withdrawal unless the scheme is
+    /// Active, no owner action once it is Disallowed, and no migration to a scheme that is not
+    /// Active.
+    function invariant_I17_VaultFollowsOwnerScheme() public view {
+        assertEq(handler.instantWhileNotActive(), 0, "instant withdrawal on a deprecated scheme");
+        assertEq(handler.ownerActsWhileDisallowed(), 0, "owner acted on a disallowed scheme");
+        assertEq(handler.migrationsToInactive(), 0, "migrated to a scheme that is not active");
+        assertTrue(vault.ownerScheme() == ECDSA || vault.ownerScheme() == ML_DSA);
     }
 }
