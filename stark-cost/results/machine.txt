@@ -1,0 +1,9 @@
+date_utc: 2026-12-15T08:02:32Z
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz x 4 vCPU
+ram_gb: 15.7 (cgroup limit ~14 GB), +16 GB swap added for proving
+os: Linux 6.18.44-fc-v1782
+rustc host: rustc 1.97.0 (2d8144b78 2026-07-07)
+sp1: cargo-prove sp1 (d83ed91, sp1-sdk 6.10.0, toolchain succinct-1.96.0-64bit-v3, circuit v6.1.0
+foundry: anvil Version: 1.10.1
+solc: 0.8.30
+lowmem env for proving: see lowmem.env (1 worker each, ELEMENT_THRESHOLD=2^26, HEIGHT_THRESHOLD=2^20)

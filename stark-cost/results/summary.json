@@ -1,0 +1,139 @@
+{
+ "per_tx_kp_elf": {
+  "none": {
+   "cycles": 257342.5,
+   "cycles_fixed": 10890.5,
+   "pgu": 358277.625,
+   "pgu_fixed": 14936.375,
+   "witness_bytes": 2233.0
+  },
+  "ecdsa": {
+   "cycles": 362386.125,
+   "cycles_fixed": 12586.875,
+   "pgu": 471618.25,
+   "pgu_fixed": 18423.75,
+   "witness_bytes": 2330.0
+  },
+  "mldsa44": {
+   "cycles": 1336241.875,
+   "cycles_fixed": 10822.125,
+   "pgu": 1472176.625,
+   "pgu_fixed": 142372.375,
+   "witness_bytes": 5965.0
+  },
+  "hybrid": {
+   "cycles": 1441110.5,
+   "cycles_fixed": 10675.5,
+   "pgu": 1585769.25,
+   "pgu_fixed": 142635.75,
+   "witness_bytes": 6062.0
+  },
+  "slhdsa128s": {
+   "cycles": 2732686.375,
+   "cycles_fixed": 38432.625,
+   "pgu": 3582224.125,
+   "pgu_fixed": 83078.875,
+   "witness_bytes": 10121.0
+  },
+  "lamport": {
+   "cycles": 868106.5,
+   "cycles_fixed": 11419.5,
+   "pgu": 1166534.0,
+   "pgu_fixed": 15621.0,
+   "witness_bytes": 18617.0
+  }
+ },
+ "per_tx_soft_elf": {
+  "none": {
+   "cycles": 257342.5,
+   "cycles_fixed": 10890.5,
+   "pgu": 358277.875,
+   "pgu_fixed": 14936.125,
+   "witness_bytes": 2233.0
+  },
+  "ecdsa": {
+   "cycles": 362386.125,
+   "cycles_fixed": 12586.875,
+   "pgu": 471618.875,
+   "pgu_fixed": 18424.125,
+   "witness_bytes": 2330.0
+  },
+  "mldsa44": {
+   "cycles": 2868726.875,
+   "cycles_fixed": 10822.125,
+   "pgu": 2624020.125,
+   "pgu_fixed": 142973.875,
+   "witness_bytes": 5965.0
+  },
+  "hybrid": {
+   "cycles": 2973595.5,
+   "cycles_fixed": 10675.5,
+   "pgu": 2737612.0,
+   "pgu_fixed": 143239.0,
+   "witness_bytes": 6062.0
+  },
+  "slhdsa128s": {
+   "cycles": 2732686.375,
+   "cycles_fixed": 38432.625,
+   "pgu": 3582224.875,
+   "pgu_fixed": 83079.125,
+   "witness_bytes": 10121.0
+  },
+  "lamport": {
+   "cycles": 868106.5,
+   "cycles_fixed": 11419.5,
+   "pgu": 1166534.875,
+   "pgu_fixed": 15620.125,
+   "witness_bytes": 18617.0
+  }
+ },
+ "signature_only_kp": {
+  "none": {
+   "cycles": 0.0,
+   "pgu": 0.0
+  },
+  "ecdsa": {
+   "cycles": 105043.625,
+   "pgu": 113340.625
+  },
+  "mldsa44": {
+   "cycles": 1078899.375,
+   "pgu": 1113899.0
+  },
+  "hybrid": {
+   "cycles": 1183768.0,
+   "pgu": 1227491.625
+  },
+  "slhdsa128s": {
+   "cycles": 2475343.875,
+   "pgu": 3223946.5
+  },
+  "lamport": {
+   "cycles": 610764.0,
+   "pgu": 808256.375
+  }
+ },
+ "usd_per_pgu": {
+  "gpu_cited_low": 3.946666666666666e-11,
+  "gpu_cited_high": 8.355555555555556e-11,
+  "cpu_measured": 4.082551207395716e-09
+ },
+ "cpu_throughput": {
+  "run": "hybrid n=4",
+  "pgu": 6494727,
+  "prove_s": 477.271,
+  "pgu_per_s": 13608.048676747592,
+  "usd_per_pgu": 4.082551207395716e-09
+ },
+ "settle_gas": {
+  "groth16_amsterdam": 278357,
+  "groth16_prague": 269357,
+  "plonk_amsterdam": 359512,
+  "groth16_append_amsterdam": 388472,
+  "whir_direct_pq": 5678783
+ },
+ "mix": {
+  "hybrid": 0.98,
+  "slhdsa128s": 0.02
+ }
+}

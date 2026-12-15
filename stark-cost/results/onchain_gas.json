@@ -1,0 +1,403 @@
+{
+ "tool": "anvil Version: 1.10.1",
+ "runs": {
+  "prague": {
+   "deploy_groth16_v6.0.0": {
+    "gasUsed": 1508185,
+    "runtime_code_bytes": 6729,
+    "initcode_bytes": 6757
+   },
+   "deploy_plonk_v6.0.0": {
+    "gasUsed": 2242919,
+    "runtime_code_bytes": 10127,
+    "initcode_bytes": 10155
+   },
+   "deploy_groth16_v6.1.0": {
+    "gasUsed": 1507993,
+    "runtime_code_bytes": 6728,
+    "initcode_bytes": 6756
+   },
+   "deploy_plonk_v6.1.0": {
+    "gasUsed": 2243027,
+    "runtime_code_bytes": 10128,
+    "initcode_bytes": 10156
+   },
+   "verify_only_groth16": {
+    "gasUsed": 251903,
+    "ok": true,
+    "calldata_bytes": 676,
+    "calldata_zero": 321,
+    "calldata_nonzero": 355
+   },
+   "verify_only_plonk": {
+    "gasUsed": 324161,
+    "ok": true,
+    "calldata_bytes": 1284,
+    "calldata_zero": 323,
+    "calldata_nonzero": 961
+   },
+   "tampered_proof_rejected": true,
+   "deploy_rollup_groth16_overwrite": {
+    "gasUsed": 542674,
+    "runtime_code_bytes": 2151
+   },
+   "settle_groth16_overwrite": {
+    "batch1": {
+     "gasUsed": 286457,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    },
+    "batch2": {
+     "gasUsed": 269345,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 397,
+     "calldata_nonzero": 407
+    },
+    "batch3": {
+     "gasUsed": 269357,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    }
+   },
+   "deploy_rollup_plonk_overwrite": {
+    "gasUsed": 542674,
+    "runtime_code_bytes": 2151
+   },
+   "settle_plonk_overwrite": {
+    "batch1": {
+     "gasUsed": 358715,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch2": {
+     "gasUsed": 341615,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch3": {
+     "gasUsed": 341615,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    }
+   },
+   "deploy_rollup_mock_overwrite": {
+    "gasUsed": 453419,
+    "runtime_code_bytes": 1737
+   },
+   "settle_mock_overwrite": {
+    "batch1": {
+     "gasUsed": 61903,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    },
+    "batch2": {
+     "gasUsed": 44791,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 153,
+     "calldata_nonzero": 107
+    },
+    "batch3": {
+     "gasUsed": 44791,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 153,
+     "calldata_nonzero": 107
+    }
+   },
+   "deploy_rollup_groth16_append": {
+    "gasUsed": 542686,
+    "runtime_code_bytes": 2151
+   },
+   "settle_groth16_append": {
+    "batch1": {
+     "gasUsed": 308652,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    },
+    "batch2": {
+     "gasUsed": 291540,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 397,
+     "calldata_nonzero": 407
+    },
+    "batch3": {
+     "gasUsed": 291540,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 397,
+     "calldata_nonzero": 407
+    }
+   },
+   "deploy_rollup_plonk_append": {
+    "gasUsed": 542686,
+    "runtime_code_bytes": 2151
+   },
+   "settle_plonk_append": {
+    "batch1": {
+     "gasUsed": 380910,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch2": {
+     "gasUsed": 363810,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch3": {
+     "gasUsed": 363798,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 399,
+     "calldata_nonzero": 1013
+    }
+   },
+   "deploy_rollup_mock_append": {
+    "gasUsed": 453431,
+    "runtime_code_bytes": 1737
+   },
+   "settle_mock_append": {
+    "batch1": {
+     "gasUsed": 84098,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    },
+    "batch2": {
+     "gasUsed": 66998,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    },
+    "batch3": {
+     "gasUsed": 66998,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    }
+   }
+  },
+  "amsterdam": {
+   "deploy_groth16_v6.0.0": {
+    "gasUsed": 10613621,
+    "runtime_code_bytes": 6729,
+    "initcode_bytes": 6757
+   },
+   "deploy_plonk_v6.0.0": {
+    "gasUsed": 15868331,
+    "runtime_code_bytes": 10127,
+    "initcode_bytes": 10155
+   },
+   "deploy_groth16_v6.1.0": {
+    "gasUsed": 10612099,
+    "runtime_code_bytes": 6728,
+    "initcode_bytes": 6756
+   },
+   "deploy_plonk_v6.1.0": {
+    "gasUsed": 15869769,
+    "runtime_code_bytes": 10128,
+    "initcode_bytes": 10156
+   },
+   "verify_only_groth16": {
+    "gasUsed": 246503,
+    "ok": true,
+    "calldata_bytes": 676,
+    "calldata_zero": 321,
+    "calldata_nonzero": 355
+   },
+   "verify_only_plonk": {
+    "gasUsed": 327658,
+    "ok": true,
+    "calldata_bytes": 1284,
+    "calldata_zero": 323,
+    "calldata_nonzero": 961
+   },
+   "tampered_proof_rejected": true,
+   "deploy_rollup_groth16_overwrite": {
+    "gasUsed": 3646432,
+    "runtime_code_bytes": 2151
+   },
+   "settle_groth16_overwrite": {
+    "batch1": {
+     "gasUsed": 376265,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 397,
+     "calldata_nonzero": 407
+    },
+    "batch2": {
+     "gasUsed": 278345,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 397,
+     "calldata_nonzero": 407
+    },
+    "batch3": {
+     "gasUsed": 278357,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    }
+   },
+   "deploy_rollup_plonk_overwrite": {
+    "gasUsed": 3646432,
+    "runtime_code_bytes": 2151
+   },
+   "settle_plonk_overwrite": {
+    "batch1": {
+     "gasUsed": 457432,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch2": {
+     "gasUsed": 359512,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch3": {
+     "gasUsed": 359512,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    }
+   },
+   "deploy_rollup_mock_overwrite": {
+    "gasUsed": 3006479,
+    "runtime_code_bytes": 1737
+   },
+   "settle_mock_overwrite": {
+    "batch1": {
+     "gasUsed": 151611,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 153,
+     "calldata_nonzero": 107
+    },
+    "batch2": {
+     "gasUsed": 53691,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 153,
+     "calldata_nonzero": 107
+    },
+    "batch3": {
+     "gasUsed": 53703,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    }
+   },
+   "deploy_rollup_groth16_append": {
+    "gasUsed": 3646444,
+    "runtime_code_bytes": 2151
+   },
+   "settle_groth16_append": {
+    "batch1": {
+     "gasUsed": 486392,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    },
+    "batch2": {
+     "gasUsed": 388472,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    },
+    "batch3": {
+     "gasUsed": 388472,
+     "ok": true,
+     "calldata_bytes": 804,
+     "calldata_zero": 396,
+     "calldata_nonzero": 408
+    }
+   },
+   "deploy_rollup_plonk_append": {
+    "gasUsed": 3646444,
+    "runtime_code_bytes": 2151
+   },
+   "settle_plonk_append": {
+    "batch1": {
+     "gasUsed": 567547,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 398,
+     "calldata_nonzero": 1014
+    },
+    "batch2": {
+     "gasUsed": 469615,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 399,
+     "calldata_nonzero": 1013
+    },
+    "batch3": {
+     "gasUsed": 469615,
+     "ok": true,
+     "calldata_bytes": 1412,
+     "calldata_zero": 399,
+     "calldata_nonzero": 1013
+    }
+   },
+   "deploy_rollup_mock_append": {
+    "gasUsed": 3006491,
+    "runtime_code_bytes": 1737
+   },
+   "settle_mock_append": {
+    "batch1": {
+     "gasUsed": 261738,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    },
+    "batch2": {
+     "gasUsed": 163818,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    },
+    "batch3": {
+     "gasUsed": 163818,
+     "ok": true,
+     "calldata_bytes": 260,
+     "calldata_zero": 152,
+     "calldata_nonzero": 108
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+[2m2026-12-15T07:44:31.502485Z[0m [32m INFO[0m initializing cpu prover
+[2m2026-12-15T07:45:35.358901Z[0m [32m INFO[0m public_value_stream: [72, 89, 193, 195, 166, 112, 104, 131, 107, 180, 235, 235, 221, 170, 26, 168, 130, 1, 118, 196, 173, 143, 244, 248, 194, 132, 14, 28, 215, 52, 247, 13, 120, 122, 3, 31, 187, 34, 16, 203, 39, 61, 101, 42, 94, 35, 14, 203, 247, 137, 183, 142, 147, 210, 249, 163, 85, 248, 106, 171, 113, 8, 34, 34, 17, 218, 227, 103, 64, 184, 110, 50, 87, 185, 225, 117, 23, 3, 83, 254, 43, 94, 4, 46, 96, 245, 232, 196, 247, 66, 154, 188, 85, 136, 116, 111, 0, 210, 73, 107, 0, 0, 0, 0, 8, 0, 0, 0]
+[2m2026-12-15T07:45:35.643955Z[0m [32m INFO[0m [1mexecute_program[0m: close [3mtime.busy[0m[2m=[0m3.01ms [3mtime.idle[0m[2m=[0m380ms
+[2m2026-12-15T07:45:35.644523Z[0m [32m INFO[0m starting proof generation [3mmode[0m[2m=[0mCore
+[2m2026-12-15T07:46:00.890467Z[0m [33m WARN[0m Memory usage is high: 80.07%, we recommend using the prover network
+[2m2026-12-15T07:46:40.893293Z[0m [33m WARN[0m Memory usage is high: 88.68%, we recommend using the prover network
+[2m2026-12-15T07:46:50.894042Z[0m [33m WARN[0m Memory usage is high: 89.34%, we recommend using the prover network
+[2m2026-12-15T07:47:00.894442Z[0m [33m WARN[0m Memory usage is high: 90.06%, we recommend using the prover network
+[2m2026-12-15T07:47:10.898813Z[0m [33m WARN[0m Memory usage is high: 89.63%, we recommend using the prover network
+[2m2026-12-15T07:47:20.900946Z[0m [33m WARN[0m Memory usage is high: 86.00%, we recommend using the prover network
+[2m2026-12-15T07:47:40.901416Z[0m [33m WARN[0m Memory usage is high: 84.20%, we recommend using the prover network
+[2m2026-12-15T07:48:00.902027Z[0m [33m WARN[0m Memory usage is high: 89.45%, we recommend using the prover network
+[2m2026-12-15T07:48:10.978345Z[0m [33m WARN[0m Memory usage is high: 89.79%, we recommend using the prover network
+[2m2026-12-15T07:50:10.983610Z[0m [33m WARN[0m Memory usage is high: 87.78%, we recommend using the prover network
+[2m2026-12-15T07:50:21.074510Z[0m [33m WARN[0m Memory usage is high: 89.68%, we recommend using the prover network
+[2m2026-12-15T07:50:31.075132Z[0m [33m WARN[0m Memory usage is high: 89.10%, we recommend using the prover network
+[2m2026-12-15T07:50:41.075314Z[0m [33m WARN[0m Memory usage is high: 88.40%, we recommend using the prover network
+[2m2026-12-15T07:52:01.077311Z[0m [33m WARN[0m Memory usage is high: 87.67%, we recommend using the prover network
+[2m2026-12-15T07:52:11.080178Z[0m [33m WARN[0m Memory usage is high: 88.55%, we recommend using the prover network
+Command terminated by signal 9
+	Command being timed: "./target/release/gnomon-bench prove --scheme 3 --n 8 --mode core"
+	User time (seconds): 1326.17
+	System time (seconds): 134.45
+	Percent of CPU this job got: 312%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:46.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13939324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 194306
+	Minor (reclaiming a frame) page faults: 23610162
+	Voluntary context switches: 760193
+	Involuntary context switches: 669512
+	Swaps: 0
+	File system inputs: 6307832
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

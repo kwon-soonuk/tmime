@@ -1,0 +1,47 @@
+[2m2026-12-15T07:38:28.283407Z[0m [32m INFO[0m initializing cpu prover
+[2m2026-12-15T07:39:32.027081Z[0m [32m INFO[0m public_value_stream: [236, 105, 180, 97, 190, 100, 244, 209, 104, 205, 36, 127, 140, 219, 220, 65, 65, 65, 159, 84, 25, 49, 200, 253, 161, 79, 13, 108, 121, 72, 146, 107, 118, 211, 239, 241, 116, 45, 236, 254, 162, 209, 13, 13, 154, 150, 172, 12, 153, 76, 82, 199, 113, 214, 95, 56, 225, 90, 54, 166, 45, 16, 224, 251, 156, 16, 6, 75, 61, 151, 179, 176, 211, 201, 227, 192, 101, 77, 220, 237, 17, 165, 139, 211, 209, 183, 194, 241, 150, 236, 129, 141, 137, 207, 139, 9, 0, 210, 73, 107, 0, 0, 0, 0, 1, 0, 0, 0]
+[2m2026-12-15T07:39:32.044560Z[0m [32m INFO[0m [1mexecute_program[0m: close [3mtime.busy[0m[2m=[0m2.82ms [3mtime.idle[0m[2m=[0m41.7ms
+[2m2026-12-15T07:39:32.044786Z[0m [32m INFO[0m starting proof generation [3mmode[0m[2m=[0mCompressed
+[2m2026-12-15T07:40:57.631742Z[0m [33m WARN[0m Memory usage is high: 87.88%, we recommend using the prover network
+[2m2026-12-15T07:43:00.362739Z[0m [32m INFO[0m [1mprove[0m: close [3mtime.busy[0m[2m=[0m737µs [3mtime.idle[0m[2m=[0m208s [2m[3mmode[0m[2m=[0mCompressed[0m
+{
+  "client_build_ms": 58684,
+  "cycles": 268233,
+  "elf": "gnomon-kp",
+  "gas": 373214,
+  "mode": "compressed",
+  "n": 1,
+  "onchain_proof_bytes": 0,
+  "output_ok": true,
+  "proof_bytes_bincode": 1272677,
+  "prove_ms": 208318,
+  "public_values_hex": "ec69b461be64f4d168cd247f8cdbdc4141419f541931c8fda14f0d6c7948926b76d3eff1742decfea2d10d0d9a96ac0c994c52c771d65f38e15a36a62d10e0fb9c10064b3d97b3b0d3c9e3c0654ddced11a58bd3d1b7c2f196ec818d89cf8b0900d2496b0000000001000000",
+  "scheme": "none",
+  "setup_ms": 5702,
+  "threads": 4,
+  "verify_ms": 51,
+  "vkey": "0x00a83ab64290675595a3d76a0d17fa21eaac923284f2b774a3232f508dae3a64"
+}
+	Command being timed: "./target/release/gnomon-bench prove --scheme 0 --n 1 --mode compressed"
+	User time (seconds): 877.49
+	System time (seconds): 41.14
+	Percent of CPU this job got: 336%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:33.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13971584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 11371
+	Minor (reclaiming a frame) page faults: 14292297
+	Voluntary context switches: 484781
+	Involuntary context switches: 169655
+	Swaps: 0
+	File system inputs: 219712
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

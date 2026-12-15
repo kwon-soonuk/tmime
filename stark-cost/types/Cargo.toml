@@ -1,0 +1,10 @@
+[package]
+name = "gnomon-types"
+version = "0.1.0"
+edition = "2021"
+description = "Shared types + hashing for the Gnomon rollup proving-cost bench"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+sha2 = { version = "0.11", default-features = false }

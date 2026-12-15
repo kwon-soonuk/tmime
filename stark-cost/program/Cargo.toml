@@ -1,0 +1,33 @@
+[workspace]
+
+[package]
+name = "gnomon-batch-program"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+sp1-zkvm = "=6.10.0"
+gnomon-types = { path = "../types" }
+sha2 = { version = "0.11", default-features = false }
+k256 = { version = "=0.13.4", default-features = false, features = ["ecdsa"] }
+ml-dsa = { version = "=0.1.3", default-features = false }
+slh-dsa = { version = "=0.2.0" }
+keccak = { version = "=0.2.3", default-features = false }
+
+[features]
+# Route ML-DSA's SHAKE (Keccak-f[1600]) to the SP1 keccak precompile via our local keccak patch.
+keccak-precompile = ["keccak/sp1"]
+
+[patch.crates-io]
+# SP1 precompile patches (sha2 0.11 for state tree + SLH-DSA, sha2 0.10 + k256 for ECDSA).
+sha2 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", tag = "patch-sha2-0.11.0-sp1-6.10.0" }
+sha2-v0-10-9 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", package = "sha2", tag = "patch-sha2-0.10.9-sp1-6.10.0" }
+k256 = { git = "https://github.com/sp1-patches/elliptic-curves", tag = "patch-k256-13.4-sp1-6.10.0" }
+# Local Keccak patch (feature-gated; off = pure RISC-V software Keccak).
+keccak = { path = "../patches/keccak" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

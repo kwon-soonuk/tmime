@@ -1,0 +1,841 @@
+[2m2026-12-15T07:52:36.446930Z[0m [32m INFO[0m initializing cpu prover
+[2m2026-12-15T07:53:39.173813Z[0m [32m INFO[0m public_value_stream: [72, 1, 153, 153, 213, 125, 218, 202, 92, 26, 50, 131, 68, 221, 146, 236, 153, 228, 220, 168, 145, 153, 14, 112, 9, 73, 84, 227, 33, 12, 85, 1, 226, 243, 112, 105, 142, 111, 147, 135, 161, 225, 188, 208, 30, 7, 41, 108, 235, 85, 172, 255, 78, 188, 146, 212, 149, 146, 73, 132, 66, 191, 172, 236, 221, 231, 56, 203, 204, 35, 7, 242, 79, 199, 199, 17, 215, 203, 85, 33, 176, 131, 212, 127, 177, 247, 86, 79, 232, 196, 238, 172, 218, 112, 165, 130, 0, 210, 73, 107, 0, 0, 0, 0, 4, 0, 0, 0]
+[2m2026-12-15T07:53:39.315257Z[0m [32m INFO[0m [1mexecute_program[0m: close [3mtime.busy[0m[2m=[0m2.85ms [3mtime.idle[0m[2m=[0m204ms
+[2m2026-12-15T07:53:39.315974Z[0m [32m INFO[0m starting proof generation [3mmode[0m[2m=[0mCore
+[2m2026-12-15T07:54:35.780167Z[0m [33m WARN[0m Memory usage is high: 87.50%, we recommend using the prover network
+[2m2026-12-15T07:57:45.791044Z[0m [33m WARN[0m Memory usage is high: 80.16%, we recommend using the prover network
+[2m2026-12-15T08:00:02.313958Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m2.90µs
+[2m2026-12-15T08:00:02.313978Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m414µs [3mtime.idle[0m[2m=[0m5.46µs
+[2m2026-12-15T08:00:02.314090Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m505µs [3mtime.idle[0m[2m=[0m3.38µs
+[2m2026-12-15T08:00:02.314314Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m644µs [3mtime.idle[0m[2m=[0m3.40µs
+[2m2026-12-15T08:00:02.314493Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m386µs [3mtime.idle[0m[2m=[0m816ns
+[2m2026-12-15T08:00:02.314566Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m410µs [3mtime.idle[0m[2m=[0m903ns
+[2m2026-12-15T08:00:02.314595Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m434µs [3mtime.idle[0m[2m=[0m961ns
+[2m2026-12-15T08:00:02.314953Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m430µs [3mtime.idle[0m[2m=[0m693ns
+[2m2026-12-15T08:00:02.314991Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m578µs [3mtime.idle[0m[2m=[0m1.20µs
+[2m2026-12-15T08:00:02.315044Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m460µs [3mtime.idle[0m[2m=[0m936ns
+[2m2026-12-15T08:00:02.315225Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m609µs [3mtime.idle[0m[2m=[0m884ns
+[2m2026-12-15T08:00:02.315335Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m576ns
+[2m2026-12-15T08:00:02.315447Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m752ns
+[2m2026-12-15T08:00:02.315560Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m545µs [3mtime.idle[0m[2m=[0m969ns
+[2m2026-12-15T08:00:02.315620Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m376µs [3mtime.idle[0m[2m=[0m715ns
+[2m2026-12-15T08:00:02.315783Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m432µs [3mtime.idle[0m[2m=[0m555ns
+[2m2026-12-15T08:00:02.315915Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m453µs [3mtime.idle[0m[2m=[0m637ns
+[2m2026-12-15T08:00:02.316024Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m388µs [3mtime.idle[0m[2m=[0m715ns
+[2m2026-12-15T08:00:02.316207Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m397µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.316204Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m621µs [3mtime.idle[0m[2m=[0m1.17µs
+[2m2026-12-15T08:00:02.316313Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m384µs [3mtime.idle[0m[2m=[0m568ns
+[2m2026-12-15T08:00:02.316565Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m527µs [3mtime.idle[0m[2m=[0m658ns
+[2m2026-12-15T08:00:02.316579Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m348µs [3mtime.idle[0m[2m=[0m635ns
+[2m2026-12-15T08:00:02.316697Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m538ns
+[2m2026-12-15T08:00:02.316793Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m490µs [3mtime.idle[0m[2m=[0m1.21µs
+[2m2026-12-15T08:00:02.316980Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m399µs [3mtime.idle[0m[2m=[0m709ns
+[2m2026-12-15T08:00:02.316981Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m377µs [3mtime.idle[0m[2m=[0m523ns
+[2m2026-12-15T08:00:02.317146Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m434µs [3mtime.idle[0m[2m=[0m583ns
+[2m2026-12-15T08:00:02.317357Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m540µs [3mtime.idle[0m[2m=[0m971ns
+[2m2026-12-15T08:00:02.317419Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m402µs [3mtime.idle[0m[2m=[0m629ns
+[2m2026-12-15T08:00:02.317431Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m436µs [3mtime.idle[0m[2m=[0m691ns
+[2m2026-12-15T08:00:02.317692Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m526µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.317789Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m341µs [3mtime.idle[0m[2m=[0m618ns
+[2m2026-12-15T08:00:02.317845Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m790ns
+[2m2026-12-15T08:00:02.317934Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m551µs [3mtime.idle[0m[2m=[0m957ns
+[2m2026-12-15T08:00:02.318109Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.318198Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m393µs [3mtime.idle[0m[2m=[0m590ns
+[2m2026-12-15T08:00:02.318280Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m420µs [3mtime.idle[0m[2m=[0m598ns
+[2m2026-12-15T08:00:02.318538Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m414µs [3mtime.idle[0m[2m=[0m679ns
+[2m2026-12-15T08:00:02.318600Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m385µs [3mtime.idle[0m[2m=[0m598ns
+[2m2026-12-15T08:00:02.318611Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m655µs [3mtime.idle[0m[2m=[0m1.07µs
+[2m2026-12-15T08:00:02.318735Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m440µs [3mtime.idle[0m[2m=[0m711ns
+[2m2026-12-15T08:00:02.318969Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.318998Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m382µs [3mtime.idle[0m[2m=[0m538ns
+[2m2026-12-15T08:00:02.319068Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m783ns
+[2m2026-12-15T08:00:02.319127Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m816ns
+[2m2026-12-15T08:00:02.319370Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m385µs [3mtime.idle[0m[2m=[0m739ns
+[2m2026-12-15T08:00:02.319400Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m386µs [3mtime.idle[0m[2m=[0m551ns
+[2m2026-12-15T08:00:02.319500Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m669ns
+[2m2026-12-15T08:00:02.319563Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m421µs [3mtime.idle[0m[2m=[0m701ns
+[2m2026-12-15T08:00:02.319801Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m731ns
+[2m2026-12-15T08:00:02.319806Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m3.40µs
+[2m2026-12-15T08:00:02.319907Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m392µs [3mtime.idle[0m[2m=[0m667ns
+[2m2026-12-15T08:00:02.320048Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m470µs [3mtime.idle[0m[2m=[0m650ns
+[2m2026-12-15T08:00:02.320165Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m623ns
+[2m2026-12-15T08:00:02.320167Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m566ns
+[2m2026-12-15T08:00:02.320274Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m353µs [3mtime.idle[0m[2m=[0m615ns
+[2m2026-12-15T08:00:02.320417Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m355µs [3mtime.idle[0m[2m=[0m652ns
+[2m2026-12-15T08:00:02.320548Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m582ns
+[2m2026-12-15T08:00:02.320592Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m407µs [3mtime.idle[0m[2m=[0m597ns
+[2m2026-12-15T08:00:02.320820Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m495µs [3mtime.idle[0m[2m=[0m1.14µs
+[2m2026-12-15T08:00:02.320899Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m465µs [3mtime.idle[0m[2m=[0m768ns
+[2m2026-12-15T08:00:02.320941Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m373µs [3mtime.idle[0m[2m=[0m551ns
+[2m2026-12-15T08:00:02.320975Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m346µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.321226Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m1.05µs
+[2m2026-12-15T08:00:02.321281Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m520ns
+[2m2026-12-15T08:00:02.321280Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m361µs [3mtime.idle[0m[2m=[0m720ns
+[2m2026-12-15T08:00:02.321340Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m341µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.321597Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m357µs [3mtime.idle[0m[2m=[0m585ns
+[2m2026-12-15T08:00:02.321630Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m679ns
+[2m2026-12-15T08:00:02.321650Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m356µs [3mtime.idle[0m[2m=[0m613ns
+[2m2026-12-15T08:00:02.321685Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m492ns
+[2m2026-12-15T08:00:02.322008Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m394µs [3mtime.idle[0m[2m=[0m631ns
+[2m2026-12-15T08:00:02.322029Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m615ns
+[2m2026-12-15T08:00:02.322030Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m387µs [3mtime.idle[0m[2m=[0m571ns
+[2m2026-12-15T08:00:02.322061Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m361µs [3mtime.idle[0m[2m=[0m525ns
+[2m2026-12-15T08:00:02.322389Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m692ns
+[2m2026-12-15T08:00:02.322427Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m603ns
+[2m2026-12-15T08:00:02.322446Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m401µs [3mtime.idle[0m[2m=[0m685ns
+[2m2026-12-15T08:00:02.322463Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m386µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.322781Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m757ns
+[2m2026-12-15T08:00:02.322824Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m364µs [3mtime.idle[0m[2m=[0m691ns
+[2m2026-12-15T08:00:02.322838Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.322882Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m442µs [3mtime.idle[0m[2m=[0m676ns
+[2m2026-12-15T08:00:02.323174Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m477ns
+[2m2026-12-15T08:00:02.323184Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m390µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.323252Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m651ns
+[2m2026-12-15T08:00:02.323333Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m801ns
+[2m2026-12-15T08:00:02.323539Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m440ns
+[2m2026-12-15T08:00:02.323677Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m411µs [3mtime.idle[0m[2m=[0m577ns
+[2m2026-12-15T08:00:02.323695Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m497µs [3mtime.idle[0m[2m=[0m882ns
+[2m2026-12-15T08:00:02.323842Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m491µs [3mtime.idle[0m[2m=[0m717ns
+[2m2026-12-15T08:00:02.323908Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.324118Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m427µs [3mtime.idle[0m[2m=[0m636ns
+[2m2026-12-15T08:00:02.324193Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m476µs [3mtime.idle[0m[2m=[0m803ns
+[2m2026-12-15T08:00:02.324265Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m398µs [3mtime.idle[0m[2m=[0m762ns
+[2m2026-12-15T08:00:02.324277Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m667ns
+[2m2026-12-15T08:00:02.324578Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m439µs [3mtime.idle[0m[2m=[0m689ns
+[2m2026-12-15T08:00:02.324670Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m460µs [3mtime.idle[0m[2m=[0m787ns
+[2m2026-12-15T08:00:02.324687Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m384µs [3mtime.idle[0m[2m=[0m568ns
+[2m2026-12-15T08:00:02.324703Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m601ns
+[2m2026-12-15T08:00:02.325010Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m414µs [3mtime.idle[0m[2m=[0m629ns
+[2m2026-12-15T08:00:02.325079Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m394µs [3mtime.idle[0m[2m=[0m669ns
+[2m2026-12-15T08:00:02.325128Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m409µs [3mtime.idle[0m[2m=[0m562ns
+[2m2026-12-15T08:00:02.325132Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m414µs [3mtime.idle[0m[2m=[0m621ns
+[2m2026-12-15T08:00:02.325422Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m396µs [3mtime.idle[0m[2m=[0m598ns
+[2m2026-12-15T08:00:02.325457Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m364µs [3mtime.idle[0m[2m=[0m560ns
+[2m2026-12-15T08:00:02.325486Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m610ns
+[2m2026-12-15T08:00:02.325505Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m363µs [3mtime.idle[0m[2m=[0m547ns
+[2m2026-12-15T08:00:02.325912Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m430µs [3mtime.idle[0m[2m=[0m634ns
+[2m2026-12-15T08:00:02.325920Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m481µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.325928Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m410µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.325934Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m425µs [3mtime.idle[0m[2m=[0m739ns
+[2m2026-12-15T08:00:02.326385Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m459µs [3mtime.idle[0m[2m=[0m731ns
+[2m2026-12-15T08:00:02.326387Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m444µs [3mtime.idle[0m[2m=[0m615ns
+[2m2026-12-15T08:00:02.326389Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m439µs [3mtime.idle[0m[2m=[0m576ns
+[2m2026-12-15T08:00:02.326409Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m474µs [3mtime.idle[0m[2m=[0m652ns
+[2m2026-12-15T08:00:02.326794Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.326819Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m418µs [3mtime.idle[0m[2m=[0m639ns
+[2m2026-12-15T08:00:02.326820Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m408µs [3mtime.idle[0m[2m=[0m624ns
+[2m2026-12-15T08:00:02.326842Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m416µs [3mtime.idle[0m[2m=[0m633ns
+[2m2026-12-15T08:00:02.327203Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m358µs [3mtime.idle[0m[2m=[0m625ns
+[2m2026-12-15T08:00:02.327226Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m612ns
+[2m2026-12-15T08:00:02.327250Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m416µs [3mtime.idle[0m[2m=[0m703ns
+[2m2026-12-15T08:00:02.327276Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m417µs [3mtime.idle[0m[2m=[0m675ns
+[2m2026-12-15T08:00:02.327606Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m388µs [3mtime.idle[0m[2m=[0m556ns
+[2m2026-12-15T08:00:02.327675Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m430µs [3mtime.idle[0m[2m=[0m639ns
+[2m2026-12-15T08:00:02.327695Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m431µs [3mtime.idle[0m[2m=[0m640ns
+[2m2026-12-15T08:00:02.327768Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m478µs [3mtime.idle[0m[2m=[0m704ns
+[2m2026-12-15T08:00:02.328022Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m624ns
+[2m2026-12-15T08:00:02.328117Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m684ns
+[2m2026-12-15T08:00:02.328130Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m421µs [3mtime.idle[0m[2m=[0m644ns
+[2m2026-12-15T08:00:02.328234Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m443µs [3mtime.idle[0m[2m=[0m681ns
+[2m2026-12-15T08:00:02.328399Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m353µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.328503Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m368µs [3mtime.idle[0m[2m=[0m649ns
+[2m2026-12-15T08:00:02.328526Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.328673Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m613ns
+[2m2026-12-15T08:00:02.328791Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m521ns
+[2m2026-12-15T08:00:02.328931Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m414µs [3mtime.idle[0m[2m=[0m651ns
+[2m2026-12-15T08:00:02.328935Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m395µs [3mtime.idle[0m[2m=[0m619ns
+[2m2026-12-15T08:00:02.329136Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m448µs [3mtime.idle[0m[2m=[0m653ns
+[2m2026-12-15T08:00:02.329165Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m553ns
+[2m2026-12-15T08:00:02.329312Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.329315Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m361µs [3mtime.idle[0m[2m=[0m659ns
+[2m2026-12-15T08:00:02.329560Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m626ns
+[2m2026-12-15T08:00:02.329560Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m406µs [3mtime.idle[0m[2m=[0m650ns
+[2m2026-12-15T08:00:02.329667Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m706ns
+[2m2026-12-15T08:00:02.329724Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m398µs [3mtime.idle[0m[2m=[0m631ns
+[2m2026-12-15T08:00:02.329981Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m675ns
+[2m2026-12-15T08:00:02.329982Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m406µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.330042Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m362µs [3mtime.idle[0m[2m=[0m543ns
+[2m2026-12-15T08:00:02.330152Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m744ns
+[2m2026-12-15T08:00:02.330381Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m385µs [3mtime.idle[0m[2m=[0m585ns
+[2m2026-12-15T08:00:02.330409Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m413µs [3mtime.idle[0m[2m=[0m731ns
+[2m2026-12-15T08:00:02.330456Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m399µs [3mtime.idle[0m[2m=[0m706ns
+[2m2026-12-15T08:00:02.330675Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m508µs [3mtime.idle[0m[2m=[0m779ns
+[2m2026-12-15T08:00:02.330777Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.330843Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.330887Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m455µs [3mtime.idle[0m[2m=[0m674ns
+[2m2026-12-15T08:00:02.331148Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m443µs [3mtime.idle[0m[2m=[0m799ns
+[2m2026-12-15T08:00:02.331168Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m602ns
+[2m2026-12-15T08:00:02.331250Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m393µs [3mtime.idle[0m[2m=[0m718ns
+[2m2026-12-15T08:00:02.331270Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m368µs [3mtime.idle[0m[2m=[0m706ns
+[2m2026-12-15T08:00:02.331566Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m402µs [3mtime.idle[0m[2m=[0m648ns
+[2m2026-12-15T08:00:02.331581Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m389µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.331645Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m381µs [3mtime.idle[0m[2m=[0m665ns
+[2m2026-12-15T08:00:02.331727Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m438µs [3mtime.idle[0m[2m=[0m595ns
+[2m2026-12-15T08:00:02.331970Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m364µs [3mtime.idle[0m[2m=[0m584ns
+[2m2026-12-15T08:00:02.332010Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m430µs [3mtime.idle[0m[2m=[0m694ns
+[2m2026-12-15T08:00:02.332025Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m694ns
+[2m2026-12-15T08:00:02.332169Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m722ns
+[2m2026-12-15T08:00:02.332366Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m373µs [3mtime.idle[0m[2m=[0m700ns
+[2m2026-12-15T08:00:02.332395Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m371µs [3mtime.idle[0m[2m=[0m698ns
+[2m2026-12-15T08:00:02.332434Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m390µs [3mtime.idle[0m[2m=[0m581ns
+[2m2026-12-15T08:00:02.332613Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.332744Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m542ns
+[2m2026-12-15T08:00:02.332811Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m402µs [3mtime.idle[0m[2m=[0m693ns
+[2m2026-12-15T08:00:02.332813Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m365µs [3mtime.idle[0m[2m=[0m631ns
+[2m2026-12-15T08:00:02.332987Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m360µs [3mtime.idle[0m[2m=[0m620ns
+[2m2026-12-15T08:00:02.333123Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.333187Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m362µs [3mtime.idle[0m[2m=[0m630ns
+[2m2026-12-15T08:00:02.333202Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m573ns
+[2m2026-12-15T08:00:02.333475Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m473µs [3mtime.idle[0m[2m=[0m702ns
+[2m2026-12-15T08:00:02.333525Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m873ns
+[2m2026-12-15T08:00:02.333602Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m639ns
+[2m2026-12-15T08:00:02.333611Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m395µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.333909Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m417µs [3mtime.idle[0m[2m=[0m712ns
+[2m2026-12-15T08:00:02.333954Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m405µs [3mtime.idle[0m[2m=[0m600ns
+[2m2026-12-15T08:00:02.334002Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m377µs [3mtime.idle[0m[2m=[0m646ns
+[2m2026-12-15T08:00:02.334004Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m386µs [3mtime.idle[0m[2m=[0m553ns
+[2m2026-12-15T08:00:02.334294Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m705ns
+[2m2026-12-15T08:00:02.334315Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m645ns
+[2m2026-12-15T08:00:02.334479Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m454µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.334511Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m496µs [3mtime.idle[0m[2m=[0m659ns
+[2m2026-12-15T08:00:02.334705Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.334785Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m475µs [3mtime.idle[0m[2m=[0m860ns
+[2m2026-12-15T08:00:02.334952Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m742ns
+[2m2026-12-15T08:00:02.335001Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m498µs [3mtime.idle[0m[2m=[0m959ns
+[2m2026-12-15T08:00:02.335138Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m417µs [3mtime.idle[0m[2m=[0m811ns
+[2m2026-12-15T08:00:02.335322Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m515µs [3mtime.idle[0m[2m=[0m755ns
+[2m2026-12-15T08:00:02.335369Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m403µs [3mtime.idle[0m[2m=[0m650ns
+[2m2026-12-15T08:00:02.335392Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m371µs [3mtime.idle[0m[2m=[0m843ns
+[2m2026-12-15T08:00:02.335838Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m432µs [3mtime.idle[0m[2m=[0m702ns
+[2m2026-12-15T08:00:02.335878Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m363µs [3mtime.idle[0m[2m=[0m648ns
+[2m2026-12-15T08:00:02.335884Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m545µs [3mtime.idle[0m[2m=[0m762ns
+[2m2026-12-15T08:00:02.335902Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m403µs [3mtime.idle[0m[2m=[0m685ns
+[2m2026-12-15T08:00:02.336279Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m350µs [3mtime.idle[0m[2m=[0m564ns
+[2m2026-12-15T08:00:02.336286Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m434µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.336330Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m647ns
+[2m2026-12-15T08:00:02.336365Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m473µs [3mtime.idle[0m[2m=[0m759ns
+[2m2026-12-15T08:00:02.336690Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m382µs [3mtime.idle[0m[2m=[0m530ns
+[2m2026-12-15T08:00:02.336721Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m420µs [3mtime.idle[0m[2m=[0m636ns
+[2m2026-12-15T08:00:02.336777Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m399µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.336828Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m483µs [3mtime.idle[0m[2m=[0m794ns
+[2m2026-12-15T08:00:02.337131Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m416µs [3mtime.idle[0m[2m=[0m540ns
+[2m2026-12-15T08:00:02.337153Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m418µs [3mtime.idle[0m[2m=[0m587ns
+[2m2026-12-15T08:00:02.337218Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m551ns
+[2m2026-12-15T08:00:02.337233Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m388µs [3mtime.idle[0m[2m=[0m833ns
+[2m2026-12-15T08:00:02.337535Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m368µs [3mtime.idle[0m[2m=[0m660ns
+[2m2026-12-15T08:00:02.337537Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m389µs [3mtime.idle[0m[2m=[0m583ns
+[2m2026-12-15T08:00:02.337658Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m411µs [3mtime.idle[0m[2m=[0m696ns
+[2m2026-12-15T08:00:02.337695Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m463µs [3mtime.idle[0m[2m=[0m638ns
+[2m2026-12-15T08:00:02.337910Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m346µs [3mtime.idle[0m[2m=[0m657ns
+[2m2026-12-15T08:00:02.337927Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m372µs [3mtime.idle[0m[2m=[0m719ns
+[2m2026-12-15T08:00:02.338120Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m408µs [3mtime.idle[0m[2m=[0m690ns
+[2m2026-12-15T08:00:02.338131Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m458µs [3mtime.idle[0m[2m=[0m795ns
+[2m2026-12-15T08:00:02.338301Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.338310Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m376µs [3mtime.idle[0m[2m=[0m576ns
+[2m2026-12-15T08:00:02.338563Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m644ns
+[2m2026-12-15T08:00:02.338704Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m389µs [3mtime.idle[0m[2m=[0m551ns
+[2m2026-12-15T08:00:02.338717Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m587ns
+[2m2026-12-15T08:00:02.338843Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m693µs [3mtime.idle[0m[2m=[0m1.12µs
+[2m2026-12-15T08:00:02.338947Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m778ns
+[2m2026-12-15T08:00:02.339109Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m648ns
+[2m2026-12-15T08:00:02.339151Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m430µs [3mtime.idle[0m[2m=[0m692ns
+[2m2026-12-15T08:00:02.339335Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m624ns
+[2m2026-12-15T08:00:02.339357Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m459µs [3mtime.idle[0m[2m=[0m1.26µs
+[2m2026-12-15T08:00:02.339508Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m631ns
+[2m2026-12-15T08:00:02.339654Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m486µs [3mtime.idle[0m[2m=[0m872ns
+[2m2026-12-15T08:00:02.339728Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m379µs [3mtime.idle[0m[2m=[0m781ns
+[2m2026-12-15T08:00:02.339839Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m459µs [3mtime.idle[0m[2m=[0m988ns
+[2m2026-12-15T08:00:02.339911Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m612ns
+[2m2026-12-15T08:00:02.340109Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m622ns
+[2m2026-12-15T08:00:02.340296Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.340321Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m461µs [3mtime.idle[0m[2m=[0m1.02µs
+[2m2026-12-15T08:00:02.340321Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m609µs [3mtime.idle[0m[2m=[0m1.33µs
+[2m2026-12-15T08:00:02.340489Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m644ns
+[2m2026-12-15T08:00:02.340709Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m387µs [3mtime.idle[0m[2m=[0m758ns
+[2m2026-12-15T08:00:02.340810Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m466µs [3mtime.idle[0m[2m=[0m915ns
+[2m2026-12-15T08:00:02.340942Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m440µs [3mtime.idle[0m[2m=[0m658ns
+[2m2026-12-15T08:00:02.340985Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m627µs [3mtime.idle[0m[2m=[0m1.35µs
+[2m2026-12-15T08:00:02.341063Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m337µs [3mtime.idle[0m[2m=[0m527ns
+[2m2026-12-15T08:00:02.341188Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m676ns
+[2m2026-12-15T08:00:02.341349Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m662ns
+[2m2026-12-15T08:00:02.341459Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.341575Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m372µs [3mtime.idle[0m[2m=[0m611ns
+[2m2026-12-15T08:00:02.341636Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m611µs [3mtime.idle[0m[2m=[0m1.63µs
+[2m2026-12-15T08:00:02.341716Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m353µs [3mtime.idle[0m[2m=[0m718ns
+[2m2026-12-15T08:00:02.341874Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m389µs [3mtime.idle[0m[2m=[0m591ns
+[2m2026-12-15T08:00:02.342044Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m455µs [3mtime.idle[0m[2m=[0m687ns
+[2m2026-12-15T08:00:02.342133Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m390µs [3mtime.idle[0m[2m=[0m713ns
+[2m2026-12-15T08:00:02.342149Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m474µs [3mtime.idle[0m[2m=[0m1.14µs
+[2m2026-12-15T08:00:02.342291Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m393µs [3mtime.idle[0m[2m=[0m716ns
+[2m2026-12-15T08:00:02.342465Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m402µs [3mtime.idle[0m[2m=[0m674ns
+[2m2026-12-15T08:00:02.342523Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m562ns
+[2m2026-12-15T08:00:02.342662Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m493µs [3mtime.idle[0m[2m=[0m926ns
+[2m2026-12-15T08:00:02.342696Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m379µs [3mtime.idle[0m[2m=[0m536ns
+[2m2026-12-15T08:00:02.342950Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m413µs [3mtime.idle[0m[2m=[0m569ns
+[2m2026-12-15T08:00:02.342969Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m479µs [3mtime.idle[0m[2m=[0m734ns
+[2m2026-12-15T08:00:02.343094Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m372µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.343287Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m601µs [3mtime.idle[0m[2m=[0m835ns
+[2m2026-12-15T08:00:02.343292Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m541ns
+[2m2026-12-15T08:00:02.343411Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m907ns
+[2m2026-12-15T08:00:02.343477Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m368µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.343722Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m694ns
+[2m2026-12-15T08:00:02.343804Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m376µs [3mtime.idle[0m[2m=[0m635ns
+[2m2026-12-15T08:00:02.343843Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m536µs [3mtime.idle[0m[2m=[0m781ns
+[2m2026-12-15T08:00:02.343889Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m386µs [3mtime.idle[0m[2m=[0m578ns
+[2m2026-12-15T08:00:02.344118Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m382µs [3mtime.idle[0m[2m=[0m569ns
+[2m2026-12-15T08:00:02.344362Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m544µs [3mtime.idle[0m[2m=[0m711ns
+[2m2026-12-15T08:00:02.344408Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m545µs [3mtime.idle[0m[2m=[0m956ns
+[2m2026-12-15T08:00:02.344411Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m506µs [3mtime.idle[0m[2m=[0m688ns
+[2m2026-12-15T08:00:02.344486Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m687ns
+[2m2026-12-15T08:00:02.344856Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m418µs [3mtime.idle[0m[2m=[0m611ns
+[2m2026-12-15T08:00:02.344908Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m405µs [3mtime.idle[0m[2m=[0m700ns
+[2m2026-12-15T08:00:02.344910Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m531µs [3mtime.idle[0m[2m=[0m845ns
+[2m2026-12-15T08:00:02.344965Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m536µs [3mtime.idle[0m[2m=[0m837ns
+[2m2026-12-15T08:00:02.345283Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m403µs [3mtime.idle[0m[2m=[0m645ns
+[2m2026-12-15T08:00:02.345350Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m656ns
+[2m2026-12-15T08:00:02.345354Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m361µs [3mtime.idle[0m[2m=[0m701ns
+[2m2026-12-15T08:00:02.345481Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m548µs [3mtime.idle[0m[2m=[0m904ns
+[2m2026-12-15T08:00:02.345699Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m384µs [3mtime.idle[0m[2m=[0m707ns
+[2m2026-12-15T08:00:02.345793Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m424µs [3mtime.idle[0m[2m=[0m575ns
+[2m2026-12-15T08:00:02.345859Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m487µs [3mtime.idle[0m[2m=[0m627ns
+[2m2026-12-15T08:00:02.346126Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m522ns
+[2m2026-12-15T08:00:02.346177Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m304µs [3mtime.idle[0m[2m=[0m658ns
+[2m2026-12-15T08:00:02.346324Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m788ns
+[2m2026-12-15T08:00:02.346425Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m443µs [3mtime.idle[0m[2m=[0m711ns
+[2m2026-12-15T08:00:02.346596Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m453µs [3mtime.idle[0m[2m=[0m586ns
+[2m2026-12-15T08:00:02.346635Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m445µs [3mtime.idle[0m[2m=[0m692ns
+[2m2026-12-15T08:00:02.346802Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m456µs [3mtime.idle[0m[2m=[0m680ns
+[2m2026-12-15T08:00:02.346834Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m392µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.347012Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m392µs [3mtime.idle[0m[2m=[0m549ns
+[2m2026-12-15T08:00:02.347076Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m427µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.347200Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m379µs [3mtime.idle[0m[2m=[0m675ns
+[2m2026-12-15T08:00:02.347214Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m691ns
+[2m2026-12-15T08:00:02.347412Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.347505Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m415µs [3mtime.idle[0m[2m=[0m581ns
+[2m2026-12-15T08:00:02.347637Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m410µs [3mtime.idle[0m[2m=[0m549ns
+[2m2026-12-15T08:00:02.347671Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m457µs [3mtime.idle[0m[2m=[0m836ns
+[2m2026-12-15T08:00:02.347815Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m534ns
+[2m2026-12-15T08:00:02.347913Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m594ns
+[2m2026-12-15T08:00:02.348047Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m395µs [3mtime.idle[0m[2m=[0m743ns
+[2m2026-12-15T08:00:02.348139Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m450µs [3mtime.idle[0m[2m=[0m716ns
+[2m2026-12-15T08:00:02.348268Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m426µs [3mtime.idle[0m[2m=[0m526ns
+[2m2026-12-15T08:00:02.348299Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m372µs [3mtime.idle[0m[2m=[0m652ns
+[2m2026-12-15T08:00:02.348488Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m657ns
+[2m2026-12-15T08:00:02.348577Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m423µs [3mtime.idle[0m[2m=[0m752ns
+[2m2026-12-15T08:00:02.348665Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m350µs [3mtime.idle[0m[2m=[0m703ns
+[2m2026-12-15T08:00:02.348667Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m373µs [3mtime.idle[0m[2m=[0m536ns
+[2m2026-12-15T08:00:02.348791Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m288µs [3mtime.idle[0m[2m=[0m702ns
+[2m2026-12-15T08:00:02.349045Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m453µs [3mtime.idle[0m[2m=[0m859ns
+[2m2026-12-15T08:00:02.349049Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.349196Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m416µs [3mtime.idle[0m[2m=[0m596ns
+[2m2026-12-15T08:00:02.349201Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m397µs [3mtime.idle[0m[2m=[0m740ns
+[2m2026-12-15T08:00:02.349361Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m294µs [3mtime.idle[0m[2m=[0m649ns
+[2m2026-12-15T08:00:02.349377Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m3.88ms [3mtime.idle[0m[2m=[0m467ns
+[2m2026-12-15T08:00:02.349434Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m555ns
+[2m2026-12-15T08:00:02.349619Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m408µs [3mtime.idle[0m[2m=[0m720ns
+[2m2026-12-15T08:00:02.349765Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m436µs [3mtime.idle[0m[2m=[0m705ns
+[2m2026-12-15T08:00:02.349779Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m377µs [3mtime.idle[0m[2m=[0m684ns
+[2m2026-12-15T08:00:02.349870Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m583ns
+[2m2026-12-15T08:00:02.349979Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m347µs [3mtime.idle[0m[2m=[0m638ns
+[2m2026-12-15T08:00:02.350154Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m686ns
+[2m2026-12-15T08:00:02.350257Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m451µs [3mtime.idle[0m[2m=[0m623ns
+[2m2026-12-15T08:00:02.350290Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m404µs [3mtime.idle[0m[2m=[0m696ns
+[2m2026-12-15T08:00:02.350388Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m392µs [3mtime.idle[0m[2m=[0m637ns
+[2m2026-12-15T08:00:02.350614Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m446µs [3mtime.idle[0m[2m=[0m601ns
+[2m2026-12-15T08:00:02.350712Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m397µs [3mtime.idle[0m[2m=[0m834ns
+[2m2026-12-15T08:00:02.350784Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m511µs [3mtime.idle[0m[2m=[0m704ns
+[2m2026-12-15T08:00:02.350812Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m408µs [3mtime.idle[0m[2m=[0m637ns
+[2m2026-12-15T08:00:02.350988Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m361µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.351120Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m745ns
+[2m2026-12-15T08:00:02.351200Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m636ns
+[2m2026-12-15T08:00:02.351307Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m506µs [3mtime.idle[0m[2m=[0m718ns
+[2m2026-12-15T08:00:02.351398Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m396µs [3mtime.idle[0m[2m=[0m541ns
+[2m2026-12-15T08:00:02.351543Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m398µs [3mtime.idle[0m[2m=[0m633ns
+[2m2026-12-15T08:00:02.351609Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m396µs [3mtime.idle[0m[2m=[0m609ns
+[2m2026-12-15T08:00:02.351735Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m412µs [3mtime.idle[0m[2m=[0m791ns
+[2m2026-12-15T08:00:02.351770Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m358µs [3mtime.idle[0m[2m=[0m628ns
+[2m2026-12-15T08:00:02.351922Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m603ns
+[2m2026-12-15T08:00:02.352057Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m432µs [3mtime.idle[0m[2m=[0m766ns
+[2m2026-12-15T08:00:02.352125Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m671ns
+[2m2026-12-15T08:00:02.352205Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m659ns
+[2m2026-12-15T08:00:02.352354Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m376µs [3mtime.idle[0m[2m=[0m683ns
+[2m2026-12-15T08:00:02.352475Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m398µs [3mtime.idle[0m[2m=[0m770ns
+[2m2026-12-15T08:00:02.352595Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m455µs [3mtime.idle[0m[2m=[0m757ns
+[2m2026-12-15T08:00:02.352618Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m399µs [3mtime.idle[0m[2m=[0m728ns
+[2m2026-12-15T08:00:02.352738Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m358µs [3mtime.idle[0m[2m=[0m611ns
+[2m2026-12-15T08:00:02.352884Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m393µs [3mtime.idle[0m[2m=[0m579ns
+[2m2026-12-15T08:00:02.352990Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m657ns
+[2m2026-12-15T08:00:02.353049Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m401µs [3mtime.idle[0m[2m=[0m660ns
+[2m2026-12-15T08:00:02.353143Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m560ns
+[2m2026-12-15T08:00:02.353321Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m423µs [3mtime.idle[0m[2m=[0m571ns
+[2m2026-12-15T08:00:02.353402Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m397µs [3mtime.idle[0m[2m=[0m675ns
+[2m2026-12-15T08:00:02.353443Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m549ns
+[2m2026-12-15T08:00:02.353557Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m398µs [3mtime.idle[0m[2m=[0m555ns
+[2m2026-12-15T08:00:02.353729Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m393µs [3mtime.idle[0m[2m=[0m655ns
+[2m2026-12-15T08:00:02.353855Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m428µs [3mtime.idle[0m[2m=[0m710ns
+[2m2026-12-15T08:00:02.353914Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m457µs [3mtime.idle[0m[2m=[0m684ns
+[2m2026-12-15T08:00:02.353974Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m560ns
+[2m2026-12-15T08:00:02.354161Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m622ns
+[2m2026-12-15T08:00:02.354298Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m429µs [3mtime.idle[0m[2m=[0m658ns
+[2m2026-12-15T08:00:02.354332Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m405µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.354419Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m421µs [3mtime.idle[0m[2m=[0m744ns
+[2m2026-12-15T08:00:02.354588Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m413µs [3mtime.idle[0m[2m=[0m730ns
+[2m2026-12-15T08:00:02.354734Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m422µs [3mtime.idle[0m[2m=[0m698ns
+[2m2026-12-15T08:00:02.354768Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m406µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.354807Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m362µs [3mtime.idle[0m[2m=[0m556ns
+[2m2026-12-15T08:00:02.354984Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m381µs [3mtime.idle[0m[2m=[0m652ns
+[2m2026-12-15T08:00:02.355154Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m391µs [3mtime.idle[0m[2m=[0m14.8µs
+[2m2026-12-15T08:00:02.355206Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m:[1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m796ns
+[2m2026-12-15T08:00:02.355218Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m436µs [3mtime.idle[0m[2m=[0m842ns
+[2m2026-12-15T08:00:02.355356Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m637ns
+[2m2026-12-15T08:00:02.355448Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m273µs [3mtime.idle[0m[2m=[0m690ns
+[2m2026-12-15T08:00:02.355517Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m280µs [3mtime.idle[0m[2m=[0m694ns
+[2m2026-12-15T08:00:02.355775Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m682ns
+[2m2026-12-15T08:00:02.355821Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m289µs [3mtime.idle[0m[2m=[0m842ns
+[2m2026-12-15T08:00:02.356040Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m248µs [3mtime.idle[0m[2m=[0m708ns
+[2m2026-12-15T08:00:02.356315Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m260µs [3mtime.idle[0m[2m=[0m724ns
+[2m2026-12-15T08:00:02.356603Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m275µs [3mtime.idle[0m[2m=[0m587ns
+[2m2026-12-15T08:00:02.356922Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m305µs [3mtime.idle[0m[2m=[0m627ns
+[2m2026-12-15T08:00:02.357186Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m249µs [3mtime.idle[0m[2m=[0m578ns
+[2m2026-12-15T08:00:02.357456Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m256µs [3mtime.idle[0m[2m=[0m540ns
+[2m2026-12-15T08:00:02.357577Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m22.4ms [3mtime.idle[0m[2m=[0m1.52µs
+[2m2026-12-15T08:00:02.357954Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m1.03µs
+[2m2026-12-15T08:00:02.465724Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m457µs [3mtime.idle[0m[2m=[0m3.57µs
+[2m2026-12-15T08:00:02.466819Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m656µs [3mtime.idle[0m[2m=[0m2.13µs
+[2m2026-12-15T08:00:02.467324Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m894ns
+[2m2026-12-15T08:00:02.467524Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m461µs [3mtime.idle[0m[2m=[0m2.19µs
+[2m2026-12-15T08:00:02.467888Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m410µs [3mtime.idle[0m[2m=[0m698ns
+[2m2026-12-15T08:00:02.468019Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m345µs [3mtime.idle[0m[2m=[0m1.13µs
+[2m2026-12-15T08:00:02.468091Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m429µs [3mtime.idle[0m[2m=[0m1.54µs
+[2m2026-12-15T08:00:02.468496Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m451µs [3mtime.idle[0m[2m=[0m1.09µs
+[2m2026-12-15T08:00:02.468498Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m357µs [3mtime.idle[0m[2m=[0m1.01µs
+[2m2026-12-15T08:00:02.468570Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m819ns
+[2m2026-12-15T08:00:02.469029Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m688ns
+[2m2026-12-15T08:00:02.469096Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m453µs [3mtime.idle[0m[2m=[0m884ns
+[2m2026-12-15T08:00:02.469196Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m517µs [3mtime.idle[0m[2m=[0m1.23µs
+[2m2026-12-15T08:00:02.469470Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m322µs [3mtime.idle[0m[2m=[0m523ns
+[2m2026-12-15T08:00:02.469573Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m350µs [3mtime.idle[0m[2m=[0m632ns
+[2m2026-12-15T08:00:02.469875Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m481µs [3mtime.idle[0m[2m=[0m1.79µs
+[2m2026-12-15T08:00:02.469943Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.470143Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m448µs [3mtime.idle[0m[2m=[0m749ns
+[2m2026-12-15T08:00:02.470409Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m620ns
+[2m2026-12-15T08:00:02.470701Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m424µs [3mtime.idle[0m[2m=[0m951ns
+[2m2026-12-15T08:00:02.470722Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m667µs [3mtime.idle[0m[2m=[0m3.42µs
+[2m2026-12-15T08:00:02.470864Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.471312Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m562ns
+[2m2026-12-15T08:00:02.471359Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m473µs [3mtime.idle[0m[2m=[0m972ns
+[2m2026-12-15T08:00:02.471645Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m656µs [3mtime.idle[0m[2m=[0m1.51µs
+[2m2026-12-15T08:00:02.471771Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m542ns
+[2m2026-12-15T08:00:02.471893Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m936ns
+[2m2026-12-15T08:00:02.472210Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m442ns
+[2m2026-12-15T08:00:02.472338Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m816ns
+[2m2026-12-15T08:00:02.472582Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m666µs [3mtime.idle[0m[2m=[0m1.17µs
+[2m2026-12-15T08:00:02.472657Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m325µs [3mtime.idle[0m[2m=[0m545ns
+[2m2026-12-15T08:00:02.472837Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m385µs [3mtime.idle[0m[2m=[0m481ns
+[2m2026-12-15T08:00:02.473119Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m623ns
+[2m2026-12-15T08:00:02.473329Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m365µs [3mtime.idle[0m[2m=[0m876ns
+[2m2026-12-15T08:00:02.473586Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m720µs [3mtime.idle[0m[2m=[0m2.13µs
+[2m2026-12-15T08:00:02.473616Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m610ns
+[2m2026-12-15T08:00:02.473794Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m599ns
+[2m2026-12-15T08:00:02.474131Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m803ns
+[2m2026-12-15T08:00:02.474286Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m370µs [3mtime.idle[0m[2m=[0m777ns
+[2m2026-12-15T08:00:02.474640Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m392µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.474706Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m821µs [3mtime.idle[0m[2m=[0m1.42µs
+[2m2026-12-15T08:00:02.474744Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m317µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.475281Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m1.29µs
+[2m2026-12-15T08:00:02.475336Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m443µs [3mtime.idle[0m[2m=[0m912ns
+[2m2026-12-15T08:00:02.475826Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m789µs [3mtime.idle[0m[2m=[0m1.72µs
+[2m2026-12-15T08:00:02.475868Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m407µs [3mtime.idle[0m[2m=[0m991ns
+[2m2026-12-15T08:00:02.475883Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m372µs [3mtime.idle[0m[2m=[0m961ns
+[2m2026-12-15T08:00:02.476355Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m755ns
+[2m2026-12-15T08:00:02.476368Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m367µs [3mtime.idle[0m[2m=[0m730ns
+[2m2026-12-15T08:00:02.476629Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m543µs [3mtime.idle[0m[2m=[0m1.48µs
+[2m2026-12-15T08:00:02.476841Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.476866Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m381µs [3mtime.idle[0m[2m=[0m750ns
+[2m2026-12-15T08:00:02.477298Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m647ns
+[2m2026-12-15T08:00:02.477344Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m337µs [3mtime.idle[0m[2m=[0m885ns
+[2m2026-12-15T08:00:02.477413Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m512µs [3mtime.idle[0m[2m=[0m1.18µs
+[2m2026-12-15T08:00:02.477786Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m356µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.477855Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m379µs [3mtime.idle[0m[2m=[0m673ns
+[2m2026-12-15T08:00:02.478179Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m504µs [3mtime.idle[0m[2m=[0m1.42µs
+[2m2026-12-15T08:00:02.478234Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.478291Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m511ns
+[2m2026-12-15T08:00:02.478794Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m390µs [3mtime.idle[0m[2m=[0m724ns
+[2m2026-12-15T08:00:02.478919Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m383µs [3mtime.idle[0m[2m=[0m695ns
+[2m2026-12-15T08:00:02.479005Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m562µs [3mtime.idle[0m[2m=[0m1.25µs
+[2m2026-12-15T08:00:02.479264Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m641ns
+[2m2026-12-15T08:00:02.479351Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m482ns
+[2m2026-12-15T08:00:02.479694Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m477µs [3mtime.idle[0m[2m=[0m1.43µs
+[2m2026-12-15T08:00:02.479734Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m353µs [3mtime.idle[0m[2m=[0m656ns
+[2m2026-12-15T08:00:02.479799Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m334µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.480231Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m347µs [3mtime.idle[0m[2m=[0m606ns
+[2m2026-12-15T08:00:02.480259Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m657ns
+[2m2026-12-15T08:00:02.480456Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m492µs [3mtime.idle[0m[2m=[0m1.57µs
+[2m2026-12-15T08:00:02.480693Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m339µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.480740Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m355µs [3mtime.idle[0m[2m=[0m440ns
+[2m2026-12-15T08:00:02.481175Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m602ns
+[2m2026-12-15T08:00:02.481211Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m517µs [3mtime.idle[0m[2m=[0m1.69µs
+[2m2026-12-15T08:00:02.481275Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m377µs [3mtime.idle[0m[2m=[0m857ns
+[2m2026-12-15T08:00:02.481652Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m543ns
+[2m2026-12-15T08:00:02.481814Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m419µs [3mtime.idle[0m[2m=[0m662ns
+[2m2026-12-15T08:00:02.481994Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m530µs [3mtime.idle[0m[2m=[0m2.17µs
+[2m2026-12-15T08:00:02.482109Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m585ns
+[2m2026-12-15T08:00:02.482306Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m337µs [3mtime.idle[0m[2m=[0m728ns
+[2m2026-12-15T08:00:02.482565Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m453ns
+[2m2026-12-15T08:00:02.482834Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m614ns
+[2m2026-12-15T08:00:02.482889Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m657µs [3mtime.idle[0m[2m=[0m1.36µs
+[2m2026-12-15T08:00:02.483037Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.483272Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m309µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.483463Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m311µs [3mtime.idle[0m[2m=[0m445ns
+[2m2026-12-15T08:00:02.483706Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m486ns
+[2m2026-12-15T08:00:02.483734Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m535µs [3mtime.idle[0m[2m=[0m2.06µs
+[2m2026-12-15T08:00:02.483912Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m421ns
+[2m2026-12-15T08:00:02.484245Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m570ns
+[2m2026-12-15T08:00:02.484344Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m616ns
+[2m2026-12-15T08:00:02.484555Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m502µs [3mtime.idle[0m[2m=[0m1.52µs
+[2m2026-12-15T08:00:02.484767Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m400µs [3mtime.idle[0m[2m=[0m857ns
+[2m2026-12-15T08:00:02.484800Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m333µs [3mtime.idle[0m[2m=[0m546ns
+[2m2026-12-15T08:00:02.485247Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m677ns
+[2m2026-12-15T08:00:02.485281Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m377µs [3mtime.idle[0m[2m=[0m697ns
+[2m2026-12-15T08:00:02.485332Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m504µs [3mtime.idle[0m[2m=[0m1.81µs
+[2m2026-12-15T08:00:02.485684Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m508ns
+[2m2026-12-15T08:00:02.485778Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m369µs [3mtime.idle[0m[2m=[0m622ns
+[2m2026-12-15T08:00:02.486129Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m520µs [3mtime.idle[0m[2m=[0m1.52µs
+[2m2026-12-15T08:00:02.486141Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m558ns
+[2m2026-12-15T08:00:02.486320Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m402µs [3mtime.idle[0m[2m=[0m714ns
+[2m2026-12-15T08:00:02.486686Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m409µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.487056Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m514µs [3mtime.idle[0m[2m=[0m1.49µs
+[2m2026-12-15T08:00:02.487136Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m558ns
+[2m2026-12-15T08:00:02.487177Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m565µs [3mtime.idle[0m[2m=[0m1.65µs
+[2m2026-12-15T08:00:02.487596Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m442ns
+[2m2026-12-15T08:00:02.487715Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m493µs [3mtime.idle[0m[2m=[0m1.05µs
+[2m2026-12-15T08:00:02.488047Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m331µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.488042Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m565µs [3mtime.idle[0m[2m=[0m2.15µs
+[2m2026-12-15T08:00:02.488406Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m497µs [3mtime.idle[0m[2m=[0m1.42µs
+[2m2026-12-15T08:00:02.488494Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m570ns
+[2m2026-12-15T08:00:02.488939Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m573µs [3mtime.idle[0m[2m=[0m1.36µs
+[2m2026-12-15T08:00:02.488959Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.489259Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m519µs [3mtime.idle[0m[2m=[0m1.41µs
+[2m2026-12-15T08:00:02.489409Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m596ns
+[2m2026-12-15T08:00:02.489747Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m509µs [3mtime.idle[0m[2m=[0m2.09µs
+[2m2026-12-15T08:00:02.489868Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m571ns
+[2m2026-12-15T08:00:02.489952Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m506µs [3mtime.idle[0m[2m=[0m1.22µs
+[2m2026-12-15T08:00:02.490315Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m705ns
+[2m2026-12-15T08:00:02.490564Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m566µs [3mtime.idle[0m[2m=[0m1.76µs
+[2m2026-12-15T08:00:02.490637Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m517µs [3mtime.idle[0m[2m=[0m1.19µs
+[2m2026-12-15T08:00:02.490813Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m613ns
+[2m2026-12-15T08:00:02.491262Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.491321Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m486µs [3mtime.idle[0m[2m=[0m1.58µs
+[2m2026-12-15T08:00:02.491426Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m507µs [3mtime.idle[0m[2m=[0m1.60µs
+[2m2026-12-15T08:00:02.491728Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m349µs [3mtime.idle[0m[2m=[0m640ns
+[2m2026-12-15T08:00:02.492053Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m526µs [3mtime.idle[0m[2m=[0m1.48µs
+[2m2026-12-15T08:00:02.492245Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m369µs [3mtime.idle[0m[2m=[0m536ns
+[2m2026-12-15T08:00:02.492324Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m529µs [3mtime.idle[0m[2m=[0m1.63µs
+[2m2026-12-15T08:00:02.492719Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m536ns
+[2m2026-12-15T08:00:02.492726Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m510µs [3mtime.idle[0m[2m=[0m1.27µs
+[2m2026-12-15T08:00:02.493173Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m531µs [3mtime.idle[0m[2m=[0m1.16µs
+[2m2026-12-15T08:00:02.493230Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m552ns
+[2m2026-12-15T08:00:02.493435Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m510µs [3mtime.idle[0m[2m=[0m1.44µs
+[2m2026-12-15T08:00:02.493725Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m360µs [3mtime.idle[0m[2m=[0m552ns
+[2m2026-12-15T08:00:02.493924Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m575µs [3mtime.idle[0m[2m=[0m1.03µs
+[2m2026-12-15T08:00:02.494148Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m552µs [3mtime.idle[0m[2m=[0m1.52µs
+[2m2026-12-15T08:00:02.494210Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m662ns
+[2m2026-12-15T08:00:02.494677Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m347µs [3mtime.idle[0m[2m=[0m558ns
+[2m2026-12-15T08:00:02.494694Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m597µs [3mtime.idle[0m[2m=[0m1.05µs
+[2m2026-12-15T08:00:02.494886Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m561µs [3mtime.idle[0m[2m=[0m1.50µs
+[2m2026-12-15T08:00:02.495128Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m546ns
+[2m2026-12-15T08:00:02.495426Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m536µs [3mtime.idle[0m[2m=[0m1.05µs
+[2m2026-12-15T08:00:02.495570Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m517µs [3mtime.idle[0m[2m=[0m1.58µs
+[2m2026-12-15T08:00:02.495579Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.496066Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.496078Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m476µs [3mtime.idle[0m[2m=[0m1.04µs
+[2m2026-12-15T08:00:02.496276Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m531µs [3mtime.idle[0m[2m=[0m1.43µs
+[2m2026-12-15T08:00:02.496504Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m591ns
+[2m2026-12-15T08:00:02.496829Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m528µs [3mtime.idle[0m[2m=[0m1.66µs
+[2m2026-12-15T08:00:02.496958Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m532ns
+[2m2026-12-15T08:00:02.497010Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m518µs [3mtime.idle[0m[2m=[0m1.57µs
+[2m2026-12-15T08:00:02.497449Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m357µs [3mtime.idle[0m[2m=[0m653ns
+[2m2026-12-15T08:00:02.497541Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m482µs [3mtime.idle[0m[2m=[0m1.22µs
+[2m2026-12-15T08:00:02.497704Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m525µs [3mtime.idle[0m[2m=[0m1.40µs
+[2m2026-12-15T08:00:02.497922Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m347µs [3mtime.idle[0m[2m=[0m560ns
+[2m2026-12-15T08:00:02.498306Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m591µs [3mtime.idle[0m[2m=[0m1.08µs
+[2m2026-12-15T08:00:02.498391Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.498483Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m573µs [3mtime.idle[0m[2m=[0m1.46µs
+[2m2026-12-15T08:00:02.498855Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m339µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.499102Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m571µs [3mtime.idle[0m[2m=[0m1.04µs
+[2m2026-12-15T08:00:02.499166Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m520µs [3mtime.idle[0m[2m=[0m1.40µs
+[2m2026-12-15T08:00:02.499301Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m523ns
+[2m2026-12-15T08:00:02.499764Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m348µs [3mtime.idle[0m[2m=[0m542ns
+[2m2026-12-15T08:00:02.499840Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m573µs [3mtime.idle[0m[2m=[0m999ns
+[2m2026-12-15T08:00:02.499896Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m562µs [3mtime.idle[0m[2m=[0m1.35µs
+[2m2026-12-15T08:00:02.500229Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.500559Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m558µs [3mtime.idle[0m[2m=[0m921ns
+[2m2026-12-15T08:00:02.500688Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m339µs [3mtime.idle[0m[2m=[0m575ns
+[2m2026-12-15T08:00:02.500903Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m569µs [3mtime.idle[0m[2m=[0m1.67µs
+[2m2026-12-15T08:00:02.501121Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.501296Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m571µs [3mtime.idle[0m[2m=[0m1.33µs
+[2m2026-12-15T08:00:02.501570Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m488ns
+[2m2026-12-15T08:00:02.501626Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m559µs [3mtime.idle[0m[2m=[0m1.43µs
+[2m2026-12-15T08:00:02.502017Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m544ns
+[2m2026-12-15T08:00:02.502052Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m565µs [3mtime.idle[0m[2m=[0m955ns
+[2m2026-12-15T08:00:02.502346Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m508µs [3mtime.idle[0m[2m=[0m1.45µs
+[2m2026-12-15T08:00:02.502473Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m334µs [3mtime.idle[0m[2m=[0m558ns
+[2m2026-12-15T08:00:02.502782Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m566µs [3mtime.idle[0m[2m=[0m1.35µs
+[2m2026-12-15T08:00:02.502938Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.503101Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m521µs [3mtime.idle[0m[2m=[0m1.55µs
+[2m2026-12-15T08:00:02.503358Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m309µs [3mtime.idle[0m[2m=[0m453ns
+[2m2026-12-15T08:00:02.503422Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m427µs [3mtime.idle[0m[2m=[0m1.29µs
+[2m2026-12-15T08:00:02.503825Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m466ns
+[2m2026-12-15T08:00:02.503837Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m570µs [3mtime.idle[0m[2m=[0m1.30µs
+[2m2026-12-15T08:00:02.504146Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m510µs [3mtime.idle[0m[2m=[0m1.28µs
+[2m2026-12-15T08:00:02.504279Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m540ns
+[2m2026-12-15T08:00:02.504525Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m507µs [3mtime.idle[0m[2m=[0m1.33µs
+[2m2026-12-15T08:00:02.504781Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m562ns
+[2m2026-12-15T08:00:02.504861Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m516µs [3mtime.idle[0m[2m=[0m1.37µs
+[2m2026-12-15T08:00:02.505223Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m553ns
+[2m2026-12-15T08:00:02.505278Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m591µs [3mtime.idle[0m[2m=[0m1.24µs
+[2m2026-12-15T08:00:02.505577Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m499µs [3mtime.idle[0m[2m=[0m1.25µs
+[2m2026-12-15T08:00:02.505656Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m489ns
+[2m2026-12-15T08:00:02.505990Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m535µs [3mtime.idle[0m[2m=[0m1.56µs
+[2m2026-12-15T08:00:02.506123Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m339µs [3mtime.idle[0m[2m=[0m623ns
+[2m2026-12-15T08:00:02.506151Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m1.06µs
+[2m2026-12-15T08:00:02.506596Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m356µs [3mtime.idle[0m[2m=[0m546ns
+[2m2026-12-15T08:00:02.506639Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m351µs [3mtime.idle[0m[2m=[0m724ns
+[2m2026-12-15T08:00:02.506692Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m536µs [3mtime.idle[0m[2m=[0m1.50µs
+[2m2026-12-15T08:00:02.507052Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.507095Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m314µs [3mtime.idle[0m[2m=[0m630ns
+[2m2026-12-15T08:00:02.507382Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m487µs [3mtime.idle[0m[2m=[0m1.47µs
+[2m2026-12-15T08:00:02.507509Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m508ns
+[2m2026-12-15T08:00:02.507558Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m509ns
+[2m2026-12-15T08:00:02.507967Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m333µs [3mtime.idle[0m[2m=[0m535ns
+[2m2026-12-15T08:00:02.508019Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.508116Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m536µs [3mtime.idle[0m[2m=[0m1.60µs
+[2m2026-12-15T08:00:02.508414Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m553ns
+[2m2026-12-15T08:00:02.508451Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m305µs [3mtime.idle[0m[2m=[0m464ns
+[2m2026-12-15T08:00:02.508864Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m584µs [3mtime.idle[0m[2m=[0m1.70µs
+[2m2026-12-15T08:00:02.508921Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m375µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.508936Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m356µs [3mtime.idle[0m[2m=[0m542ns
+[2m2026-12-15T08:00:02.509363Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.509383Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m524ns
+[2m2026-12-15T08:00:02.509564Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m529µs [3mtime.idle[0m[2m=[0m1.35µs
+[2m2026-12-15T08:00:02.509824Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m346µs [3mtime.idle[0m[2m=[0m427ns
+[2m2026-12-15T08:00:02.509833Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.510258Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m316µs [3mtime.idle[0m[2m=[0m436ns
+[2m2026-12-15T08:00:02.510268Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m425ns
+[2m2026-12-15T08:00:02.510265Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m541µs [3mtime.idle[0m[2m=[0m1.58µs
+[2m2026-12-15T08:00:02.510762Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m696ns
+[2m2026-12-15T08:00:02.510779Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m380µs [3mtime.idle[0m[2m=[0m646ns
+[2m2026-12-15T08:00:02.511035Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m529µs [3mtime.idle[0m[2m=[0m1.68µs
+[2m2026-12-15T08:00:02.511208Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m316µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.511218Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m508ns
+[2m2026-12-15T08:00:02.511649Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m316µs [3mtime.idle[0m[2m=[0m466ns
+[2m2026-12-15T08:00:02.511651Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m316µs [3mtime.idle[0m[2m=[0m515ns
+[2m2026-12-15T08:00:02.511722Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m526µs [3mtime.idle[0m[2m=[0m1.24µs
+[2m2026-12-15T08:00:02.512095Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m311µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.512102Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m555ns
+[2m2026-12-15T08:00:02.512447Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m524µs [3mtime.idle[0m[2m=[0m1.45µs
+[2m2026-12-15T08:00:02.512527Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m309µs [3mtime.idle[0m[2m=[0m402ns
+[2m2026-12-15T08:00:02.512608Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m381µs [3mtime.idle[0m[2m=[0m765ns
+[2m2026-12-15T08:00:02.513027Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m376µs [3mtime.idle[0m[2m=[0m523ns
+[2m2026-12-15T08:00:02.513089Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m552ns
+[2m2026-12-15T08:00:02.513191Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m571µs [3mtime.idle[0m[2m=[0m1.42µs
+[2m2026-12-15T08:00:02.513453Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m307µs [3mtime.idle[0m[2m=[0m480ns
+[2m2026-12-15T08:00:02.513561Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m345µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.513900Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m449ns
+[2m2026-12-15T08:00:02.513907Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m554µs [3mtime.idle[0m[2m=[0m1.80µs
+[2m2026-12-15T08:00:02.514012Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.514342Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.514476Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m556ns
+[2m2026-12-15T08:00:02.514671Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m576µs [3mtime.idle[0m[2m=[0m1.58µs
+[2m2026-12-15T08:00:02.514811Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m595ns
+[2m2026-12-15T08:00:02.514932Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m577ns
+[2m2026-12-15T08:00:02.515259Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m653ns
+[2m2026-12-15T08:00:02.515368Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m499µs [3mtime.idle[0m[2m=[0m1.47µs
+[2m2026-12-15T08:00:02.515386Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m527ns
+[2m2026-12-15T08:00:02.515708Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.515848Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m540ns
+[2m2026-12-15T08:00:02.516011Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m371µs [3mtime.idle[0m[2m=[0m1.39µs
+[2m2026-12-15T08:00:02.516175Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m593ns
+[2m2026-12-15T08:00:02.516296Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m686ns
+[2m2026-12-15T08:00:02.516464Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m650ns
+[2m2026-12-15T08:00:02.516613Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m317µs [3mtime.idle[0m[2m=[0m512ns
+[2m2026-12-15T08:00:02.516763Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m15.0µs
+[2m2026-12-15T08:00:02.516932Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m349µs [3mtime.idle[0m[2m=[0m691ns
+[2m2026-12-15T08:00:02.517066Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m337µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.517211Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.517368Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m501ns
+[2m2026-12-15T08:00:02.517510Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.517647Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m546ns
+[2m2026-12-15T08:00:02.517831Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m632ns
+[2m2026-12-15T08:00:02.517967Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m331µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.518108Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.518263Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m314µs [3mtime.idle[0m[2m=[0m499ns
+[2m2026-12-15T08:00:02.518404Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m325µs [3mtime.idle[0m[2m=[0m537ns
+[2m2026-12-15T08:00:02.518571Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m341µs [3mtime.idle[0m[2m=[0m551ns
+[2m2026-12-15T08:00:02.518726Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m767ns
+[2m2026-12-15T08:00:02.518839Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m325µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.519017Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m322µs [3mtime.idle[0m[2m=[0m613ns
+[2m2026-12-15T08:00:02.519180Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m650ns
+[2m2026-12-15T08:00:02.519285Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m559ns
+[2m2026-12-15T08:00:02.519489Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m666ns
+[2m2026-12-15T08:00:02.519646Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m345µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.519728Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m547ns
+[2m2026-12-15T08:00:02.519969Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m583ns
+[2m2026-12-15T08:00:02.520100Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m314µs [3mtime.idle[0m[2m=[0m634ns
+[2m2026-12-15T08:00:02.520161Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m307µs [3mtime.idle[0m[2m=[0m576ns
+[2m2026-12-15T08:00:02.520419Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.520531Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m504ns
+[2m2026-12-15T08:00:02.520602Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m426ns
+[2m2026-12-15T08:00:02.520876Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m584ns
+[2m2026-12-15T08:00:02.520975Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m626ns
+[2m2026-12-15T08:00:02.521056Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m572ns
+[2m2026-12-15T08:00:02.521303Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m307µs [3mtime.idle[0m[2m=[0m563ns
+[2m2026-12-15T08:00:02.521498Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m552ns
+[2m2026-12-15T08:00:02.521644Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m617ns
+[2m2026-12-15T08:00:02.521761Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.521957Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m341µs [3mtime.idle[0m[2m=[0m587ns
+[2m2026-12-15T08:00:02.522128Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m358µs [3mtime.idle[0m[2m=[0m590ns
+[2m2026-12-15T08:00:02.522234Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m345µs [3mtime.idle[0m[2m=[0m574ns
+[2m2026-12-15T08:00:02.522401Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m537ns
+[2m2026-12-15T08:00:02.522602Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m345µs [3mtime.idle[0m[2m=[0m710ns
+[2m2026-12-15T08:00:02.522724Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m621ns
+[2m2026-12-15T08:00:02.522850Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m332µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.523040Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m620ns
+[2m2026-12-15T08:00:02.523170Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m529ns
+[2m2026-12-15T08:00:02.523283Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m533ns
+[2m2026-12-15T08:00:02.523495Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m340µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.523623Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m333µs [3mtime.idle[0m[2m=[0m597ns
+[2m2026-12-15T08:00:02.523720Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m516ns
+[2m2026-12-15T08:00:02.523968Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m588ns
+[2m2026-12-15T08:00:02.524117Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m349µs [3mtime.idle[0m[2m=[0m580ns
+[2m2026-12-15T08:00:02.524178Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m561ns
+[2m2026-12-15T08:00:02.524394Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m469ns
+[2m2026-12-15T08:00:02.524565Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m494ns
+[2m2026-12-15T08:00:02.524623Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m552ns
+[2m2026-12-15T08:00:02.524855Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.525017Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m329µs [3mtime.idle[0m[2m=[0m583ns
+[2m2026-12-15T08:00:02.525094Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m357µs [3mtime.idle[0m[2m=[0m611ns
+[2m2026-12-15T08:00:02.525348Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m344µs [3mtime.idle[0m[2m=[0m696ns
+[2m2026-12-15T08:00:02.525458Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m514ns
+[2m2026-12-15T08:00:02.525560Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m591ns
+[2m2026-12-15T08:00:02.525845Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m543ns
+[2m2026-12-15T08:00:02.526011Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m334µs [3mtime.idle[0m[2m=[0m708ns
+[2m2026-12-15T08:00:02.526104Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m503µs [3mtime.idle[0m[2m=[0m1.16µs
+[2m2026-12-15T08:00:02.526275Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m309µs [3mtime.idle[0m[2m=[0m600ns
+[2m2026-12-15T08:00:02.526453Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m325µs [3mtime.idle[0m[2m=[0m557ns
+[2m2026-12-15T08:00:02.526663Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m378µs [3mtime.idle[0m[2m=[0m1.25µs
+[2m2026-12-15T08:00:02.526733Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m575ns
+[2m2026-12-15T08:00:02.526918Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m349µs [3mtime.idle[0m[2m=[0m573ns
+[2m2026-12-15T08:00:02.527149Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m827ns
+[2m2026-12-15T08:00:02.527286Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m403µs [3mtime.idle[0m[2m=[0m600ns
+[2m2026-12-15T08:00:02.527352Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m320µs [3mtime.idle[0m[2m=[0m604ns
+[2m2026-12-15T08:00:02.527603Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m331µs [3mtime.idle[0m[2m=[0m509ns
+[2m2026-12-15T08:00:02.527786Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m669ns
+[2m2026-12-15T08:00:02.527841Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m354µs [3mtime.idle[0m[2m=[0m586ns
+[2m2026-12-15T08:00:02.528062Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m333µs [3mtime.idle[0m[2m=[0m618ns
+[2m2026-12-15T08:00:02.528226Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m536ns
+[2m2026-12-15T08:00:02.528298Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.528527Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m571ns
+[2m2026-12-15T08:00:02.528682Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m319µs [3mtime.idle[0m[2m=[0m547ns
+[2m2026-12-15T08:00:02.528730Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m311µs [3mtime.idle[0m[2m=[0m516ns
+[2m2026-12-15T08:00:02.529031Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m374µs [3mtime.idle[0m[2m=[0m582ns
+[2m2026-12-15T08:00:02.529137Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m322µs [3mtime.idle[0m[2m=[0m690ns
+[2m2026-12-15T08:00:02.529181Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m543ns
+[2m2026-12-15T08:00:02.529577Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m381µs [3mtime.idle[0m[2m=[0m567ns
+[2m2026-12-15T08:00:02.529649Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m541ns
+[2m2026-12-15T08:00:02.530086Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m818µs [3mtime.idle[0m[2m=[0m775ns
+[2m2026-12-15T08:00:02.530094Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m579ns
+[2m2026-12-15T08:00:02.530099Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m363µs [3mtime.idle[0m[2m=[0m617ns
+[2m2026-12-15T08:00:02.530561Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m454ns
+[2m2026-12-15T08:00:02.530576Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m1.00µs
+[2m2026-12-15T08:00:02.530622Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m388µs [3mtime.idle[0m[2m=[0m566ns
+[2m2026-12-15T08:00:02.531005Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m575ns
+[2m2026-12-15T08:00:02.531057Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m352µs [3mtime.idle[0m[2m=[0m694ns
+[2m2026-12-15T08:00:02.531145Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m366µs [3mtime.idle[0m[2m=[0m642ns
+[2m2026-12-15T08:00:02.531436Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m310µs [3mtime.idle[0m[2m=[0m455ns
+[2m2026-12-15T08:00:02.531498Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m315µs [3mtime.idle[0m[2m=[0m656ns
+[2m2026-12-15T08:00:02.531629Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m362µs [3mtime.idle[0m[2m=[0m525ns
+[2m2026-12-15T08:00:02.531890Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.531951Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m638ns
+[2m2026-12-15T08:00:02.532091Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m317µs [3mtime.idle[0m[2m=[0m554ns
+[2m2026-12-15T08:00:02.532327Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m314µs [3mtime.idle[0m[2m=[0m573ns
+[2m2026-12-15T08:00:02.532406Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m338µs [3mtime.idle[0m[2m=[0m597ns
+[2m2026-12-15T08:00:02.532556Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m578ns
+[2m2026-12-15T08:00:02.532762Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m446ns
+[2m2026-12-15T08:00:02.532858Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m323µs [3mtime.idle[0m[2m=[0m615ns
+[2m2026-12-15T08:00:02.533042Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m587ns
+[2m2026-12-15T08:00:02.533215Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m339µs [3mtime.idle[0m[2m=[0m597ns
+[2m2026-12-15T08:00:02.533290Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m307µs [3mtime.idle[0m[2m=[0m441ns
+[2m2026-12-15T08:00:02.533508Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m337µs [3mtime.idle[0m[2m=[0m460ns
+[2m2026-12-15T08:00:02.533655Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m313µs [3mtime.idle[0m[2m=[0m653ns
+[2m2026-12-15T08:00:02.533731Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m327µs [3mtime.idle[0m[2m=[0m495ns
+[2m2026-12-15T08:00:02.533964Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m331µs [3mtime.idle[0m[2m=[0m804ns
+[2m2026-12-15T08:00:02.534107Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m325µs [3mtime.idle[0m[2m=[0m589ns
+[2m2026-12-15T08:00:02.534189Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m322µs [3mtime.idle[0m[2m=[0m579ns
+[2m2026-12-15T08:00:02.534449Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m360µs [3mtime.idle[0m[2m=[0m579ns
+[2m2026-12-15T08:00:02.534576Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m355µs [3mtime.idle[0m[2m=[0m605ns
+[2m2026-12-15T08:00:02.534692Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m382µs [3mtime.idle[0m[2m=[0m641ns
+[2m2026-12-15T08:00:02.534903Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m330µs [3mtime.idle[0m[2m=[0m578ns
+[2m2026-12-15T08:00:02.535044Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m342µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.535140Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m308µs [3mtime.idle[0m[2m=[0m550ns
+[2m2026-12-15T08:00:02.535340Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m317µs [3mtime.idle[0m[2m=[0m425ns
+[2m2026-12-15T08:00:02.535487Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m565ns
+[2m2026-12-15T08:00:02.535570Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m312µs [3mtime.idle[0m[2m=[0m495ns
+[2m2026-12-15T08:00:02.535797Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m336µs [3mtime.idle[0m[2m=[0m461ns
+[2m2026-12-15T08:00:02.535935Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m326µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.536011Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m324µs [3mtime.idle[0m[2m=[0m605ns
+[2m2026-12-15T08:00:02.536240Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m548ns
+[2m2026-12-15T08:00:02.536369Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m459ns
+[2m2026-12-15T08:00:02.536470Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m335µs [3mtime.idle[0m[2m=[0m608ns
+[2m2026-12-15T08:00:02.536700Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m321µs [3mtime.idle[0m[2m=[0m598ns
+[2m2026-12-15T08:00:02.536828Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m343µs [3mtime.idle[0m[2m=[0m412ns
+[2m2026-12-15T08:00:02.537185Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m347µs [3mtime.idle[0m[2m=[0m604ns
+[2m2026-12-15T08:00:02.537198Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m341µs [3mtime.idle[0m[2m=[0m679ns
+[2m2026-12-15T08:00:02.537256Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m318µs [3mtime.idle[0m[2m=[0m518ns
+[2m2026-12-15T08:00:02.537647Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m328µs [3mtime.idle[0m[2m=[0m537ns
+[2m2026-12-15T08:00:02.537727Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m359µs [3mtime.idle[0m[2m=[0m440ns
+[2m2026-12-15T08:00:02.537810Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m489µs [3mtime.idle[0m[2m=[0m714ns
+[2m2026-12-15T08:00:02.538160Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m355µs [3mtime.idle[0m[2m=[0m654ns
+[2m2026-12-15T08:00:02.538669Z[0m [32m INFO[0m [1mgenerate Keccak trace[0m: close [3mtime.busy[0m[2m=[0m384µs [3mtime.idle[0m[2m=[0m582ns
+[2m2026-12-15T08:01:36.587343Z[0m [32m INFO[0m [1mprove[0m: close [3mtime.busy[0m[2m=[0m3.21ms [3mtime.idle[0m[2m=[0m477s [2m[3mmode[0m[2m=[0mCore[0m
+{
+  "client_build_ms": 57672,
+  "cycles": 5784241,
+  "elf": "gnomon-kp",
+  "gas": 6494727,
+  "mode": "core",
+  "n": 4,
+  "onchain_proof_bytes": 0,
+  "output_ok": true,
+  "proof_bytes_bincode": 14698447,
+  "prove_ms": 477271,
+  "public_values_hex": "48019999d57ddaca5c1a328344dd92ec99e4dca891990e70094954e3210c5501e2f370698e6f9387a1e1bcd01e07296ceb55acff4ebc92d49592498442bfacecdde738cbcc2307f24fc7c711d7cb5521b083d47fb1f7564fe8c4eeacda70a58200d2496b0000000004000000",
+  "scheme": "hybrid",
+  "setup_ms": 5656,
+  "threads": 4,
+  "verify_ms": 766,
+  "vkey": "0x00a83ab64290675595a3d76a0d17fa21eaac923284f2b774a3232f508dae3a64"
+}
+	Command being timed: "./target/release/gnomon-bench prove --scheme 3 --n 4 --mode core"
+	User time (seconds): 1679.03
+	System time (seconds): 86.82
+	Percent of CPU this job got: 325%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:01.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13938264
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5874
+	Minor (reclaiming a frame) page faults: 23129967
+	Voluntary context switches: 1706040
+	Involuntary context switches: 672886
+	Swaps: 0
+	File system inputs: 130088
+	File system outputs: 344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
