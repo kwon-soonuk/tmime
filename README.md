@@ -11,7 +11,7 @@ This repository records how a cryptocurrency was designed from zero across L1, L
 
 1. **Explore.** Five deliberately different coin drafts (an L3 fan appchain, an L2 for AI-agent payments, a DePIN L1, a Bitcoin-secured remittance service, a token-only public-goods fund) were written and compared. All five concluded that a new chain is not strictly required, and only the L1 said "conditionally".
 2. **Judge.** Six drafts were scored with a weighted rubric plus knock-out gates (security first). None reached grade B, and the L1 failed the security gate.
-3. **Go deep on one idea.** *Gnomon* is a time-themed, quantum-aware, safety-first L2 design whose rule is "every power has a clock on it". Its v0 design was stress-tested until it broke (verdict: redesign). The fixes went into litepaper v0.2 and into a Solidity prototype of four contracts (time vault, scheduler, rate-limited bridge, Lamport hash-based signatures) with 136 passing tests.
+3. **Go deep on one idea.** *Gnomon* is a time-themed, quantum-aware, safety-first L2 design whose rule is "every power has a clock on it". Its v0 design was stress-tested until it broke (verdict: redesign). The fixes went into litepapers v0.2 and v0.3 and into a Solidity prototype of five contracts (time vault, scheduler, rate-limited bridge, Lamport hash-based signatures, a "crypto clock" that schedules when each signature scheme expires) with 181 passing tests.
 4. **Model the hard question.** *Sum v1* asks when a data L1 can pay for its own security. The model says not before roughly $8M a year of real demand.
 
 Most documents are written in Korean. The code, test names and this summary are in English.
@@ -20,10 +20,10 @@ Most documents are written in Korean. The code, test names and this summary are 
 
 | 경로 | 내용 | 검증 |
 | --- | --- | --- |
-| [`gnomon-prototype/`](gnomon-prototype/) | Foundry 프로젝트 v0.2. 시간 금고 `TimeVault`, 예약 실행 `ChronoScheduler`, 유출 한도·자동 정지 브리지 `GuardedBridge`, 해시 기반 서명 `Lamport` | 테스트 136개 통과 (단위·퍼즈·시나리오 121, 불변식 15). 네 컨트랙트 줄·분기 커버리지 100%, 일부러 심은 버그 79개 전부 검출 |
+| [`gnomon-prototype/`](gnomon-prototype/) | Foundry 프로젝트 v0.3. 시간 금고 `TimeVault`, 예약 실행 `ChronoScheduler`, 유출 한도·자동 정지 브리지 `GuardedBridge`, 해시 기반 서명 `Lamport`, 서명 방식별 만료 일정 `CryptoClock` | 테스트 181개 통과 (단위·퍼즈·시나리오 161, 불변식 20). 다섯 컨트랙트 줄·분기 커버리지 100%, 일부러 심은 버그 120개 전부 검출 |
 | [`gnomon-stress-test/`](gnomon-stress-test/) | Gnomon v0 설계에 극단 하중을 넣는 작은 모델 9개 (Python) | 시드 고정, 결과가 그대로 재현됨 |
 | [`sum-v1/`](sum-v1/) | 자체 L1 보안 예산 모델 `sim.py`와 브라우저 시뮬레이터 | 표준 라이브러리만 사용, 결과가 그대로 재현됨 |
-| [`docs/`](docs/) | 기획·비교·채점·실패 사례·규제·라이트페이퍼·스트레스 테스트 문서 9종 | 각 문서 끝에 출처 |
+| [`docs/`](docs/) | 기획·비교·채점·실패 사례·규제·라이트페이퍼·스트레스 테스트 문서 10종 | 각 문서 끝에 출처 |
 
 CI([`ci.yml`](.github/workflows/ci.yml))가 push마다 Solidity 포맷 검사·빌드·테스트를 돌리고, 두 Python 모델의 결과가 커밋된 파일과 같은지 확인합니다.
 
@@ -33,7 +33,7 @@ CI([`ci.yml`](.github/workflows/ci.yml))가 push마다 Solidity 포맷 검사·�
 
 1. [코인 5종 초안 비교](docs/five-coins/README.md): 레이어마다 무엇을 얻고 무엇을 잃는지
 2. [Gnomon 스트레스 테스트](docs/gnomon-stress-test.md): 내 설계가 어디서 무너지는지 스스로 찾는 과정
-3. [Gnomon 라이트페이퍼 v0.2](docs/gnomon-litepaper-v0.2.md)와 [프로토타입](gnomon-prototype/README.md): 찾은 구멍을 재설계하고 코드와 테스트로 강제하는 과정
+3. [Gnomon 라이트페이퍼 v0.2](docs/gnomon-litepaper-v0.2.md), [v0.3](docs/gnomon-litepaper-v0.3.md)과 [프로토타입](gnomon-prototype/README.md): 찾은 구멍을 재설계하고 코드와 테스트로 강제하는 과정
 
 ## 핵심 발견
 

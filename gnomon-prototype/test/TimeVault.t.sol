@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-import {Test} from "forge-std/Test.sol";
 import {TimeVault} from "../src/TimeVault.sol";
+import {CryptoClock} from "../src/CryptoClock.sol";
+import {ClockFixture} from "./utils/ClockFixture.sol";
 import {MockERC20} from "./mocks/MockERC20.sol";
 import {ReentrantCaller} from "./mocks/Receivers.sol";
 
-contract TimeVaultTest is Test {
+contract TimeVaultTest is ClockFixture {
     TimeVault internal vault;
     MockERC20 internal token;
 
@@ -25,8 +26,11 @@ contract TimeVaultTest is Test {
 
     function setUp() public {
         vm.warp(1_800_000_000);
+        _deployClock();
         token = new MockERC20();
-        vault = new TimeVault(owner, guardian, recovery, DELAY, keccak256(abi.encodePacked(SECRET)));
+        vault = new TimeVault(
+            owner, guardian, recovery, DELAY, keccak256(abi.encodePacked(SECRET)), clock, ECDSA
+        );
         vm.deal(address(vault), ETH_FUNDS);
         token.mint(address(vault), TOKEN_FUNDS);
     }
@@ -43,31 +47,36 @@ contract TimeVaultTest is Test {
         assertEq(vault.panicHash(), keccak256(abi.encodePacked(SECRET)));
         assertFalse(vault.panicked());
         assertEq(vault.limitOf(ETH), 0, "instant limit is zero by default");
+        assertEq(address(vault.cryptoClock()), address(clock));
+        assertEq(vault.ownerScheme(), ECDSA);
+        assertEq(uint8(vault.ownerSchemeStatus()), uint8(CryptoClock.Status.Active));
     }
 
     function test_Constructor_RevertsOnZeroAddress() public {
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(address(0), guardian, recovery, DELAY, 0);
+        new TimeVault(address(0), guardian, recovery, DELAY, 0, clock, ECDSA);
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(owner, address(0), recovery, DELAY, 0);
+        new TimeVault(owner, address(0), recovery, DELAY, 0, clock, ECDSA);
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(owner, guardian, address(0), DELAY, 0);
+        new TimeVault(owner, guardian, address(0), DELAY, 0, clock, ECDSA);
+        vm.expectRevert(TimeVault.ZeroAddress.selector);
+        new TimeVault(owner, guardian, recovery, DELAY, 0, CryptoClock(address(0)), ECDSA);
     }
 
     function test_Constructor_RevertsWhenRolesOverlap() public {
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, owner, recovery, DELAY, 0);
+        new TimeVault(owner, owner, recovery, DELAY, 0, clock, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, guardian, owner, DELAY, 0);
+        new TimeVault(owner, guardian, owner, DELAY, 0, clock, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, guardian, guardian, DELAY, 0);
+        new TimeVault(owner, guardian, guardian, DELAY, 0, clock, ECDSA);
     }
 
     function test_Constructor_RevertsOnDelayOutOfBounds() public {
         vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(59 minutes)));
-        new TimeVault(owner, guardian, recovery, 59 minutes, 0);
+        new TimeVault(owner, guardian, recovery, 59 minutes, 0, clock, ECDSA);
         vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(31 days)));
-        new TimeVault(owner, guardian, recovery, 31 days, 0);
+        new TimeVault(owner, guardian, recovery, 31 days, 0, clock, ECDSA);
     }
 
     function test_Receive_AcceptsEther() public {
@@ -172,7 +181,7 @@ contract TimeVaultTest is Test {
             vm.expectRevert(TimeVault.Unauthorized.selector);
             vault.queueLowerDelay(2 days);
             vm.expectRevert(TimeVault.Unauthorized.selector);
-            vault.queueSetOwner(callers[i]);
+            vault.queueSetOwner(callers[i], ECDSA);
             vm.expectRevert(TimeVault.Unauthorized.selector);
             vault.queueSetGuardian(callers[i]);
             vm.expectRevert(TimeVault.Unauthorized.selector);
@@ -196,7 +205,7 @@ contract TimeVaultTest is Test {
     function testFuzz_Execute_OnlyInsideItsWindow(uint64 delay_, uint64 waited) public {
         delay_ = uint64(bound(delay_, vault.MIN_DELAY(), vault.MAX_DELAY()));
         waited = uint64(bound(waited, 0, 60 days));
-        TimeVault v = new TimeVault(owner, guardian, recovery, delay_, 0);
+        TimeVault v = new TimeVault(owner, guardian, recovery, delay_, 0, clock, ECDSA);
         vm.deal(address(v), 1 ether);
 
         vm.prank(owner);
@@ -431,7 +440,7 @@ contract TimeVaultTest is Test {
     function test_SetOwner_AfterDelay() public {
         address newOwner = makeAddr("newOwner");
         vm.prank(owner);
-        uint256 id = vault.queueSetOwner(newOwner);
+        uint256 id = vault.queueSetOwner(newOwner, ECDSA);
         vm.warp(block.timestamp + DELAY);
         vm.prank(owner);
         vault.execute(id);
@@ -476,13 +485,13 @@ contract TimeVaultTest is Test {
     function test_RoleChanges_RejectInvalidCandidates() public {
         vm.startPrank(owner);
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        vault.queueSetOwner(address(0));
+        vault.queueSetOwner(address(0), ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        vault.queueSetOwner(guardian);
+        vault.queueSetOwner(guardian, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        vault.queueSetOwner(recovery);
+        vault.queueSetOwner(recovery, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        vault.queueSetOwner(address(vault));
+        vault.queueSetOwner(address(vault), ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
         vault.queueSetGuardian(owner);
         vm.expectRevert(TimeVault.InvalidRole.selector);
@@ -495,7 +504,7 @@ contract TimeVaultTest is Test {
         address shared = makeAddr("shared");
         vm.startPrank(owner);
         uint256 setGuardian = vault.queueSetGuardian(shared);
-        uint256 setOwner = vault.queueSetOwner(shared);
+        uint256 setOwner = vault.queueSetOwner(shared, ECDSA);
         vm.warp(block.timestamp + 7 days);
         vault.execute(setGuardian);
         vm.expectRevert(TimeVault.InvalidRole.selector);
@@ -529,7 +538,7 @@ contract TimeVaultTest is Test {
         vm.expectRevert(TimeVault.VaultPanicked.selector);
         vault.withdrawInstant(ETH, friend, 1);
         vm.expectRevert(TimeVault.VaultPanicked.selector);
-        vault.queueSetOwner(stranger);
+        vault.queueSetOwner(stranger, ECDSA);
         vm.stopPrank();
 
         _sweepAll(stranger);
@@ -569,7 +578,7 @@ contract TimeVaultTest is Test {
     }
 
     function test_PanicWithSecret_DisabledWhenHashIsZero() public {
-        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0));
+        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0), clock, ECDSA);
         vm.expectRevert(TimeVault.BadSecret.selector);
         v.panicWithSecret(bytes32(0));
         vm.expectRevert(TimeVault.BadSecret.selector);
@@ -602,7 +611,7 @@ contract TimeVaultTest is Test {
     /// The owner is a contract that tries to withdraw again while it is being paid.
     function test_Reentrancy_InstantWithdrawalCannotBeNested() public {
         ReentrantCaller evil = new ReentrantCaller();
-        TimeVault v = new TimeVault(address(evil), guardian, recovery, DELAY, 0);
+        TimeVault v = new TimeVault(address(evil), guardian, recovery, DELAY, 0, clock, ECDSA);
         vm.deal(address(v), 10 ether);
 
         (bool queued, bytes memory ret) =
@@ -704,7 +713,7 @@ contract TimeVaultTest is Test {
         vm.expectRevert(TimeVault.Unauthorized.selector);
         vault.execute(id);
         vm.expectRevert(TimeVault.Unauthorized.selector);
-        vault.queueSetOwner(attacker);
+        vault.queueSetOwner(attacker, ECDSA);
         vault.cancel(id); // griefing only
         vault.panic(); // sends the owner's funds to the owner's own recovery address
         vm.stopPrank();
@@ -776,6 +785,188 @@ contract TimeVaultTest is Test {
         vm.prank(owner);
         vault.execute(drain);
 
+        assertEq(attacker.balance, 0);
+        assertEq(recovery.balance, ETH_FUNDS);
+    }
+
+    // ------------------------------------------------------------------
+    // v0.3: the vault follows its owner's signature scheme (I17)
+    // ------------------------------------------------------------------
+
+    /// A clock whose notice is too short for a migration at the longest delay is refused.
+    function test_Clock_NoticeMustCoverTheLongestMigration() public {
+        uint64 required = vault.MAX_DELAY() + vault.MIGRATION_SLACK();
+        CryptoClock shortClock =
+            new CryptoClock(clockGovernor, clockCouncil, CLOCK_TIMELOCK, required - 1, _presets());
+        vm.expectRevert(
+            abi.encodeWithSelector(TimeVault.ClockNoticeTooShort.selector, required - 1, required)
+        );
+        new TimeVault(owner, guardian, recovery, DELAY, 0, shortClock, ECDSA);
+
+        CryptoClock enough =
+            new CryptoClock(clockGovernor, clockCouncil, CLOCK_TIMELOCK, required, _presets());
+        new TimeVault(owner, guardian, recovery, DELAY, 0, enough, ECDSA);
+    }
+
+    function test_Clock_OwnerSchemeMustBeActiveAtDeployment() public {
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, LEAN_SPHINCS));
+        new TimeVault(owner, guardian, recovery, DELAY, 0, clock, LEAN_SPHINCS);
+        _deprecateNow(ECDSA);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, ECDSA));
+        new TimeVault(owner, guardian, recovery, DELAY, 0, clock, ECDSA);
+        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, 0, clock, ML_DSA);
+        assertEq(v.ownerScheme(), ML_DSA);
+    }
+
+    /// Deprecated: the instant path closes at once, the delayed path keeps working.
+    function test_Deprecated_StopsInstantWithdrawalsOnly() public {
+        _raiseLimit(ETH, 1 ether);
+        _deprecateNow(ECDSA);
+        assertEq(uint8(vault.ownerSchemeStatus()), uint8(CryptoClock.Status.Deprecated));
+
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeDeprecated.selector, ECDSA));
+        vault.withdrawInstant(ETH, friend, 1);
+
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, friend, 1 ether);
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vault.execute(id);
+        assertEq(friend.balance, 1 ether);
+    }
+
+    /// The way out: move the owner to a key on an Active scheme, through the delay.
+    function test_Deprecated_OwnerMigratesToAPostQuantumKey() public {
+        address pqOwner = makeAddr("pqOwner");
+        _raiseLimit(ETH, 1 ether);
+        _deprecateNow(ECDSA);
+
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, ECDSA));
+        vault.queueSetOwner(pqOwner, ECDSA);
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, LEAN_SPHINCS));
+        vault.queueSetOwner(pqOwner, LEAN_SPHINCS);
+
+        vm.prank(owner);
+        uint256 id = vault.queueSetOwner(pqOwner, ML_DSA);
+        assertEq(vault.getOperation(id).scheme, ML_DSA);
+        vm.warp(block.timestamp + DELAY);
+        vm.expectEmit(true, false, false, false, address(vault));
+        emit TimeVault.OwnerSchemeChanged(ML_DSA);
+        vm.prank(owner);
+        vault.execute(id);
+
+        assertEq(vault.owner(), pqOwner);
+        assertEq(vault.ownerScheme(), ML_DSA);
+        assertEq(uint8(vault.ownerSchemeStatus()), uint8(CryptoClock.Status.Active));
+        vm.prank(pqOwner);
+        vault.withdrawInstant(ETH, friend, 1 ether);
+        assertEq(friend.balance, 1 ether);
+    }
+
+    /// The target scheme is checked again when the migration lands.
+    function test_Migration_RecheckedAtExecution() public {
+        address pqOwner = makeAddr("pqOwner");
+        vm.prank(owner);
+        uint256 id = vault.queueSetOwner(pqOwner, ML_DSA);
+        _deprecateNow(ML_DSA); // say, a lattice attack becomes practical meanwhile
+        vm.warp(block.timestamp + DELAY);
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, ML_DSA));
+        vault.execute(id);
+    }
+
+    /// Disallowed: every owner power stops, including operations queued earlier.
+    function test_Disallowed_StopsEveryOwnerPower() public {
+        _raiseLimit(ETH, 1 ether);
+        vm.prank(owner);
+        uint256 pending = vault.queueWithdrawal(ETH, friend, 1 ether);
+        _deprecateNow(ECDSA);
+        vm.warp(block.timestamp + CLOCK_NOTICE);
+        assertEq(uint8(vault.ownerSchemeStatus()), uint8(CryptoClock.Status.Disallowed));
+
+        bytes[] memory calls = new bytes[](9);
+        calls[0] = abi.encodeCall(TimeVault.withdrawInstant, (ETH, friend, 1));
+        calls[1] = abi.encodeCall(TimeVault.lowerLimit, (ETH, 0));
+        calls[2] = abi.encodeCall(TimeVault.raiseDelay, (DELAY + 1));
+        calls[3] = abi.encodeCall(TimeVault.queueWithdrawal, (ETH, friend, 1));
+        calls[4] = abi.encodeCall(TimeVault.queueRaiseLimit, (ETH, 2 ether));
+        calls[5] = abi.encodeCall(TimeVault.queueLowerDelay, (vault.MIN_DELAY()));
+        calls[6] = abi.encodeCall(TimeVault.queueSetOwner, (makeAddr("pqOwner"), ML_DSA));
+        calls[7] = abi.encodeCall(TimeVault.queueSetGuardian, (makeAddr("newGuardian")));
+        calls[8] = abi.encodeCall(TimeVault.execute, (pending));
+        for (uint256 i = 0; i < calls.length; ++i) {
+            vm.prank(owner);
+            (bool ok, bytes memory ret) = address(vault).call(calls[i]);
+            assertFalse(ok);
+            assertEq(ret, abi.encodeWithSelector(TimeVault.SchemeDisallowed.selector, ECDSA));
+        }
+        assertEq(friend.balance, 0);
+    }
+
+    /// Safety-only powers skip the scheme check: funds can still reach the recovery address.
+    function test_Disallowed_SafetyPowersStillWork() public {
+        vm.prank(owner);
+        uint256 id = vault.queueWithdrawal(ETH, attacker, 1 ether);
+        _deprecateNow(ECDSA);
+        vm.warp(block.timestamp + CLOCK_NOTICE);
+
+        vm.prank(owner);
+        vault.cancel(id);
+        vm.prank(stranger);
+        vault.panicWithSecret(SECRET);
+        _sweepAll(stranger);
+        assertEq(recovery.balance, ETH_FUNDS);
+        assertEq(attacker.balance, 0);
+    }
+
+    /// I17 clock budget: warned at the shortest notice, a vault at the longest delay that reacts
+    /// within MIGRATION_SLACK still finishes its migration before the disallow date.
+    function test_Migration_FitsInsideTheNoticeAtMaxDelay() public {
+        address pqOwner = makeAddr("pqOwner");
+        uint64 maxDelay = vault.MAX_DELAY();
+        uint64 slack = vault.MIGRATION_SLACK();
+        vm.prank(owner);
+        vault.raiseDelay(maxDelay);
+        uint64 warnedAt = uint64(block.timestamp);
+        _deprecateNow(ECDSA);
+
+        vm.warp(warnedAt + slack);
+        vm.prank(owner);
+        uint256 id = vault.queueSetOwner(pqOwner, ML_DSA);
+        vm.warp(block.timestamp + maxDelay);
+        assertLt(block.timestamp, warnedAt + CLOCK_NOTICE, "still before the disallow date");
+        vm.prank(owner);
+        vault.execute(id);
+        assertEq(vault.owner(), pqOwner);
+
+        vm.warp(warnedAt + CLOCK_NOTICE);
+        assertEq(uint8(clock.statusOf(ECDSA)), uint8(CryptoClock.Status.Disallowed));
+        assertEq(uint8(vault.ownerSchemeStatus()), uint8(CryptoClock.Status.Active));
+    }
+
+    /// ECDSA is broken outright: the thief can sign as the owner. Deprecation closes the instant
+    /// path, the delay gives the guardian time to cancel, and the hash-based secret ends it.
+    function test_Scenario_EcdsaBroken_DelayIsTheShield() public {
+        _raiseLimit(ETH, 5 ether);
+        _deprecateNow(ECDSA);
+
+        vm.startPrank(owner); // the thief, with a forged owner signature
+        vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeDeprecated.selector, ECDSA));
+        vault.withdrawInstant(ETH, attacker, 5 ether);
+        uint256 drain = vault.queueWithdrawal(ETH, attacker, ETH_FUNDS);
+        uint256 takeover = vault.queueSetOwner(attacker, ML_DSA);
+        vm.stopPrank();
+
+        vm.startPrank(guardian);
+        vault.cancel(drain);
+        vault.cancel(takeover);
+        vm.stopPrank();
+        vm.prank(stranger);
+        vault.panicWithSecret(SECRET);
+        _sweepAll(stranger);
         assertEq(attacker.balance, 0);
         assertEq(recovery.balance, ETH_FUNDS);
     }
