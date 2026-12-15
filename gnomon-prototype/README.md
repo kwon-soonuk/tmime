@@ -18,7 +18,10 @@ v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-tes
 | `src/Lamport.sol` | 해시 기반 일회용 서명(Lamport) 검증. 위원 승인을 양자내성으로 만드는 데 씁니다. |
 | `test/` | 단위 테스트, 퍼즈(fuzz) 테스트, 공격 시나리오 테스트 121개 |
 | `test/invariant/` | 불변식(invariant) 테스트 15개. 무작위 호출 수천 번 뒤에도 성립해야 하는 성질 |
-| `script/Deploy.s.sol` | 배포 스크립트 |
+| `script/Deploy.s.sol` | 배포 스크립트. 테스트넷이 아니면 멈춤 |
+| `script/OnchainDemo.s.sol` | 공개 테스트넷에서 실제 시간으로 돌리는 시연 (0일차, 48시간 뒤, 키 도난 훈련) |
+| `DEPLOY-SEPOLIA.md` | Sepolia 배포 가이드 (키스토어, faucet, 배포, 소스 검증, 시연) |
+| `deployments/` | 공개 테스트넷 배포 기록 |
 | `demo/local-demo.sh` | 로컬 체인에서 전체 흐름을 보여 주는 시연 |
 | `DESIGN.md` | 설계 결정 기록(ADR), 위협 시나리오, 검증 결과, 한계 |
 | [`../docs/gnomon-litepaper-v0.2.md`](../docs/gnomon-litepaper-v0.2.md) | 라이트페이퍼 v0.2 사본 (스트레스 테스트 반영, 권한 목록표, 시계 예산) |
@@ -105,29 +108,17 @@ forge test --match-contract GuardedBridgeTest --match-test "Scenario|SevenStolen
 
 ## 테스트넷 배포
 
-어느 EVM 테스트넷이든 됩니다. 라이트페이퍼의 방향에 맞추려면 이더리움 L2 테스트넷(예: Base Sepolia, OP Sepolia, Arbitrum Sepolia)을 고르세요. RPC 주소와 테스트용 ETH(faucet)는 해당 체인의 공식 문서에서 받습니다.
+공개 테스트넷(이더리움 Sepolia)에 올리는 전체 절차는 [DEPLOY-SEPOLIA.md](DEPLOY-SEPOLIA.md)에 있습니다. Windows PowerShell, macOS, Linux에서 같은 명령으로 됩니다.
 
-```bash
-# 1. 배포용 키를 암호화된 키스토어로 가져오기 (개인 키를 환경 변수나 파일에 평문으로 두지 않기)
-cast wallet import deployer --interactive
+- 개인 키는 Foundry의 암호화 키스토어에만 두고, `.env`에는 공개 정보만 적습니다([`.env.example`](.env.example)).
+- 배포 스크립트는 테스트넷 체인 ID가 아니면 멈춥니다(`Deploy.isTestChain`). 감사받지 않은 코드라서 메인넷 배포를 코드로 막았습니다.
+- [`script/OnchainDemo.s.sol`](script/OnchainDemo.s.sol)은 로컬 시연을 실제 시간으로 재현합니다. 0일차(입금, 출금 예약, 결제 예약), 48시간 뒤(실행), 키 도난 훈련 순서입니다.
+- 배포된 주소와 트랜잭션은 [`deployments/sepolia.md`](deployments/sepolia.md)에 기록합니다.
 
-# 2. 패닉 비밀 만들기. SECRET은 종이에 적어 오프라인으로 보관하고, 금고마다 새로 만듭니다.
-SECRET=0x$(openssl rand -hex 32)
-export VAULT_PANIC_HASH=$(cast keccak $SECRET)
+라이트페이퍼의 Phase 0 방향(기존 L2 위에서 검증)에 맞춘 L2 테스트넷 배포도 같은 스크립트로 됩니다. Base Sepolia, OP Sepolia, Arbitrum Sepolia의 체인 ID를 허용해 두었으니 `foundry.toml`의 `[rpc_endpoints]`에 RPC 별칭만 추가하면 됩니다.
+공개 테스트넷에서는 시간을 앞당길 수 없으므로, 예약 출금을 실행하려면 실제로 `VAULT_DELAY`만큼 기다려야 합니다.
 
-# 3. 역할 주소 세 개는 서로 달라야 합니다.
-export VAULT_OWNER=0x...       # 평소 쓰는 키
-export VAULT_GUARDIAN=0x...    # 따로 보관하는 키 (취소와 패닉만 가능)
-export VAULT_RECOVERY=0x...    # 패닉 때 자금이 가는 주소. 배포 후 바꿀 수 없음
-export VAULT_DELAY=259200      # 초 단위. 기본 259200(3일), 최소 172800(48시간), 최대 2592000(30일)
-
-# 4. 배포
-forge script script/Deploy.s.sol:Deploy --rpc-url $RPC_URL --account deployer --broadcast
-```
-
-공개 테스트넷에서는 시간을 앞당길 수 없으므로, 예약 출금을 실행하려면 실제로 `VAULT_DELAY`만큼 기다려야 합니다. 수수료를 실험하려면 `FEE_RECIPIENT`와 `FEE_PER_JOB`(wei)을 추가로 설정합니다.
-
-`GuardedBridge`는 배포 스크립트에 넣지 않았습니다. 위원 9명의 주소와 Lamport 공개키 해시를 준비해야 하고, 연구용 모델이라 테스트 안에서 쓰는 것이 목적입니다.
+`GuardedBridge`는 배포하지 않습니다. 위원 9명의 주소와 Lamport 공개키 해시를 준비해야 하고, 연구용 모델이라 테스트 안에서 쓰는 것이 목적입니다.
 
 ## 개발 환경
 

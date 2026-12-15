@@ -7,6 +7,8 @@ import {ChronoScheduler} from "../src/ChronoScheduler.sol";
 
 /// @notice Deploys one TimeVault and one ChronoScheduler.
 ///
+/// Refuses to run on any chain that is not a local or public test network: the code is unaudited.
+///
 /// Required environment variables:
 ///   VAULT_OWNER, VAULT_GUARDIAN, VAULT_RECOVERY   three different addresses
 /// Optional:
@@ -16,6 +18,8 @@ import {ChronoScheduler} from "../src/ChronoScheduler.sol";
 ///   FEE_PER_JOB        wei, default 0
 contract Deploy is Script {
     function run() external returns (TimeVault vault, ChronoScheduler scheduler) {
+        require(isTestChain(block.chainid), "testnet only: this prototype is unaudited");
+
         address owner = vm.envAddress("VAULT_OWNER");
         address guardian = vm.envAddress("VAULT_GUARDIAN");
         address recovery = vm.envAddress("VAULT_RECOVERY");
@@ -36,5 +40,16 @@ contract Deploy is Script {
         console2.log("ChronoScheduler ", address(scheduler));
         console2.log("delay (seconds) ", delay);
         console2.log("panic secret on ", panicHash != bytes32(0));
+        console2.log("chain id        ", block.chainid);
+    }
+
+    /// @notice Chains this prototype may be deployed to. Every mainnet is refused on purpose.
+    function isTestChain(uint256 chainId) public pure returns (bool) {
+        return chainId == 31337 // anvil (local)
+            || chainId == 11155111 // Ethereum Sepolia
+            || chainId == 560048 // Ethereum Hoodi
+            || chainId == 84532 // Base Sepolia
+            || chainId == 421614 // Arbitrum Sepolia
+            || chainId == 11155420; // OP Sepolia
     }
 }

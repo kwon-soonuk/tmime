@@ -10,6 +10,12 @@ remappings = [
     "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
     "forge-std/=lib/forge-std/src/",
 ]
+# script/OnchainDemo.s.sol reads contract addresses from the latest deployment record.
+fs_permissions = [{ access = "read", path = "./broadcast" }]
+
+# `--rpc-url sepolia` reads SEPOLIA_RPC_URL from the environment or from a local .env file.
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
 
 [fuzz]
 runs = 512
