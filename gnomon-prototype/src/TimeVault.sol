@@ -3,9 +3,16 @@ pragma solidity 0.8.30;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
+import {Clones} from "@openzeppelin/contracts/proxy/Clones.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {CryptoClock} from "./CryptoClock.sol";
+
+/// @dev Length of the EIP-1167 minimal proxy code that every vault clone starts with.
+uint256 constant CLONE_PROXY_LENGTH = 45;
+/// @dev Immutable arguments appended to a clone's code: recoveryAddress (20 bytes) followed by
+///      panicHash (32 bytes), packed.
+uint256 constant CLONE_ARGS_LENGTH = 52;
 
 /// @title TimeVault
 /// @notice A single-owner vault in which time is the safety mechanism: "every power has a clock".
@@ -48,8 +55,21 @@ import {CryptoClock} from "./CryptoClock.sol";
 ///   - The vault trusts the declared scheme. It cannot see which scheme signed a transaction;
 ///     with native account abstraction (EIP-8141) it could ask the owner account instead.
 ///
+/// v0.3.1, deployed as clones (ADR-22). EIP-8037 prices every byte of new code at 1,530 gas, so
+/// one full vault per user cost about 12.6M gas on Sepolia. The code now lives once, in an
+/// implementation that `VaultFactory` deploys, and each user gets a 97-byte EIP-1167 clone:
+///   - The clone's code is the 45-byte proxy followed by `recoveryAddress` and `panicHash`, so
+///     those two stay immutable: no function can change code. Values shared by every vault
+///     (`cryptoClock`, `factory`) are immutables of the implementation.
+///   - Not upgradeable: the implementation address is inside each clone's code and there is no
+///     admin anywhere.
+///   - `initialize` replaces the constructor. Only the factory can call it, only once, and the
+///     factory calls it in the same transaction that creates the clone. The implementation
+///     itself is locked at deployment and can never be initialised.
+///   - Reentrancy is guarded with transient storage (EIP-1153), which costs no storage slot.
+///
 /// @dev Prototype for learning and research. Not audited. Do not use with real funds.
-contract TimeVault is ReentrancyGuard {
+contract TimeVault is ReentrancyGuardTransient {
     using SafeERC20 for IERC20;
 
     // ------------------------------------------------------------------
@@ -110,12 +130,10 @@ contract TimeVault is ReentrancyGuard {
     ///         migration: 48 hours to notice the warning and 24 hours of forced inclusion.
     uint64 public constant MIGRATION_SLACK = 72 hours;
 
-    /// @notice The only place funds can go after a panic. Fixed forever at deployment.
-    address public immutable recoveryAddress;
-    /// @notice keccak256 of the panic secret, or zero if the secret path is disabled.
-    bytes32 public immutable panicHash;
-    /// @notice Where the expiry dates of signature schemes live.
+    /// @notice Where the expiry dates of signature schemes live. Shared by every vault of a factory.
     CryptoClock public immutable cryptoClock;
+    /// @notice The only contract that can initialise a clone of this implementation.
+    address public immutable factory;
 
     // ------------------------------------------------------------------
     // Storage
@@ -127,6 +145,8 @@ contract TimeVault is ReentrancyGuard {
     address public guardian;
     uint64 public delay;
     bool public panicked;
+    /// @dev Packed into the guardian's slot, so the one-time guard costs no extra storage slot.
+    bool private _initialized;
     uint256 public nextOpId;
 
     mapping(uint256 opId => Operation) private _operations;
@@ -176,6 +196,9 @@ contract TimeVault is ReentrancyGuard {
     error SchemeDisallowed(bytes32 scheme);
     error SchemeNotActive(bytes32 scheme);
     error ClockNoticeTooShort(uint64 notice, uint64 required);
+    error NotFactory();
+    error AlreadyInitialized();
+    error NotAClone();
 
     // ------------------------------------------------------------------
     // Modifiers
@@ -195,48 +218,49 @@ contract TimeVault is ReentrancyGuard {
     }
 
     // ------------------------------------------------------------------
-    // Construction and deposits
+    // Construction, initialisation and deposits
     // ------------------------------------------------------------------
 
-    /// @param owner_           Everyday key.
-    /// @param guardian_        Cancel-and-panic key. Must differ from the owner.
-    /// @param recoveryAddress_ Where funds go after a panic. Must differ from owner and guardian.
-    /// @param delay_           Initial delay, within [MIN_DELAY, MAX_DELAY].
-    /// @param panicHash_       keccak256(abi.encodePacked(secret)), or zero to disable. Use 32
-    ///                         random bytes, and a different secret for every vault.
-    /// @param cryptoClock_     Shared registry of scheme expiry dates.
-    /// @param ownerScheme_     The owner key's scheme. Must be Active.
-    constructor(
-        address owner_,
-        address guardian_,
-        address recoveryAddress_,
-        uint64 delay_,
-        bytes32 panicHash_,
-        CryptoClock cryptoClock_,
-        bytes32 ownerScheme_
-    ) {
-        if (
-            owner_ == address(0) || guardian_ == address(0) || recoveryAddress_ == address(0)
-                || address(cryptoClock_) == address(0)
-        ) revert ZeroAddress();
-        if (
-            guardian_ == owner_ || recoveryAddress_ == owner_ || recoveryAddress_ == guardian_
-                || recoveryAddress_ == address(this)
-        ) revert InvalidRole();
-        if (delay_ < MIN_DELAY || delay_ > MAX_DELAY) revert DelayOutOfBounds(delay_);
+    /// @notice Deploys the shared implementation. `VaultFactory` does this once, in its own
+    ///         constructor, so `factory` is the factory. The implementation is locked here and
+    ///         never holds funds or roles.
+    /// @param cryptoClock_ Shared registry of scheme expiry dates. Its disallow notice must leave
+    ///                     room for a migration at the longest delay (MAX_DELAY + MIGRATION_SLACK).
+    ///                     The notice is an immutable of the clock, so checking once is enough.
+    constructor(CryptoClock cryptoClock_) {
+        if (address(cryptoClock_) == address(0)) revert ZeroAddress();
         uint64 notice = cryptoClock_.disallowNotice();
         if (notice < MAX_DELAY + MIGRATION_SLACK) {
             revert ClockNoticeTooShort(notice, MAX_DELAY + MIGRATION_SLACK);
         }
         cryptoClock = cryptoClock_;
+        factory = msg.sender;
+        _initialized = true;
+    }
+
+    /// @notice Sets up a fresh clone. Called by the factory in the same transaction that creates
+    ///         the clone, so there is no window in which someone else could initialise it.
+    ///         `recoveryAddress` and `panicHash` are already in the clone's code.
+    /// @param owner_       Everyday key.
+    /// @param guardian_    Cancel-and-panic key. Must differ from the owner.
+    /// @param delay_       Initial delay, within [MIN_DELAY, MAX_DELAY].
+    /// @param ownerScheme_ The owner key's scheme. Must be Active.
+    function initialize(address owner_, address guardian_, uint64 delay_, bytes32 ownerScheme_) external {
+        if (msg.sender != factory) revert NotFactory();
+        if (_initialized) revert AlreadyInitialized();
+        address recovery = recoveryAddress();
+        if (owner_ == address(0) || guardian_ == address(0) || recovery == address(0)) revert ZeroAddress();
+        if (guardian_ == owner_ || recovery == owner_ || recovery == guardian_ || recovery == address(this)) {
+            revert InvalidRole();
+        }
+        if (delay_ < MIN_DELAY || delay_ > MAX_DELAY) revert DelayOutOfBounds(delay_);
         _requireActive(ownerScheme_);
 
+        _initialized = true;
         owner = owner_;
         ownerScheme = ownerScheme_;
         guardian = guardian_;
-        recoveryAddress = recoveryAddress_;
         delay = delay_;
-        panicHash = panicHash_;
 
         emit OwnerChanged(owner_);
         emit OwnerSchemeChanged(ownerScheme_);
@@ -399,7 +423,8 @@ contract TimeVault is ReentrancyGuard {
     /// @notice Panic by revealing the secret committed in `panicHash`. Anyone may relay it.
     ///         Front-running is harmless: whoever submits the secret, the effect is the same.
     function panicWithSecret(bytes32 secret) external {
-        if (panicHash == bytes32(0) || keccak256(abi.encodePacked(secret)) != panicHash) revert BadSecret();
+        bytes32 hash = panicHash();
+        if (hash == bytes32(0) || keccak256(abi.encodePacked(secret)) != hash) revert BadSecret();
         _panic();
     }
 
@@ -407,18 +432,31 @@ contract TimeVault is ReentrancyGuard {
     /// @param tokens Assets to sweep. Include `ETH` (the zero address) to sweep ether.
     function sweep(address[] calldata tokens) external nonReentrant {
         if (!panicked) revert NotPanicked();
+        address recovery = recoveryAddress();
         for (uint256 i = 0; i < tokens.length; ++i) {
             address token = tokens[i];
             uint256 balance = token == ETH ? address(this).balance : IERC20(token).balanceOf(address(this));
             if (balance == 0) continue;
             emit Swept(token, balance);
-            _send(token, recoveryAddress, balance);
+            _send(token, recovery, balance);
         }
     }
 
     // ------------------------------------------------------------------
     // Views
     // ------------------------------------------------------------------
+
+    /// @notice The only place funds can go after a panic. Part of the clone's code, so it can
+    ///         never change. Reverts on the implementation, which is not a vault.
+    function recoveryAddress() public view returns (address recovery) {
+        (recovery,) = _cloneArgs();
+    }
+
+    /// @notice keccak256 of the panic secret, or zero if the secret path is disabled. Part of the
+    ///         clone's code, so it can never change.
+    function panicHash() public view returns (bytes32 hash) {
+        (, hash) = _cloneArgs();
+    }
 
     function getOperation(uint256 opId) external view returns (Operation memory) {
         return _operations[opId];
@@ -498,8 +536,18 @@ contract TimeVault is ReentrancyGuard {
 
     function _checkNewRole(address candidate, address otherRole) private view {
         if (candidate == address(0)) revert ZeroAddress();
-        if (candidate == otherRole || candidate == recoveryAddress || candidate == address(this)) {
+        if (candidate == otherRole || candidate == recoveryAddress() || candidate == address(this)) {
             revert InvalidRole();
+        }
+    }
+
+    /// @dev Reads the immutable arguments from this clone's own code (cheap: the account is warm).
+    function _cloneArgs() private view returns (address recovery, bytes32 hash) {
+        if (address(this).code.length != CLONE_PROXY_LENGTH + CLONE_ARGS_LENGTH) revert NotAClone();
+        bytes memory args = Clones.fetchCloneArgs(address(this));
+        assembly ("memory-safe") {
+            recovery := shr(96, mload(add(args, 0x20)))
+            hash := mload(add(args, 0x34))
         }
     }
 

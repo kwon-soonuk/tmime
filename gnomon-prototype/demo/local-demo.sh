@@ -33,12 +33,16 @@ OUT=$(CLOCK_GOVERNOR=$GOVERNOR CLOCK_COUNCIL=$COUNCIL \
   VAULT_OWNER=$OWNER VAULT_GUARDIAN=$GUARDIAN VAULT_RECOVERY=$RECOVERY VAULT_DELAY=259200 \
   VAULT_PANIC_HASH=$(cast keccak "$SECRET") FEE_RECIPIENT=$GUARDIAN FEE_PER_JOB=1000000000000000 \
   forge script script/Deploy.s.sol:Deploy --rpc-url "$RPC" --broadcast --unlocked --sender "$OWNER" 2>&1)
-CLOCK=$(echo "$OUT" | awk '$1=="CryptoClock" && $2 ~ /^0x/ {print $2; exit}')
-VAULT=$(echo "$OUT" | awk '$1=="TimeVault" && $2 ~ /^0x/ {print $2; exit}')
-SCHED=$(echo "$OUT" | awk '$1=="ChronoScheduler" && $2 ~ /^0x/ {print $2; exit}')
-if [[ -z "$CLOCK" || -z "$VAULT" || -z "$SCHED" ]]; then echo "$OUT"; echo "deployment failed"; exit 1; fi
+# Read the named return values of Deploy.run(). Foundry's own deployment summary would name the
+# shared vault code "TimeVault", which is not a vault (v0.3.1 clones, ADR-22).
+CLOCK=$(echo "$OUT" | awk '$1=="clock:" {print $4; exit}')
+FACTORY=$(echo "$OUT" | awk '$1=="factory:" {print $4; exit}')
+VAULT=$(echo "$OUT" | awk '$1=="vault:" {print $4; exit}')
+SCHED=$(echo "$OUT" | awk '$1=="scheduler:" {print $4; exit}')
+if [[ -z "$CLOCK" || -z "$FACTORY" || -z "$VAULT" || -z "$SCHED" ]]; then echo "$OUT"; echo "deployment failed"; exit 1; fi
 echo "   CryptoClock      $CLOCK"
-echo "   TimeVault        $VAULT"
+echo "   VaultFactory     $FACTORY (holds the vault code once)"
+echo "   TimeVault        $VAULT ($(cast codesize --rpc-url "$RPC" "$VAULT") bytes: a clone of the shared code)"
 echo "   ChronoScheduler  $SCHED"
 send --from "$OWNER" --value 10ether "$VAULT"
 echo "   vault funded with $(balance "$VAULT") ETH"

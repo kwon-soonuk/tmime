@@ -3,11 +3,12 @@ pragma solidity 0.8.30;
 
 import {TimeVault} from "../src/TimeVault.sol";
 import {CryptoClock} from "../src/CryptoClock.sol";
-import {ClockFixture} from "./utils/ClockFixture.sol";
+import {VaultFactory} from "../src/VaultFactory.sol";
+import {VaultFixture} from "./utils/VaultFixture.sol";
 import {MockERC20} from "./mocks/MockERC20.sol";
 import {ReentrantCaller} from "./mocks/Receivers.sol";
 
-contract TimeVaultTest is ClockFixture {
+contract TimeVaultTest is VaultFixture {
     TimeVault internal vault;
     MockERC20 internal token;
 
@@ -26,17 +27,15 @@ contract TimeVaultTest is ClockFixture {
 
     function setUp() public {
         vm.warp(1_800_000_000);
-        _deployClock();
+        _deployClockAndFactory();
         token = new MockERC20();
-        vault = new TimeVault(
-            owner, guardian, recovery, DELAY, keccak256(abi.encodePacked(SECRET)), clock, ECDSA
-        );
+        vault = _newVault(owner, guardian, recovery, DELAY, keccak256(abi.encodePacked(SECRET)), ECDSA);
         vm.deal(address(vault), ETH_FUNDS);
         token.mint(address(vault), TOKEN_FUNDS);
     }
 
     // ------------------------------------------------------------------
-    // Construction
+    // Construction (since v0.3.1: VaultFactory.createVault, which runs TimeVault.initialize)
     // ------------------------------------------------------------------
 
     function test_Constructor_SetsState() public view {
@@ -54,29 +53,30 @@ contract TimeVaultTest is ClockFixture {
 
     function test_Constructor_RevertsOnZeroAddress() public {
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(address(0), guardian, recovery, DELAY, 0, clock, ECDSA);
+        _newVault(address(0), guardian, recovery, DELAY, 0, ECDSA);
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(owner, address(0), recovery, DELAY, 0, clock, ECDSA);
+        _newVault(owner, address(0), recovery, DELAY, 0, ECDSA);
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(owner, guardian, address(0), DELAY, 0, clock, ECDSA);
+        _newVault(owner, guardian, address(0), DELAY, 0, ECDSA);
+        // The clock is shared by the factory, so it is checked when the factory is deployed.
         vm.expectRevert(TimeVault.ZeroAddress.selector);
-        new TimeVault(owner, guardian, recovery, DELAY, 0, CryptoClock(address(0)), ECDSA);
+        new VaultFactory(CryptoClock(address(0)));
     }
 
     function test_Constructor_RevertsWhenRolesOverlap() public {
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, owner, recovery, DELAY, 0, clock, ECDSA);
+        _newVault(owner, owner, recovery, DELAY, 0, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, guardian, owner, DELAY, 0, clock, ECDSA);
+        _newVault(owner, guardian, owner, DELAY, 0, ECDSA);
         vm.expectRevert(TimeVault.InvalidRole.selector);
-        new TimeVault(owner, guardian, guardian, DELAY, 0, clock, ECDSA);
+        _newVault(owner, guardian, guardian, DELAY, 0, ECDSA);
     }
 
     function test_Constructor_RevertsOnDelayOutOfBounds() public {
         vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(59 minutes)));
-        new TimeVault(owner, guardian, recovery, 59 minutes, 0, clock, ECDSA);
+        _newVault(owner, guardian, recovery, 59 minutes, 0, ECDSA);
         vm.expectRevert(abi.encodeWithSelector(TimeVault.DelayOutOfBounds.selector, uint64(31 days)));
-        new TimeVault(owner, guardian, recovery, 31 days, 0, clock, ECDSA);
+        _newVault(owner, guardian, recovery, 31 days, 0, ECDSA);
     }
 
     function test_Receive_AcceptsEther() public {
@@ -205,7 +205,7 @@ contract TimeVaultTest is ClockFixture {
     function testFuzz_Execute_OnlyInsideItsWindow(uint64 delay_, uint64 waited) public {
         delay_ = uint64(bound(delay_, vault.MIN_DELAY(), vault.MAX_DELAY()));
         waited = uint64(bound(waited, 0, 60 days));
-        TimeVault v = new TimeVault(owner, guardian, recovery, delay_, 0, clock, ECDSA);
+        TimeVault v = _newVault(owner, guardian, recovery, delay_, 0, ECDSA);
         vm.deal(address(v), 1 ether);
 
         vm.prank(owner);
@@ -578,7 +578,7 @@ contract TimeVaultTest is ClockFixture {
     }
 
     function test_PanicWithSecret_DisabledWhenHashIsZero() public {
-        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0), clock, ECDSA);
+        TimeVault v = _newVault(owner, guardian, recovery, DELAY, bytes32(0), ECDSA);
         vm.expectRevert(TimeVault.BadSecret.selector);
         v.panicWithSecret(bytes32(0));
         vm.expectRevert(TimeVault.BadSecret.selector);
@@ -604,6 +604,18 @@ contract TimeVaultTest is ClockFixture {
         assertEq(token.balanceOf(recovery), TOKEN_FUNDS + 5e18);
     }
 
+    /// Sweeping an empty balance is a no-op, not an error, so a keeper can sweep a fixed list.
+    function test_Sweep_SkipsEmptyBalances() public {
+        vm.prank(guardian);
+        vault.panic();
+        _sweepAll(stranger);
+        vm.recordLogs();
+        _sweepAll(stranger);
+        assertEq(vm.getRecordedLogs().length, 0, "nothing to sweep, no Swept event");
+        assertEq(recovery.balance, ETH_FUNDS);
+        assertEq(token.balanceOf(recovery), TOKEN_FUNDS);
+    }
+
     // ------------------------------------------------------------------
     // Reentrancy
     // ------------------------------------------------------------------
@@ -611,7 +623,7 @@ contract TimeVaultTest is ClockFixture {
     /// The owner is a contract that tries to withdraw again while it is being paid.
     function test_Reentrancy_InstantWithdrawalCannotBeNested() public {
         ReentrantCaller evil = new ReentrantCaller();
-        TimeVault v = new TimeVault(address(evil), guardian, recovery, DELAY, 0, clock, ECDSA);
+        TimeVault v = _newVault(address(evil), guardian, recovery, DELAY, 0, ECDSA);
         vm.deal(address(v), 10 ether);
 
         (bool queued, bytes memory ret) =
@@ -801,20 +813,22 @@ contract TimeVaultTest is ClockFixture {
         vm.expectRevert(
             abi.encodeWithSelector(TimeVault.ClockNoticeTooShort.selector, required - 1, required)
         );
-        new TimeVault(owner, guardian, recovery, DELAY, 0, shortClock, ECDSA);
+        new VaultFactory(shortClock);
 
         CryptoClock enough =
             new CryptoClock(clockGovernor, clockCouncil, CLOCK_TIMELOCK, required, _presets());
-        new TimeVault(owner, guardian, recovery, DELAY, 0, enough, ECDSA);
+        VaultFactory ok = new VaultFactory(enough);
+        TimeVault v = ok.createVault(owner, guardian, recovery, DELAY, 0, ECDSA, 0);
+        assertEq(address(v.cryptoClock()), address(enough));
     }
 
     function test_Clock_OwnerSchemeMustBeActiveAtDeployment() public {
         vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, LEAN_SPHINCS));
-        new TimeVault(owner, guardian, recovery, DELAY, 0, clock, LEAN_SPHINCS);
+        _newVault(owner, guardian, recovery, DELAY, 0, LEAN_SPHINCS);
         _deprecateNow(ECDSA);
         vm.expectRevert(abi.encodeWithSelector(TimeVault.SchemeNotActive.selector, ECDSA));
-        new TimeVault(owner, guardian, recovery, DELAY, 0, clock, ECDSA);
-        TimeVault v = new TimeVault(owner, guardian, recovery, DELAY, 0, clock, ML_DSA);
+        _newVault(owner, guardian, recovery, DELAY, 0, ECDSA);
+        TimeVault v = _newVault(owner, guardian, recovery, DELAY, 0, ML_DSA);
         assertEq(v.ownerScheme(), ML_DSA);
     }
 

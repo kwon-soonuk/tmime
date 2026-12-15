@@ -4,6 +4,7 @@
 [시간 기반 양자내성 코인 라이트페이퍼](../docs/gnomon-litepaper.md)의 Phase 0(체인을 만들기 전에 시간 기능부터 검증)에서 시작했고,
 v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-test.md)의 결과를 [라이트페이퍼 v0.2](../docs/gnomon-litepaper-v0.2.md)와 함께 코드로 옮겼습니다.
 [라이트페이퍼 v0.3](../docs/gnomon-litepaper-v0.3.md)에서는 2026년 12월 뉴스(NIST의 퇴출 일정 앞당김 예고, 이더리움의 해시 기반 PQ 서명 시험)를 반영해 암호 만료 날짜를 코드가 아닌 값으로 바꿨습니다.
+v0.3.1에서는 Sepolia 배포에서 실측한 비용 문제(새 코드 1바이트 200 → 1,530 가스)를 풀기 위해, 금고 코드를 한 번만 올리고 사용자마다 97바이트 클론을 주는 구조로 바꿨습니다. 규칙은 v0.3과 같습니다.
 
 이 저장소가 보여 주려는 흐름은 **설계 → 공격 → 재설계 → 코드로 강제 → 테스트로 증명**입니다.
 
@@ -13,14 +14,16 @@ v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-tes
 
 | 경로 | 역할 |
 | --- | --- |
-| `src/TimeVault.sol` | 시간 금고. 출금에 대기 시간을 강제하고, 보호자 키와 패닉 경로로 키 도난을 막습니다. |
+| `src/TimeVault.sol` | 시간 금고. 출금에 대기 시간을 강제하고, 보호자 키와 패닉 경로로 키 도난을 막습니다. v0.3.1부터는 공유 코드(implementation)이고, 사용자는 이 코드의 클론을 받습니다. |
+| `src/VaultFactory.sol` | v0.3.1 금고 공장. 금고 코드를 한 번 배포하고, 사용자마다 EIP-1167 클론(97바이트)을 만들어 같은 트랜잭션에서 초기화합니다. 관리자와 업그레이드 기능이 없습니다. |
 | `src/ChronoScheduler.sol` | 예약 실행. 미래의 정해진 시간 창에만 실행되는 결제를 등록합니다. |
 | `src/GuardedBridge.sol` | v0.2 브리지 모델. 유출 한도, 자동 정지, 정지 예산, 시계 예산, 좁은 긴급 레인을 코드로 강제합니다. |
 | `src/Lamport.sol` | 해시 기반 일회용 서명(Lamport) 검증. 위원 승인을 양자내성으로 만드는 데 씁니다. |
 | `src/CryptoClock.sol` | v0.3 암호 시계. 서명 방식마다 deprecated/disallowed 날짜를 값으로 두고, 당기기는 즉시, 미루기는 14일 뒤에만 허용합니다. |
-| `test/` | 단위 테스트, 퍼즈(fuzz) 테스트, 공격 시나리오 테스트 161개 |
+| `test/` | 단위 테스트, 퍼즈(fuzz) 테스트, 공격 시나리오 테스트 181개. 금고 테스트는 모두 공장이 만든 클론 위에서 돕니다 |
 | `test/invariant/` | 불변식(invariant) 테스트 20개. 무작위 호출 수천 번 뒤에도 성립해야 하는 성질 |
-| `script/Deploy.s.sol` | 배포 스크립트 (CryptoClock, TimeVault, ChronoScheduler). 테스트넷과 로컬 체인에서만 실행됩니다 |
+| `bench/clone_costs.py` | 사용자 한 명당 금고 비용 측정 (v0.3 통째 배포 대 v0.3.1 클론, prague와 amsterdam 규칙). 결과는 `bench/results/` |
+| `script/Deploy.s.sol` | 배포 스크립트 (CryptoClock, VaultFactory, 금고 클론, ChronoScheduler). 이미 있는 공장·시계·스케줄러를 재사용할 수 있습니다. 테스트넷과 로컬 체인에서만 실행됩니다 |
 | `script/OnchainDemo.s.sol` | 공개 테스트넷에서 실제 시간으로 돌리는 시연 (0일차, 48시간 뒤, 키 도난 훈련) |
 | `DEPLOY-SEPOLIA.md` | Sepolia 배포 가이드 (키스토어, faucet, 배포, 소스 검증, 시연). v0.2 기준 |
 | `deployments/` | 공개 테스트넷 배포 기록 |
@@ -69,6 +72,26 @@ v0 설계의 약점을 찾은 [스트레스 테스트](../docs/gnomon-stress-tes
 
 초기 날짜는 NIST IR 8547 기준점입니다. ECDSA-secp256k1은 2031-01-01에 deprecated, 2036-01-01에 disallowed. ML-DSA-44, SLH-DSA-SHA2-128s, Lamport-Keccak256은 만료 없음. ECDSA가 깨졌다는 소식이 오면 위원회의 트랜잭션 하나로 즉시 deprecated가 되고, 모든 금고의 출금이 지연을 거치게 됩니다. 지연이 곧 양자 방패입니다.
 
+**8. 금고는 클론으로 나눠 줍니다 (v0.3.1).** Sepolia는 2026-10-06부터 Glamsterdam 규칙을 쓰고, 그중 EIP-8037이 새 상태의 값을 올렸습니다. 새 코드 1바이트는 200에서 1,530 가스, 새 저장 슬롯은 20,000에서 97,920 가스입니다. 그래서 v0.2 금고 하나를 배포하는 데 Sepolia에서 12,641,062 가스가 들었습니다. 사용자마다 이 값을 내는 구조는 지속될 수 없으므로, 코드를 한 번만 올리고 사용자에게는 그 코드를 빌려 쓰는 작은 클론을 줍니다.
+
+| 사용자 한 명당 금고 비용 (가스) | prague (메인넷 현재) | amsterdam (Sepolia 현재) |
+| --- | ---: | ---: |
+| v0.3: 금고 통째 배포 | 2,433,519 | 16,842,191 |
+| v0.3.1: 클론 하나 (`createVault`) | 164,774 | 717,068 |
+| 배수 | 14.8배 | 23.5배 |
+| 공장 배포 (한 번만, 공유 코드 포함) | 3,070,335 | 21,631,363 |
+
+공장 비용은 금고 두 개째에서 회수됩니다. 대신 클론은 모든 호출을 공유 코드로 넘기므로(DELEGATECALL) 호출마다 최대 2,678(prague)~3,078(amsterdam) 가스를 더 냅니다. 이 차이로 클론 한 개의 절감액을 다 쓰려면 prague에서 약 847번, amsterdam에서 약 5,238번 호출해야 합니다. 로컬 측정의 신뢰도는 Sepolia 실제 영수증으로 확인했습니다. v0.2 금고를 같은 생성자 인자로 anvil의 amsterdam 규칙에 배포하면 12,641,062 가스로, Sepolia와 1가스도 다르지 않습니다. 전체 표는 [`bench/results/clone_costs.md`](bench/results/clone_costs.md)에 있습니다.
+
+| 안전 성질 | 어떻게 지키나 |
+| --- | --- |
+| 업그레이드 불가 | 공유 코드 주소가 클론의 코드 안에 박혀 있고, 공장과 금고 어디에도 관리자·업그레이드 함수가 없음 |
+| 초기화는 공장만, 한 번만 | `initialize`가 `msg.sender == factory`와 일회용 플래그를 검사. 공장은 클론 생성과 초기화를 한 트랜잭션에서 함 |
+| 공유 코드는 잠김 | 공유 코드의 생성자가 플래그를 세워 둠. 역할도 자금도 없고, 클론 인자가 없어 `recoveryAddress`조차 읽히지 않음 |
+| 복구 주소와 패닉 해시는 불변 | 두 값은 저장소가 아니라 클론의 코드 끝 52바이트에 있음. 코드는 어떤 함수로도 바뀌지 않음 |
+| 주소가 설정 전체를 약속 | 복구 주소·패닉 해시는 코드에, 주인·보호자·지연·서명 방식은 CREATE2 salt에 들어감. 남이 먼저 같은 호출을 보내도 결과는 같은 금고 |
+| 금고끼리 상태 공유 없음 | 코드만 공유하고 잔액과 저장소는 클론마다 따로 |
+
 ## 빠른 시작
 
 [Foundry](https://getfoundry.sh)가 필요합니다. 의존성은 저장소에 넣지 않았으므로 먼저 받습니다.
@@ -105,11 +128,12 @@ forge test --match-test "Scenario|Migration|Disallowed|Deprecated" --match-contr
 
 | 검증 | 결과 |
 | --- | --- |
-| 테스트 | 181개 모두 통과 (단위·퍼즈·시나리오 161개, 불변식 20개) |
-| 커버리지 | 다섯 컨트랙트 모두 줄·분기·함수 100% (`forge coverage`) |
-| 변형 검사(mutation check) | 일부러 심은 버그 120개 중 120개를 테스트가 검출 (금고 33, 암호 시계 30, 예약 16, 브리지 39, Lamport 2). 금고와 암호 시계 63개는 v0.3에서 새로 돌렸고, 코드가 바뀌지 않은 나머지 57개는 v0.2 결과입니다 |
-| 정적 분석 | Slither 0.11.6: 6종 35건(Slither 분류상 고위험 2종 포함), 모두 검토하고 사유 기록 (`DESIGN.md`) |
-| 로컬 시연 | `demo/local-demo.sh` 다섯 단계 끝까지 성공 |
+| 테스트 | 201개 모두 통과 (단위·퍼즈·시나리오 181개, 불변식 20개). Foundry 1.10 이상은 불변식을 파일 단위로 세서 185개로 표시 |
+| 커버리지 | 여섯 컨트랙트 모두 줄·분기·함수 100% (`forge coverage`) |
+| 변형 검사(mutation check) | 일부러 심은 버그 147개 중 146개를 테스트가 검출. v0.3까지 120개 전부, v0.3.1 클론 코드 27개 중 26개. 남은 1개는 도달할 수 없는 검사라서 살아남았습니다(`DESIGN.md` 4절) |
+| 정적 분석 | Slither 0.11.6: 6종 35건(Slither 분류상 고위험 2종 포함), 모두 검토하고 사유 기록 (`DESIGN.md`). 클론 코드가 만든 새 탐지는 0건 |
+| 비용 측정 | `bench/clone_costs.py`: 사용자당 금고 비용 prague 14.8배, amsterdam 23.5배 절감. anvil의 amsterdam 값이 Sepolia 실제 영수증과 가스 단위까지 일치 |
+| 로컬 시연 | `demo/local-demo.sh` 다섯 단계 끝까지 성공. amsterdam 규칙의 anvil에서 배포, 공장 재사용 두 번째 금고, `OnchainDemo` 0일차 리허설 성공 |
 
 커버리지 100%는 "모든 줄이 실행됐다"는 뜻이지 "버그가 없다"는 뜻이 아닙니다. 그래서 변형 검사를 따로 돌렸습니다. 대기 시간 검사를 지우거나, 정지 만료 뒤 전면 재개되게 하거나, 위원 승인에서 Lamport 서명 검사를 빼는 식으로 코드를 망가뜨렸을 때 테스트가 매번 실패하는지 확인한 것입니다.
 
@@ -144,7 +168,7 @@ forge test --match-test "Scenario|Migration|Disallowed|Deprecated" --match-contr
 라이트페이퍼의 Phase 0 방향(기존 L2 위에서 검증)에 맞춘 L2 테스트넷 배포도 같은 스크립트로 됩니다. Base Sepolia, OP Sepolia, Arbitrum Sepolia의 체인 ID를 허용해 두었으니 `foundry.toml`의 `[rpc_endpoints]`에 RPC 별칭만 추가하면 됩니다.
 공개 테스트넷에서는 시간을 앞당길 수 없으므로, 예약 출금을 실행하려면 실제로 `VAULT_DELAY`만큼 기다려야 합니다.
 
-v0.3부터는 배포 스크립트가 암호 시계(`CryptoClock`)도 함께 올립니다. 그래서 `.env`에 아래 값이 더 필요합니다.
+v0.3부터는 배포 스크립트가 암호 시계(`CryptoClock`)도 함께 올리고, v0.3.1부터는 금고를 공장(`VaultFactory`)의 클론으로 만듭니다. 그래서 `.env`에 아래 값이 더 필요합니다.
 
 ```bash
 # 암호 시계의 두 역할. 서로 달라야 합니다. 이미 배포된 시계를 함께 쓰려면 대신 CRYPTO_CLOCK=0x...
@@ -152,7 +176,14 @@ CLOCK_GOVERNOR=0x...    # 느린 길: 날짜 미루기와 새 방식 등록 (14�
 CLOCK_COUNCIL=0x...     # 빠른 길: 날짜 당기기만 (즉시)
 # 선택: CLOCK_TIMELOCK(기본 1209600 = 14일), CLOCK_NOTICE(기본 3888000 = 45일),
 #       VAULT_OWNER_SCHEME(기본 keccak256("ECDSA-secp256k1"))
+
+# v0.3.1, 두 번째 사용자부터: 이미 있는 공장과 스케줄러를 재사용하면 클론만 만듭니다.
+VAULT_FACTORY=0x...     # 공장 주소. 공장의 시계를 쓰므로 CLOCK_* 값은 필요 없음
+CHRONO_SCHEDULER=0x...  # 스케줄러 주소. 비우면 새로 배포 (amsterdam 규칙에서 약 796만 가스)
+VAULT_SALT=0x...        # 선택. 같은 설정으로 금고를 하나 더 만들 때만 바꿈
 ```
+
+배포가 끝나면 Foundry가 "Deployed contracts" 목록을 보여 주는데, 여기의 `TimeVault`는 공유 코드이고 내 금고는 `-` 줄입니다. 내 금고 주소는 `== Return ==`의 `vault` 값입니다(`DESIGN.md` 한계 23).
 
 수수료를 실험하려면 `FEE_RECIPIENT`와 `FEE_PER_JOB`(wei)을 추가로 설정합니다.
 

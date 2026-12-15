@@ -11,7 +11,7 @@ This repository records how a cryptocurrency was designed from zero across L1, L
 
 1. **Explore.** Five deliberately different coin drafts (an L3 fan appchain, an L2 for AI-agent payments, a DePIN L1, a Bitcoin-secured remittance service, a token-only public-goods fund) were written and compared. All five concluded that a new chain is not strictly required, and only the L1 said "conditionally".
 2. **Judge.** Six drafts were scored with a weighted rubric plus knock-out gates (security first). None reached grade B, and the L1 failed the security gate.
-3. **Go deep on one idea.** *Gnomon* is a time-themed, quantum-aware, safety-first L2 design whose rule is "every power has a clock on it". Its v0 design was stress-tested until it broke (verdict: redesign). The fixes went into litepapers v0.2 and v0.3 and into a Solidity prototype of five contracts (time vault, scheduler, rate-limited bridge, Lamport hash-based signatures, a "crypto clock" that schedules when each signature scheme expires) with 181 passing tests.
+3. **Go deep on one idea.** *Gnomon* is a time-themed, quantum-aware, safety-first L2 design whose rule is "every power has a clock on it". Its v0 design was stress-tested until it broke (verdict: redesign). The fixes went into litepapers v0.2 and v0.3 and into a Solidity prototype of six contracts (time vault, scheduler, rate-limited bridge, Lamport hash-based signatures, a "crypto clock" that schedules when each signature scheme expires, and a factory that hands out each vault as a 97-byte non-upgradeable clone) with 201 passing tests. A Sepolia deployment showed that new state pricing (EIP-8037) made a full vault cost 12.6M gas; the clone design cuts the per-user cost 23.5x under those rules.
 4. **Model the hard question.** *Sum v1* asks when a data L1 can pay for its own security. The model says not before roughly $8M a year of real demand.
 
 Most documents are written in Korean. The code, test names and this summary are in English.
@@ -20,7 +20,7 @@ Most documents are written in Korean. The code, test names and this summary are 
 
 | 경로 | 내용 | 검증 |
 | --- | --- | --- |
-| [`gnomon-prototype/`](gnomon-prototype/) | Foundry 프로젝트 v0.3. 시간 금고 `TimeVault`, 예약 실행 `ChronoScheduler`, 유출 한도·자동 정지 브리지 `GuardedBridge`, 해시 기반 서명 `Lamport`, 서명 방식별 만료 일정 `CryptoClock` | 테스트 181개 통과 (단위·퍼즈·시나리오 161, 불변식 20). 다섯 컨트랙트 줄·분기 커버리지 100%, 일부러 심은 버그 120개 전부 검출 |
+| [`gnomon-prototype/`](gnomon-prototype/) | Foundry 프로젝트 v0.3.1. 시간 금고 `TimeVault`, 금고 공장 `VaultFactory`(사용자마다 97바이트 클론), 예약 실행 `ChronoScheduler`, 유출 한도·자동 정지 브리지 `GuardedBridge`, 해시 기반 서명 `Lamport`, 서명 방식별 만료 일정 `CryptoClock` | 테스트 201개 통과 (단위·퍼즈·시나리오 181, 불변식 20). 여섯 컨트랙트 줄·분기 커버리지 100%, 일부러 심은 버그 147개 중 146개 검출(남은 1개는 도달 불가 검사). 사용자당 금고 비용 23.5배 절감(Glamsterdam 규칙 실측) |
 | [`gnomon-stress-test/`](gnomon-stress-test/) | Gnomon v0 설계에 극단 하중을 넣는 작은 모델 9개 (Python) | 시드 고정, 결과가 그대로 재현됨 |
 | [`sum-v1/`](sum-v1/) | 자체 L1 보안 예산 모델 `sim.py`와 브라우저 시뮬레이터 | 표준 라이브러리만 사용, 결과가 그대로 재현됨 |
 | [`docs/`](docs/) | 기획·비교·채점·실패 사례·규제·라이트페이퍼·스트레스 테스트 문서 10종 | 각 문서 끝에 출처 |

@@ -1,0 +1,80 @@
+[
+ {
+  "fork": "prague",
+  "v0.2 TimeVault deploy (Sepolia args)": 1825752,
+  "CryptoClock deploy (shared, once)": 1183090,
+  "v0.3 TimeVault deploy (per user)": 2433519,
+  "v0.3 code bytes": 10451,
+  "v0.3 life cycle": {
+   "deposit 1 ETH (plain call)": 22491,
+   "queueWithdrawal": 129674,
+   "execute (withdrawal)": 57213,
+   "queueRaiseLimit": 94330,
+   "execute (raise limit)": 93805,
+   "withdrawInstant": 79790,
+   "cancel (guardian)": 32730,
+   "panic (guardian)": 29953,
+   "sweep [ETH]": 37927
+  },
+  "v0.3.1 VaultFactory deploy (once, includes implementation)": 3069267,
+  "v0.3.1 createVault (per user, 1st)": 164762,
+  "v0.3.1 createVault (per user, 2nd)": 164774,
+  "v0.3.1 clone code bytes": 97,
+  "v0.3.1 implementation code bytes": 11462,
+  "v0.3.1 life cycle": {
+   "deposit 1 ETH (plain call)": 25148,
+   "queueWithdrawal": 132336,
+   "execute (withdrawal)": 57890,
+   "queueRaiseLimit": 97008,
+   "execute (raise limit)": 94482,
+   "withdrawInstant": 80479,
+   "cancel (guardian)": 35399,
+   "panic (guardian)": 32616,
+   "sweep [ETH]": 39465
+  },
+  "per-user saving": 2268757,
+  "per-user ratio": 14.8,
+  "factory pays for itself after N vaults": 2,
+  "largest per-call overhead": 2678,
+  "calls to use up the saving": 847
+ },
+ {
+  "fork": "amsterdam",
+  "v0.2 TimeVault deploy (Sepolia args)": 12641062,
+  "CryptoClock deploy (shared, once)": 7559298,
+  "v0.3 TimeVault deploy (per user)": 16842191,
+  "v0.3 code bytes": 10451,
+  "v0.3 life cycle": {
+   "deposit 1 ETH (plain call)": 22491,
+   "queueWithdrawal": 475954,
+   "execute (withdrawal)": 61513,
+   "queueRaiseLimit": 271770,
+   "execute (raise limit)": 271345,
+   "withdrawInstant": 172010,
+   "cancel (guardian)": 33930,
+   "panic (guardian)": 31153,
+   "sweep [ETH]": 35702
+  },
+  "v0.3.1 VaultFactory deploy (once, includes implementation)": 21623645,
+  "v0.3.1 createVault (per user, 1st)": 717056,
+  "v0.3.1 createVault (per user, 2nd)": 717068,
+  "v0.3.1 clone code bytes": 97,
+  "v0.3.1 implementation code bytes": 11462,
+  "v0.3.1 life cycle": {
+   "deposit 1 ETH (plain call)": 25548,
+   "queueWithdrawal": 479016,
+   "execute (withdrawal)": 62590,
+   "queueRaiseLimit": 274848,
+   "execute (raise limit)": 272422,
+   "withdrawInstant": 173099,
+   "cancel (guardian)": 36999,
+   "panic (guardian)": 34216,
+   "sweep [ETH]": 36865
+  },
+  "per-user saving": 16125135,
+  "per-user ratio": 23.5,
+  "factory pays for itself after N vaults": 2,
+  "largest per-call overhead": 3078,
+  "calls to use up the saving": 5238
+ }
+]

@@ -4,7 +4,7 @@ pragma solidity 0.8.30;
 import {Test} from "forge-std/Test.sol";
 import {TimeVault} from "../../src/TimeVault.sol";
 import {CryptoClock} from "../../src/CryptoClock.sol";
-import {ClockFixture} from "../utils/ClockFixture.sol";
+import {VaultFixture} from "../utils/VaultFixture.sol";
 
 /// @dev Drives the vault with random sequences of owner and guardian actions and keeps its own
 ///      books ("ghost variables") so the invariants can compare them with the vault's balances.
@@ -146,8 +146,10 @@ contract VaultHandler is Test {
     }
 
     /// Rare on purpose, so most runs explore the live vault and a few explore the retired one.
+    /// Rare, because it ends the interesting part of a run. The residue is not 0 on purpose: the
+    /// fuzzer favours edge values such as 0, which made 122 of 130 runs panic early (v0.3.1 check).
     function panicAndSweep(uint256 seed) external useClock {
-        if (seed % 40 != 0) return;
+        if (seed % 40 != 21) return;
         vm.prank(guardian);
         try vault.panic() {} catch {}
         address[] memory assets = new address[](1);
@@ -161,7 +163,7 @@ contract VaultHandler is Test {
     }
 }
 
-contract TimeVaultInvariantTest is ClockFixture {
+contract TimeVaultInvariantTest is VaultFixture {
     address internal constant ETH = address(0);
     uint256 internal constant FUNDS = 1_000 ether;
     uint256 internal constant LIMIT = 1 ether;
@@ -176,8 +178,8 @@ contract TimeVaultInvariantTest is ClockFixture {
 
     function setUp() public {
         vm.warp(1_800_000_000);
-        _deployClock();
-        vault = new TimeVault(owner, guardian, recovery, DELAY, bytes32(0), clock, ECDSA);
+        _deployClockAndFactory();
+        vault = _newVault(owner, guardian, recovery, DELAY, bytes32(0), ECDSA);
         vm.deal(address(vault), FUNDS);
 
         // Activate a 1 ether instant limit. The bucket starts empty at this moment.
