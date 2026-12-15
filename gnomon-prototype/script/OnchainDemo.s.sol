@@ -20,6 +20,7 @@ import {ChronoScheduler} from "../src/ChronoScheduler.sol";
 /// Contract addresses are read from the latest Deploy broadcast for the current chain
 /// (broadcast/Deploy.s.sol/<chain id>/run-latest.json), or from GNOMON_VAULT and
 /// GNOMON_SCHEDULER if set. Optional amounts: DEMO_FUND, DEMO_WITHDRAW, DEMO_PAY, DEMO_TIP (wei).
+/// Works against the first Sepolia deployment (v0.2) as well as v0.3.1 clones.
 ///
 /// Lines marked [simulated] are checked locally before broadcasting and never sent: a reverting
 /// transaction would only waste test ether.
@@ -53,11 +54,11 @@ contract OnchainDemo is Script {
         uint256 jobId = scheduler.schedule{value: value}(ETH, friend, pay, notBefore, window, tip);
         vm.stopBroadcast();
 
-        TimeVault.Operation memory op = vault.getOperation(opId);
+        (, uint64 readyAt) = _opStatusAndReadyAt(opId);
         console2.log("vault funded (wei)        ", fund);
         console2.log("queued withdrawal, op id  ", opId);
         console2.log("  amount (wei)            ", withdrawAmount);
-        console2.log("  runnable from (unix)    ", uint256(op.readyAt));
+        console2.log("  runnable from (unix)    ", uint256(readyAt));
         console2.log("scheduled payment, job id ", jobId);
         console2.log("  runnable from (unix)    ", uint256(notBefore));
         console2.log("  escrow sent (wei)       ", value);
@@ -81,11 +82,11 @@ contract OnchainDemo is Script {
         address friend = vault.guardian();
         uint256 opId = vm.envOr("DEMO_OP_ID", uint256(0));
         uint256 jobId = vm.envOr("DEMO_JOB_ID", uint256(0));
-        TimeVault.Operation memory op = vault.getOperation(opId);
+        (TimeVault.OpStatus status, uint64 readyAt) = _opStatusAndReadyAt(opId);
         require(!vault.panicked(), "vault was retired by the drill");
-        require(op.status == TimeVault.OpStatus.Pending, "withdrawal already ran or was cancelled");
+        require(status == TimeVault.OpStatus.Pending, "withdrawal already ran or was cancelled");
         if (!vault.isExecutable(opId)) {
-            console2.log("withdrawal is not runnable yet. Runnable from (unix):", uint256(op.readyAt));
+            console2.log("withdrawal is not runnable yet. Runnable from (unix):", uint256(readyAt));
             console2.log("current block time (unix):                       ", block.timestamp);
             revert("wait until the delay has passed");
         }
@@ -127,12 +128,11 @@ contract OnchainDemo is Script {
         vm.stopBroadcast();
         console2.log("thief queued a drain of the whole vault, op id", drainOp);
 
-        vm.prank(owner);
-        try vault.execute(drainOp) {
-            revert("drain ran before its delay");
-        } catch {
-            console2.log("[simulated] thief tries to run it now: blocked by the delay");
-        }
+        // A view, not a pranked execute: a pranked call here would use up one of the owner's nonces
+        // in the simulation, so the two transactions below would be sent with a nonce gap and never
+        // be mined.
+        require(!vault.isExecutable(drainOp), "drain is runnable before its delay");
+        console2.log("[simulated] can the thief run it now? No: blocked by the delay");
 
         // In real life the secret would be relayed from any unrelated account. Here the same test
         // wallet relays it: the contract does not care who sends the secret.
@@ -152,6 +152,22 @@ contract OnchainDemo is Script {
         console2.log("vault balance now         ", address(vault).balance);
         console2.log("recovery balance before   ", recoveryBefore);
         console2.log("recovery balance after    ", recovery.balance);
+    }
+
+    /// @dev The first Sepolia vault (v0.2) returns a six-field Operation; v0.3 added `scheme` as a
+    ///      seventh. Decoding into today's struct reverts on the old vault, so read only the leading
+    ///      fields that every version shares, in the same order.
+    function _opStatusAndReadyAt(uint256 opId)
+        internal
+        view
+        returns (TimeVault.OpStatus status, uint64 readyAt)
+    {
+        (bool ok, bytes memory ret) =
+            address(vault).staticcall(abi.encodeCall(TimeVault.getOperation, (opId)));
+        require(ok && ret.length >= 6 * 32, "getOperation failed");
+        uint8 rawStatus;
+        (, rawStatus, readyAt) = abi.decode(ret, (uint8, uint8, uint64));
+        status = TimeVault.OpStatus(rawStatus);
     }
 
     function _load() internal {
